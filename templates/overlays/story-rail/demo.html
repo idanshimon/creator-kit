@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walkthrough · Following a release handoff</title>
+  <script src="story-rail.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fbfbf8, #0f1a19);
+      --surface: light-dark(#ffffff, #172726);
+      --surface-alt: light-dark(#eef4ef, #1d322f);
+      --ink: light-dark(#172e30, #edf6ed);
+      --muted: light-dark(#46615c, #b5cbc5);
+      --accent: light-dark(#086657, #79dec4);
+      --accent-ink: light-dark(#ffffff, #0d211e);
+      --rule: light-dark(#c6d4ca, #36504b);
+      font: 16px/1.55 system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+      min-height: 100svh;
+    }
+
+    .rail-col {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      min-width: 0;
+    }
+
+    .scene-col {
+      min-width: 0;
+      padding: clamp(20px, 3vw, 44px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 52rem;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .kicker {
+      font: 650 12px/1.3 ui-monospace, monospace;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 600 13px/1 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 38px;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+    .theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font: 600 13px/1.2 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 38px;
+      cursor: pointer;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill[aria-current="step"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: clamp(18px, 2.5vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font: 650 12px/1.2 ui-monospace, monospace;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 5px 10px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: clamp(21px, 2.2vw, 28px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .card .narration {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .handoff {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+    }
+    .handoff dl {
+      margin: 0;
+      display: contents;
+    }
+    .handoff-cell {
+      min-width: 0;
+    }
+    .handoff dt {
+      font: 650 12px/1.3 ui-monospace, monospace;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .handoff dd {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      font: 600 14px/1 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 11px 18px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .nav-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .nav-btn:not(:disabled):hover { border-color: var(--accent); }
+    .nav-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .kbd-hint {
+      font: 500 12px/1.4 ui-monospace, monospace;
+      color: var(--muted);
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .rail-col {
+        z-index: 10;
+      }
+      .scene-col {
+        padding: 16px 14px 28px;
+        gap: 16px;
+      }
+      .handoff {
+        grid-template-columns: 1fr;
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="rail-col" aria-label="Story handoff map">
+      <story-rail
+        id="rail"
+        heading="Who owns the handoff?"
+        intro="Use the chapter controls to advance the narration, or click any stop to inspect its role without moving playback."
+      ></story-rail>
+    </aside>
+
+    <main class="scene-col">
+      <header class="topbar">
+        <span class="kicker">Creator Kit / Story Rail Walkthrough</span>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false">
+          Switch to Dark
+        </button>
+      </header>
+
+      <section class="hero">
+        <h1>Following a release handoff</h1>
+        <p>
+          Walk through a fictional production hotfix from first alert to post-incident record.
+          The left rail tracks narrative focus; inspecting any stop never moves the active chapter.
+        </p>
+      </section>
+
+      <nav class="pills" id="chapter-pills" aria-label="Jump to chapter"></nav>
+
+      <article class="card" aria-live="polite">
+        <div class="card-head">
+          <span class="kicker" id="counter"></span>
+          <span class="badge" id="owner-badge"></span>
+        </div>
+        <h2 id="title"></h2>
+        <p class="narration" id="copy"></p>
+        <div class="handoff">
+          <dl>
+            <div class="handoff-cell">
+              <dt>Current owner</dt>
+              <dd id="handoff-from"></dd>
+            </div>
+            <div class="handoff-cell">
+              <dt>Next handoff</dt>
+              <dd id="handoff-to"></dd>
+            </div>
+            <div class="handoff-cell">
+              <dt>Shared artifact</dt>
+              <dd id="handoff-artifact"></dd>
+            </div>
+            <div class="handoff-cell">
+              <dt>Decision criterion</dt>
+              <dd id="handoff-criterion"></dd>
+            </div>
+          </dl>
+        </div>
+
+        <nav class="controls" aria-label="Chapter controls">
+          <div class="nav-btns">
+            <button id="prev" class="nav-btn" type="button">Previous</button>
+            <button id="next" class="nav-btn primary" type="button">Next</button>
+          </div>
+          <span class="kbd-hint">Tip: ArrowLeft / ArrowRight switch chapters</span>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const stages = [
+      {
+        id: 'intake',
+        category: 'ON-CALL',
+        label: 'Incident signal',
+        icon: 'signal',
+        detail: 'On-call triages the alert, confirms customer blast radius, and opens an incident thread before any code changes.'
+      },
+      {
+        id: 'draft',
+        category: 'ENGINEERING',
+        label: 'Minimal fix draft',
+        icon: 'draft',
+        detail: 'An engineer isolates the regression, writes a targeted patch, and attaches a failing-then-passing regression test.'
+      },
+      {
+        id: 'gate',
+        category: 'REVIEW',
+        label: 'Peer & CI gate',
+        icon: 'gate',
+        detail: 'A second engineer audits the diff for side effects while automated checks confirm no sibling paths regress.'
+      },
+      {
+        id: 'decision',
+        category: 'RELEASE LEAD',
+        label: 'Rollout choice',
+        icon: 'choice',
+        detail: 'The release lead weighs canary telemetry against customer impact to decide whether to promote or hold.'
+      },
+      {
+        id: 'record',
+        category: 'OPERATIONS',
+        label: 'Post-incident record',
+        icon: 'record',
+        detail: 'Operations captures the timeline, handoff notes, and follow-up guardrails in the shared runbook.'
+      }
+    ];
+
+    const chapters = [
+      {
+        stage: null,
+        pill: 'Overview',
+        owner: 'All teams',
+        title: 'Why handoffs need a named owner',
+        copy: 'When a checkout timeout spikes at 14:10, five roles touch the fix. This walkthrough tracks who holds the baton at each moment without implying every stage is already finished.',
+        cue: 'Start at the overview, then step through each owner handoff.',
+        from: 'Shared alert channel',
+        to: 'On-call responder',
+        artifact: 'Alert #4821 · Checkout p99 > 4s',
+        criterion: 'One accountable owner at every boundary'
+      },
+      {
+        stage: 'intake',
+        pill: '1. Signal',
+        owner: 'On-Call',
+        title: 'Confirming the blast radius',
+        copy: 'On-call verifies that only retryable webhook jobs are stalling, silences duplicate pages, and hands engineering a pinned trace ID instead of a raw screenshot.',
+        cue: 'On-call isolates the alert and passes a reproducible trace to engineering.',
+        from: 'On-call responder',
+        to: 'Payments engineer',
+        artifact: 'Trace ID tr-904a & scope note',
+        criterion: 'Confirmed single-service impact with clear repro'
+      },
+      {
+        stage: 'draft',
+        pill: '2. Draft',
+        owner: 'Engineering',
+        title: 'Writing a minimal, testable patch',
+        copy: 'The engineer finds a missing backoff cap in the webhook worker, keeps the patch to 18 lines, and adds an offline unit test that reproduces the stall.',
+        cue: 'Engineering drafts an 18-line fix backed by a regression test.',
+        from: 'Payments engineer',
+        to: 'Code reviewer & CI',
+        artifact: 'PR #1184 + regression unit test',
+        criterion: 'Minimal diff with deterministic test coverage'
+      },
+      {
+        stage: 'gate',
+        pill: '3. Gate',
+        owner: 'Review',
+        title: 'Verifying the diff under the CI gate',
+        copy: 'A second engineer checks retry idempotency while the offline test suite runs green. The review explicitly notes rollback steps before handing off to release.',
+        cue: 'Peer review and CI confirm the patch is safe to stage.',
+        from: 'Code reviewer',
+        to: 'Release lead',
+        artifact: 'Approved PR + green check summary',
+        criterion: 'Zero failing checks and documented rollback path'
+      },
+      {
+        stage: 'decision',
+        pill: '4. Choice',
+        owner: 'Release Lead',
+        title: 'Promoting from canary to full traffic',
+        copy: 'After ten minutes on 5% canary traffic, p99 latency drops back to 180ms with zero retry loops. The release lead approves full rollout and notifies operations.',
+        cue: 'Canary metrics hold steady; release lead approves promotion.',
+        from: 'Release lead',
+        to: 'Operations',
+        artifact: 'Canary report · p99 180ms, 0 errors',
+        criterion: '10-minute clean canary window with stable error budget'
+      },
+      {
+        stage: 'record',
+        pill: '5. Record',
+        owner: 'Operations',
+        title: 'Recording what changed hands',
+        copy: 'Operations archives the timeline, links the regression test, and schedules a follow-up alert threshold review so the next responder starts with context.',
+        cue: 'Operations closes the loop by filing the runbook record.',
+        from: 'Operations',
+        to: 'Shared runbook archive',
+        artifact: 'Incident note INC-2026-041',
+        criterion: 'Timeline, owner handoffs, and follow-up guardrails logged'
+      }
+    ];
+
+    const rail = document.getElementById('rail');
+    rail.stages = stages;
+
+    const pillsEl = document.getElementById('chapter-pills');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const themeBtn = document.getElementById('theme-toggle');
+
+    let index = 0;
+
+    const pillButtons = chapters.map((ch, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill';
+      btn.textContent = ch.pill;
+      btn.addEventListener('click', () => {
+        index = idx;
+        render();
+      });
+      pillsEl.append(btn);
+      return btn;
+    });
+
+    function render() {
+      const ch = chapters[index];
+      rail.setStage(ch.stage, ch.cue);
+      document.getElementById('counter').textContent = `Chapter ${index + 1} of ${chapters.length}`;
+      document.getElementById('owner-badge').textContent = `Owner · ${ch.owner}`;
+      document.getElementById('title').textContent = ch.title;
+      document.getElementById('copy').textContent = ch.copy;
+      document.getElementById('handoff-from').textContent = ch.from;
+      document.getElementById('handoff-to').textContent = ch.to;
+      document.getElementById('handoff-artifact').textContent = ch.artifact;
+      document.getElementById('handoff-criterion').textContent = ch.criterion;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === chapters.length - 1;
+      pillButtons.forEach((btn, idx) => {
+        if (idx === index) btn.setAttribute('aria-current', 'step');
+        else btn.removeAttribute('aria-current');
+      });
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (index > 0) {
+        index -= 1;
+        render();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (index < chapters.length - 1) {
+        index += 1;
+        render();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+      if (event.key === 'ArrowRight' && index < chapters.length - 1) {
+        index += 1;
+        render();
+      } else if (event.key === 'ArrowLeft' && index > 0) {
+        index -= 1;
+        render();
+      }
+    });
+
+    let currentTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    function applyTheme(theme, explicit = false) {
+      currentTheme = theme;
+      if (explicit) {
+        document.documentElement.setAttribute('data-theme', theme);
+        rail.setAttribute('theme', theme);
+      }
+      const nextLabel = theme === 'dark' ? 'Light' : 'Dark';
+      themeBtn.textContent = `Switch to ${nextLabel}`;
+      themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+    }
+
+    themeBtn.addEventListener('click', () => {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+    });
+
+    applyTheme(currentTheme, false);
+    render();
+  </script>
+</body>
+</html>

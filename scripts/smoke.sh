@@ -5,9 +5,9 @@
 #   scripts/smoke.sh [output-dir]     default: productions/smoke-<timestamp>
 #
 # Passes only if every renderer produces its output (motion, diagram, mission-control,
-# pipeline-control, data-story, prompt-crawler) AND the final MP4 has an h264 video
-# stream, an aac audio stream and a duration that matches the narration. Each failure
-# names the fix instead of a stack trace.
+# pipeline-control, data-story, prompt-crawler, walkthrough, reel) AND the final MP4
+# has an h264 video stream, an aac audio stream and a duration that matches the
+# narration. Each failure names the fix instead of a stack trace.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -37,7 +37,11 @@ check mission-control  "see docs/MISSION-CONTROL.md"   -- "$PY" creator.py missi
 check pipeline-control "see docs/PIPELINE-CONTROL.md"  -- "$PY" creator.py pipeline-control render --input examples/pipeline-control/checkout-service.pipeline.json --output "$R/pipeline.html"
 check data-story       "see docs/DATA-STORIES.md"      -- "$PY" creator.py data-story render --input examples/data-story/synthetic-workshop.json --output "$R/story.html"
 check prompt-crawler   "see docs/SHOWCASE.md"          -- "$PY" creator.py crawl --input skills/video-production/SKILL.md --output "$R/crawl"
-for f in diagram.html mission.html pipeline.html story.html crawl/viewer.html; do
+check walkthrough      "see docs/WALKTHROUGH.md"       -- "$PY" creator.py walkthrough --spec examples/walkthrough/pipeline-control.walkthrough.json --output "$R/walkthrough" --html-only
+check reel-terminal    "see docs/REEL.md"              -- "$PY" creator.py reel --spec examples/reel/terminal.json --output "$R/reel-terminal" --html-only
+check reel-versus      "see docs/REEL.md"              -- "$PY" creator.py reel --spec examples/reel/versus.json --output "$R/reel-versus" --html-only
+check motion-spotlight "see docs/GSAP.md"              -- "$PY" creator.py motion create --template spotlight --output "$R/motion-spotlight" --title "Smoke Spotlight" --subtitle "Fast · Local · Verified"
+for f in diagram.html mission.html pipeline.html story.html crawl/viewer.html walkthrough/walkthrough.html reel-terminal/index.html reel-versus/index.html motion-spotlight/index.html; do
   [ -s "$R/$f" ] || { echo "    FAIL $R/$f missing or empty"; FAILS=$((FAILS+1)); }
 done
 if [ "$FAILS" -gt 0 ]; then echo; echo "FAIL: $FAILS check(s) above. Fix them, then re-run scripts/smoke.sh"; exit 1; fi

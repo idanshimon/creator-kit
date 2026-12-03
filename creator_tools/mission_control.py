@@ -368,15 +368,26 @@ html, body { margin: 0; height: 100%; background: var(--mc-surface); color: var(
 .brand-icon { width: 28px; height: 28px; border-radius: 7px; background: rgba(85,201,223,0.16); border: 1px solid var(--mc-accent); display: grid; place-items: center; color: var(--mc-accent); font-size: 14px; }
 .brand-sub { display: block; font-size: 9px; font-weight: 600; letter-spacing: 0.14em; color: var(--mc-faint); text-transform: uppercase; }
 .title-badge { font-size: 11px; padding: 2px 7px; border-radius: 5px; background: var(--mc-raised); border: 1px solid var(--mc-border); color: var(--mc-accent); font-family: ui-monospace, Menlo, monospace; }
-.search-top { margin-left: 16px; flex: 0 1 320px; }
+.search-top { margin-left: 8px; flex: 1 1 180px; max-width: 280px; min-width: 140px; }
 .search-top input { width: 100%; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--mc-border); background: var(--mc-surface); color: var(--mc-ink); font-size: 12px; }
-.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 7px; min-width: 0; flex-shrink: 0; }
 /* Real data has long words, paths and ids: wrap them instead of widening the page on phones. */
 .brand, .brand > div, .topbar-right, .card, .entity-item > span, .watcher-row, .metric-tile, .persona-role, .persona-q, .persona-ctx, .persona-metric { min-width: 0; overflow-wrap: anywhere; }
-.pill-warn { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(242,181,68,0.14); border: 1px solid var(--mc-atRisk); color: var(--mc-atRisk); font-weight: 600; }
-.btn { cursor: pointer; padding: 5px 11px; border-radius: 7px; border: 1px solid var(--mc-border); background: var(--mc-raised); color: var(--mc-ink); font-size: 12px; font-weight: 500; }
+.pill-warn { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(242,181,68,0.14); border: 1px solid var(--mc-atRisk); color: var(--mc-atRisk); font-weight: 600; white-space: nowrap; }
+.btn { cursor: pointer; padding: 5px 11px; border-radius: 7px; border: 1px solid var(--mc-border); background: var(--mc-raised); color: var(--mc-ink); font-size: 12px; font-weight: 500; white-space: nowrap; }
 .btn:hover { border-color: var(--mc-accent); }
 .btn.active { border-color: var(--mc-accent); color: var(--mc-accent); background: rgba(85,201,223,0.12); }
+html.render-mode .mc-ux-only { display: none !important; }
+#btn-shortcuts { padding: 5px 9px; font-weight: 700; min-width: 28px; }
+.mc-kbd-scrim { position: fixed; inset: 0; background: rgba(4,8,16,0.48); z-index: 2147483010; display: none; align-items: center; justify-content: center; padding: 16px; }
+.mc-kbd-scrim.open { display: flex; }
+.mc-kbd-modal { width: min(380px, 100%); background: var(--mc-panel); color: var(--mc-ink); border: 1px solid var(--mc-border); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); padding: 16px 18px; }
+.mc-kbd-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--mc-border); }
+.mc-kbd-h h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.mc-kbd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mc-kbd-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--mc-muted); }
+.mc-kbd-keys { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.mc-kbd-modal kbd { font: 600 11px var(--mc-mono, ui-monospace, Menlo, monospace); padding: 2px 7px; border-radius: 5px; background: var(--mc-raised); border: 1px solid var(--mc-border); color: var(--mc-ink); }
 .scope-bar { margin: 10px 18px 0; padding: 10px 14px; background: var(--mc-panel); border: 1px solid var(--mc-border); border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .scope-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .scope-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-left: auto; min-width: 0; font-size: 12px; color: var(--mc-muted); font-family: ui-monospace, Menlo, monospace; }
@@ -587,6 +598,8 @@ html { scrollbar-color: var(--mc-scroll-thumb) var(--mc-surface); }
       <span class="pill-warn" id="banner-pill">__BANNER__</span>
       <button type="button" class="btn" id="btn-ask" aria-controls="mc-ask" aria-expanded="false">Ask</button>
       <button type="button" class="btn" id="btn-help" aria-haspopup="dialog">What can I click?</button>
+      <button type="button" class="btn mc-ux-only" id="btn-reset-view" title="Reset map zoom and filters (0)">Reset view</button>
+      <button type="button" class="btn mc-ux-only" id="btn-shortcuts" aria-haspopup="dialog" aria-expanded="false" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
       <button type="button" class="btn" id="btn-theme" aria-label="Toggle theme">Theme</button>
     </div>
   </header>
@@ -667,9 +680,26 @@ html { scrollbar-color: var(--mc-scroll-thumb) var(--mc-surface); }
     <button type="button" class="mc-x" id="mc-sheet-close" aria-label="Close details">×</button></div>
   <div class="mc-sheet-b" id="mc-sheet-body"></div>
 </section>
+<div class="mc-kbd-scrim mc-ux-only" id="mc-shortcuts-scrim" aria-hidden="true">
+  <section class="mc-kbd-modal" id="mc-shortcuts" role="dialog" aria-modal="true" aria-labelledby="mc-shortcuts-title">
+    <div class="mc-kbd-h">
+      <h2 id="mc-shortcuts-title">Keyboard shortcuts</h2>
+      <button type="button" class="mc-x" id="mc-shortcuts-close" aria-label="Close shortcuts">×</button>
+    </div>
+    <ul class="mc-kbd-list">
+      <li><span>Focus search</span><span class="mc-kbd-keys"><kbd>/</kbd></span></li>
+      <li><span>Clear search / close panel</span><span class="mc-kbd-keys"><kbd>Esc</kbd></span></li>
+      <li><span>Zoom map in / out</span><span class="mc-kbd-keys"><kbd>+</kbd><kbd>−</kbd></span></li>
+      <li><span>Reset map zoom</span><span class="mc-kbd-keys"><kbd>0</kbd></span></li>
+      <li><span>Toggle shortcuts</span><span class="mc-kbd-keys"><kbd>?</kbd></span></li>
+    </ul>
+  </section>
+</div>
 <script id="mission-control-spec" type="application/json">__SPEC_JSON__</script>
 <script>
 (function() {
+  const IS_RENDER = new URLSearchParams(location.search).get('render') === '1';
+  if (IS_RENDER) document.documentElement.classList.add('render-mode');
   const SPEC = JSON.parse(document.getElementById('mission-control-spec').textContent);
   const PALETTES = {
     dark: {bg:'#0b1422',panel:'#121d2f',surface:'#080d18',ink:'#f1f5fa',muted:'#acbcd0',faint:'#7d8fa6',grid:'#253248',accent:'#55c9df',critical:'#ff5263',concerning:'#ff914d',atRisk:'#f2b544',stable:'#6ea8ff',model:'#f0b94a',human:'#ff4f9a',system:'#a98bff',outline:'#ffffff',idle:'#262434'},
@@ -706,7 +736,7 @@ html { scrollbar-color: var(--mc-scroll-thumb) var(--mc-surface); }
   document.getElementById('mc-sheet-close').onclick = closeSheet;
   // A touch tap that opens the sheet is followed by a synthetic click on the new scrim; ignore it.
   scrim.onclick = () => { if (performance.now() - sheetOpenedAt > 450) closeSheet(); };
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
+  scrim.addEventListener('dblclick', () => { closeSheet(); resetMapView(); });
 
   function watcherHtml(w, i) {
     const cls = w.status === 'alert' ? 'alert' : w.kind;
@@ -1423,19 +1453,100 @@ html { scrollbar-color: var(--mc-scroll-thumb) var(--mc-surface); }
     return {k: view.k, x: view.x, y: view.y, selected: selectedId,
       nodes: nodes.map(n => ({id: n.id, sx: (n.x - cx) * view.k + cx + view.x, sy: (n.y - cy) * view.k + cy + view.y}))};
   };
-  cv.addEventListener('dblclick', () => { view = {k: 1, x: 0, y: 0}; updateZoomLabel(); });
+  function resetMapView() {
+    view = {k: 1, x: 0, y: 0};
+    updateZoomLabel();
+  }
+  cv.addEventListener('dblclick', resetMapView);
+
+  const searchInput = document.getElementById('entity-search');
+  const shortcutsScrim = document.getElementById('mc-shortcuts-scrim');
+  const shortcutsBtn = document.getElementById('btn-shortcuts');
+  const shortcutsClose = document.getElementById('mc-shortcuts-close');
+  let shortcutsReturn = null;
+  function setShortcutsOpen(open) {
+    if (!shortcutsScrim) return;
+    if (open) shortcutsReturn = document.activeElement;
+    shortcutsScrim.classList.toggle('open', open);
+    shortcutsScrim.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (shortcutsBtn) {
+      shortcutsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      shortcutsBtn.classList.toggle('active', open);
+    }
+    if (open && shortcutsClose) shortcutsClose.focus({preventScroll: true});
+    else if (!open && shortcutsReturn && shortcutsReturn.focus) shortcutsReturn.focus({preventScroll: true});
+  }
+  function toggleShortcuts() {
+    if (!shortcutsScrim) return;
+    setShortcutsOpen(!shortcutsScrim.classList.contains('open'));
+  }
+  if (shortcutsBtn) shortcutsBtn.onclick = toggleShortcuts;
+  if (shortcutsClose) shortcutsClose.onclick = () => setShortcutsOpen(false);
+  if (shortcutsScrim) shortcutsScrim.onclick = (e) => { if (e.target === shortcutsScrim) setShortcutsOpen(false); };
+
+  function resetAllView() {
+    resetMapView();
+    scope = SPEC.default_scope || 'all';
+    stageFilter = null;
+    query = '';
+    if (searchInput) searchInput.value = '';
+    renderUI();
+  }
+  const resetViewBtn = document.getElementById('btn-reset-view');
+  if (resetViewBtn) resetViewBtn.onclick = resetAllView;
 
   document.getElementById('btn-theme').onclick = () => {
     theme = theme === 'dark' ? 'light' : 'dark';
     renderUI();
   };
-  document.getElementById('entity-search').oninput = (e) => {
+  searchInput.oninput = (e) => {
     query = e.target.value || '';
     renderUI();
   };
   document.getElementById('zoom-in').onclick = () => zoomAt(W / 2, H / 2, view.k * 1.25);
   document.getElementById('zoom-out').onclick = () => zoomAt(W / 2, H / 2, view.k / 1.25);
-  document.getElementById('zoom-reset').onclick = () => { view = {k: 1, x: 0, y: 0}; updateZoomLabel(); };
+  document.getElementById('zoom-reset').onclick = resetMapView;
+
+  function isTypingTarget(el) {
+    if (!el) return false;
+    const tag = (el.tagName || '').toUpperCase();
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!el.isContentEditable;
+  }
+  document.addEventListener('keydown', (e) => {
+    if (IS_RENDER) return;
+    if (e.key === 'Escape') {
+      if (shortcutsScrim && shortcutsScrim.classList.contains('open')) {
+        e.preventDefault(); setShortcutsOpen(false); return;
+      }
+      if (sheet.classList.contains('open')) {
+        e.preventDefault(); closeSheet(); return;
+      }
+      if (document.activeElement === searchInput || query) {
+        e.preventDefault();
+        query = '';
+        if (searchInput) { searchInput.value = ''; searchInput.blur(); }
+        renderUI();
+      }
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
+    if (e.key === '/') {
+      e.preventDefault();
+      if (searchInput) { searchInput.focus(); searchInput.select(); }
+    } else if (e.key === '?') {
+      e.preventDefault();
+      toggleShortcuts();
+    } else if (e.key === '+' || e.key === '=') {
+      e.preventDefault();
+      zoomAt(W / 2, H / 2, view.k * 1.25);
+    } else if (e.key === '-' || e.key === '_') {
+      e.preventDefault();
+      zoomAt(W / 2, H / 2, view.k / 1.25);
+    } else if (e.key === '0') {
+      e.preventDefault();
+      resetMapView();
+    }
+  });
 
   // Deterministic Showcase Contract (window.__ready, window.__advance(ms), window.__done())
   const DWELL_MS = __DWELL_MS__;

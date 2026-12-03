@@ -148,3 +148,20 @@ class RecordingCameraTests(unittest.TestCase):
         # no centre-cropping or browser smooth scrolling in the recorded path
         self.assertNotIn("block: 'center'", js)
         self.assertNotIn("'smooth'", js)
+
+
+class InteractiveUxControlsTests(unittest.TestCase):
+    def test_copy_summary_and_keyboard_shortcuts_present_and_hidden_in_render_mode(self):
+        html = pc.render_html(pc.validate_spec(spec()))
+        for needle in (
+            'id="copy-summary"',
+            'html.render-mode .pc-ux-only { display: none !important; }',
+            "get('render') === '1'",
+            "function buildSummary()",
+            "function isTypingTarget",
+            "function clearStationSelection()",
+            "const VIEW_KEYS = {'1': '#flow', '2': '#waterfall', '3': '#volume', '4': '#heat'}",
+            "document.addEventListener('keydown'",
+            "'Copied'",
+        ):
+            self.assertIn(needle, html, needle)

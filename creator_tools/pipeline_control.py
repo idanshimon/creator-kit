@@ -346,8 +346,10 @@ html, body { margin: 0; background: var(--mc-surface); color: var(--mc-ink); fon
 .brand small { display: block; font-weight: 500; font-size: 12px; color: var(--mc-muted); }
 .spacer { flex: 1; }
 .pill { font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--mc-atRisk); color: var(--mc-atRisk); }
-button { font: inherit; cursor: pointer; padding: 6px 12px; border-radius: var(--mc-radius); border: 1px solid var(--mc-border); background: var(--mc-raised); color: var(--mc-ink); }
+button { font: inherit; cursor: pointer; padding: 6px 12px; border-radius: var(--mc-radius); border: 1px solid var(--mc-border); background: var(--mc-raised); color: var(--mc-ink); white-space: nowrap; }
 button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--mc-accent); outline-offset: 2px; }
+html.render-mode .pc-ux-only { display: none !important; }
+#copy-summary.copied { border-color: var(--mc-stable); color: var(--mc-stable); }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; padding: 16px 20px 28px; align-items: start; }
 html.rec:not(.rec-end)::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--mc-surface)); }
 .card { scroll-margin-top: 16px; background: var(--mc-panel); border: 1px solid var(--mc-border); border-radius: calc(var(--mc-radius) + 2px); padding: 16px 18px; }
@@ -443,6 +445,8 @@ function pulse(node) {
 }
 function buzz() { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} }
 const root = document.documentElement, tb = document.getElementById('theme');
+const IS_RENDER = new URLSearchParams(location.search).get('render') === '1';
+if (IS_RENDER) root.classList.add('render-mode');
 const syncTheme = () => { tb.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
 tb.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; syncTheme(); };
 syncTheme();
@@ -840,6 +844,93 @@ addEventListener('hashchange', route);
 addEventListener('resize', () => { const v = (location.hash || '#flow').slice(1).split('/')[0]; if (VIEWS[v]) VIEWS[v](); });
 route();
 
+// ---------- interactive UX: copy summary & keyboard shortcuts ----------
+function buildSummary() {
+  const lines = [
+    `${D.pipeline} — ${D.source.period} (${D.source.rows} runs, baseline: ${D.source.baseline})`
+  ];
+  (D.figures || []).forEach(f => {
+    lines.push(`- ${f.title}: ${fmt(f, f.latest)} (baseline ${fmt(f, f.ref)}, ${f.status})`);
+  });
+  const focusStage = (D.stages || []).find(s => s.id === D.focus);
+  if (focusStage) {
+    const q = (D.queue && D.queue[focusStage.id]) || 0;
+    const timing = focusStage.latest != null && focusStage.base != null
+      ? `${focusStage.latest.toFixed(1)} min vs ${focusStage.base.toFixed(1)} min baseline`
+      : 'no runs reached';
+    lines.push(`Focus stage: ${focusStage.name} (${timing}${q ? `, ${q} waiting` : ''})`);
+  }
+  if (D.agent && D.agent.finding) lines.push(`Agent finding: ${D.agent.finding}`);
+  if (D.derivedEvidence && D.derivedEvidence.length) lines.push(`Evidence: ${D.derivedEvidence.join('; ')}`);
+  return lines.join('\n');
+}
+window.__pcBuildSummary = buildSummary;
+const copyBtn = document.getElementById('copy-summary');
+let copyTimer = null;
+if (copyBtn) {
+  copyBtn.onclick = async () => {
+    const text = buildSummary();
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (_) {}
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        ta.remove();
+      } catch (_) {}
+    }
+    copyBtn.textContent = ok ? 'Copied' : 'Copy failed';
+    copyBtn.classList.toggle('copied', ok);
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copyBtn.textContent = 'Copy summary';
+      copyBtn.classList.remove('copied');
+    }, 1800);
+  };
+}
+function isTypingTarget(el) {
+  if (!el) return false;
+  const tag = (el.tagName || '').toUpperCase();
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!el.isContentEditable;
+}
+function clearStationSelection() {
+  document.querySelectorAll('.pc-target').forEach(x => x.classList.remove('pc-target'));
+  document.querySelectorAll('.fig.on').forEach(x => x.classList.remove('on'));
+  if (detail) detail.textContent = 'Tap a station or a run dot for details.';
+  const vd = document.getElementById('vol-detail');
+  if (vd) vd.textContent = 'Tap a mark for details.';
+  const hd = document.getElementById('heat-detail');
+  if (hd) hd.textContent = 'Tap a cell for details.';
+  if (document.activeElement && document.activeElement.closest && document.activeElement.closest('svg, .fig')) {
+    document.activeElement.blur();
+  }
+}
+const VIEW_KEYS = {'1': '#flow', '2': '#waterfall', '3': '#volume', '4': '#heat'};
+document.addEventListener('keydown', (e) => {
+  if (IS_RENDER || e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
+  if (VIEW_KEYS[e.key]) {
+    e.preventDefault();
+    location.hash = VIEW_KEYS[e.key];
+  } else if (e.key === 'd' || e.key === 'D') {
+    e.preventDefault();
+    tb.click();
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    clearStationSelection();
+  }
+});
+
 // Deterministic showcase hooks: a framed camera driven only by the __advance clock.
 // Each beat lands on a section boundary (element top minus its scroll-margin), so the
 // station row and cards are never cut mid-way; moves ease between holds with no
@@ -931,6 +1022,7 @@ def render_html(norm: dict, style_name: str | None = None, theme: str | None = N
   <div class="brand">{_e(norm['title'])}<small>{_e(norm['pipeline'])} · {_e(norm['subtitle'])}</small></div>
   <nav class="views" aria-label="Views"><a href="#flow">Flow line</a><a href="#waterfall">Run waterfall</a><a href="#volume">Volume flow</a><a href="#heat">Heat grid</a></nav>
   <div class="spacer"></div>{pill}
+  <button id="copy-summary" class="pc-ux-only" type="button" title="Copy plain-text summary of current run data">Copy summary</button>
   <button id="theme" type="button" aria-label="Toggle theme">Theme</button>
 </header>
 <main>

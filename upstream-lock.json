@@ -19,8 +19,8 @@
     {
       "path": "archify",
       "repository": "https://github.com/tt-a1i/archify.git",
-      "revision": "208acba8d412335185b2056fedf54b3405df43fb",
-      "version": "3.2.0",
+      "revision": "0bca221f87be336615c56f1e93dcb16a038e5ec7",
+      "version": "3.3.4",
       "license": "MIT",
       "distribution": "release-zip",
       "integrity_manifest": "integrations/archify-lock.json"

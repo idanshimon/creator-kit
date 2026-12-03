@@ -23,14 +23,14 @@
       "annotations": ["arrow", "spotlight", "zoom", "badge", "cursor", "click"],
       "arrow_style": "clean",
       "callout": "Blocked: lodash advisory",
-      "narration": "The security scan failed on a known lodash advisory, so the agent drafted a fix."
+      "narration": "The security scan failed on a known lodash advisory, halting the run before staging."
     },
     {
       "image": "pipeline-control.png",
       "target": {"x": 1112, "y": 541, "w": 83, "h": 35},
       "annotations": ["arrow", "spotlight", "zoom", "badge", "cursor", "click"],
       "callout": "A human approves",
-      "narration": "Nothing ships until a person clicks approve. The agent waits at this gate."
+      "narration": "The agent drafted a fix, and nothing ships until a person clicks approve at this gate."
     },
     {
       "image": "pipeline-control.png",

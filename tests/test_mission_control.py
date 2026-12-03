@@ -251,3 +251,20 @@ class AskPaneTemplateTests(unittest.TestCase):
         self.assertIn("Ask is off: this page was opened as a file", html)
         self.assertIn("window.__mcSelected", html)
         self.assertIn("'X-MC-Ask': '1'", html)
+
+
+class InteractiveUxShortcutsTests(unittest.TestCase):
+    def test_shortcuts_and_reset_view_present_and_hidden_in_render_mode(self):
+        html = mission_control.render_html(json.loads(EXAMPLE.read_text()))
+        for needle in (
+            'id="btn-reset-view"',
+            'id="btn-shortcuts"',
+            'id="mc-shortcuts"',
+            'html.render-mode .mc-ux-only { display: none !important; }',
+            "get('render') === '1'",
+            "function isTypingTarget",
+            "function toggleShortcuts",
+            "function resetMapView",
+            "document.addEventListener('keydown'",
+        ):
+            self.assertIn(needle, html, needle)
