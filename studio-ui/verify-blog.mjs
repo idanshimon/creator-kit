@@ -1,0 +1,70 @@
+// node studio-ui/verify-blog.mjs GENERATED_SITE SCREENSHOT_DIR [SOURCE_JSON]
+import assert from 'node:assert/strict';
+import { mkdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const [site, shots, source] = process.argv.slice(2);
+if (!site || !shots) throw Error('Usage: verify-blog.mjs GENERATED_SITE SCREENSHOT_DIR [SOURCE_JSON]');
+const spec = JSON.parse(await readFile(source || new URL('../examples/blog/site.json', import.meta.url), 'utf8'));
+const url = (...segments) => pathToFileURL(path.resolve(site, ...segments, 'index.html')).href;
+const postURL = p => url('posts', p.slug);
+const archiveURL = slug => url('categories', slug);
+await mkdir(shots, {recursive:true});
+const browser = await chromium.launch({executablePath: process.env.CHROME_PATH || (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : '/usr/bin/chromium')});
+try {
+  for (const [name, width, height, theme] of [['desktop',1440,900,'light'], ['phone',390,844,'light'], ['small-phone',320,740,'dark']]) {
+    const mobile = width < 600;
+    const ctx = await browser.newContext({viewport:{width,height}, isMobile:mobile, hasTouch:mobile, colorScheme:theme, offline:true, reducedMotion:'reduce'});
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('request', r => { if (!r.url().startsWith('file:')) errors.push(r.url()); });
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('requestfailed', r => errors.push(r.url()));
+    const fit = async () => {
+      const layout = await page.evaluate(() => [innerWidth, document.documentElement.clientWidth, document.documentElement.scrollWidth]);
+      assert.deepEqual(layout,[width,width,width],`${name}: ${page.url()} has incorrect viewport or horizontal overflow (${layout})`);
+      assert.equal(await page.locator('h1').count(),1);
+    };
+    const listing = async expected => {
+      const hrefs = await page.locator('a').evaluateAll(as=>as.map(a=>a.href));
+      assert.deepEqual(hrefs.filter(h=>h.includes('/posts/')).sort(), expected.map(postURL).sort(), `Wrong listing at ${page.url()}`);
+    };
+    const follow = async target => {
+      const links = page.getByRole('link');
+      const index = await links.evaluateAll((as,t)=>as.findIndex(a=>a.href===t),target);
+      assert.notEqual(index,-1,`Missing link to ${target} on ${page.url()}`);
+      if (mobile) await links.nth(index).tap();
+      else if (target.includes('/posts/')) { await links.nth(index).focus(); await page.keyboard.press('Enter'); }
+      else await links.nth(index).click();
+      await page.waitForURL(target);
+      await fit();
+    };
+    const snap = label => page.screenshot({path:path.join(shots,`${name}-${label}.png`), fullPage:true});
+    await page.goto(url());
+    await fit(); await listing(spec.posts); await snap('home');
+    for (const [category,label] of Object.entries(spec.categories)) {
+      await follow(archiveURL(category));
+      assert.ok((await page.locator('h1').innerText()).includes(label));
+      const expected = spec.posts.filter(p=>p.categories.includes(category));
+      await listing(expected); await snap(`archive-${category}`);
+      for (const p of expected) {
+        await follow(postURL(p));
+        assert.equal(await page.locator('h1').innerText(), p.title);
+        assert.ok(await page.locator(`body.article.${p.format}`).count());
+        const summary = page.locator('details.activity summary');
+        const answer = page.getByText(p.interaction.reveal, {exact:true});
+        assert.ok(await answer.isHidden());
+        await summary.focus(); await page.keyboard.press('Enter');
+        assert.ok(await answer.isVisible()); await fit(); await snap(p.slug);
+        await page.keyboard.press('Space'); assert.ok(await answer.isHidden());
+        await page.goBack(); assert.equal(page.url(),archiveURL(category));
+      }
+      await follow(url());
+    }
+    assert.deepEqual(errors,[]);
+    console.log(`PASS ${name} ${width}×${height} (${theme}, offline): home, ${Object.keys(spec.categories).length} archives, ${spec.posts.length} articles; listings, navigation, keyboard reveals and widths`);
+    await ctx.close();
+  }
+} finally { await browser.close(); }

@@ -52,6 +52,7 @@ Load the kit's skills before producing anything:
 
 | Skill | Use it for |
 |---|---|
+| `skills/blog-creator/` | Plan a multi-subject blog, write an interactive article, or draft a LinkedIn post |
 | `skills/creator-studio/` | Router: which tool for which job, design rules, style choice, verification |
 | `skills/video-production/` | Narrated explainer and walkthrough videos, end to end |
 | `skills/motion-graphics-renderer/` | Self-contained HTML motion scenes rendered to exact-timed MP4 |

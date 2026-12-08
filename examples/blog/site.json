@@ -1,0 +1,41 @@
+{
+  "title": "Bench Receipt",
+  "description": "Small experiments in how things work and what they cost. A notebook for the workbench, the screen and the corner shop.",
+  "categories": {"engineering": "Workbench", "computing": "Computing", "economics": "Economics"},
+  "posts": [
+    {
+      "slug": "the-switch-that-said-hello-twice",
+      "title": "The switch that said hello twice",
+      "dek": "One press, two ticks on a counter. Trace a pretend switch before blaming the person who pushed it.",
+      "categories": ["engineering"], "format": "lab",
+      "sections": [
+        {"heading": "A switch made of pencil marks", "text": "Draw seven boxes and write one reading in each: open, closed, open, closed, closed, closed, open. The boxes are evenly spaced samples from an imaginary push button. Start with a counter at zero. Each time open becomes closed, add one."},
+        {"heading": "Give the contact time to settle", "text": "The raw rule counts two presses. Now put a second counter beside it. This one accepts a new state only after two matching samples in a row. It starts open. The first closed sample has no partner; the later pair does. The second counter records one press."},
+        {"heading": "The price of patience", "text": "Waiting filters this trace, but it also postpones the decision. Try writing the shortest real press you can imagine between two open readings. A filter that waits long enough to reject a bounce can reject a quick tap for the same reason."}
+      ],
+      "interaction": {"prompt": "Predict the count: open, closed, open, open. What do the two counters say?", "reveal": "Raw counter: one. Filtered counter: zero. Nothing in this trace tells us whether that lone closed sample was noise or a very short press. The rule makes a choice; it does not discover the operator’s intent."}
+    },
+    {
+      "slug": "a-receipt-in-whole-cents", "title": "A receipt in whole cents",
+      "dek": "Change the unit before you add the prices. Then try the one transaction that cents alone cannot settle.",
+      "categories": ["computing", "economics"], "format": "explainer",
+      "sections": [
+        {"heading": "Write down the unit", "text": "Imagine a till with two keys: tea for $1.10 and toast for $2.20. Write the prices as 110 and 220 cents. Addition gives 330 cents; the display formats that integer as $3.30. The till and the customer use different notation for the same amount."},
+        {"heading": "Why change notation?", "text": "In ordinary binary floating point, tenths are repeating fractions, much as a third repeats in decimal. An integer count of cents avoids approximating these two prices. That works because the example starts with prices already expressed to the nearest cent."},
+        {"heading": "A rule the number cannot choose", "text": "Split a five-cent charge between two accounts. Even a perfectly exact division leaves two and a half cents each. If the ledger accepts only whole cents, someone must decide where the extra cent goes. Choosing a representation did not choose a policy."}
+      ],
+      "interaction": {"prompt": "Three people share ten cents. Can everyone pay the same whole-cent amount?", "reveal": "No. Charging three cents each collects nine; four each collects twelve. One possible rule charges four, three and three, rotating who pays the extra cent on the next bill."}
+    },
+    {
+      "slug": "the-last-chair-at-the-print-table", "title": "The last chair at the print table",
+      "dek": "A tiny print workshop has one empty seat. Does selling it below the average cost make the afternoon worse?",
+      "categories": ["economics"], "format": "brief",
+      "sections": [
+        {"heading": "Put the offer on the table", "text": "This is a thought experiment, not a price survey. The studio has already paid a non-refundable $60 room fee. Five people have each paid $15 to attend. Each visitor uses $3 of paper and ink. A sixth person offers $8 for the last seat just as the door closes."},
+        {"heading": "Compare two afternoons", "text": "Without the visitor, the studio takes in $75 and spends $75. With the visitor, the room fee stays put and supplies cost $3 more. The $8 sale leaves the studio $5 better off. The average cost of the first five seats was $15; that is not the cost of filling the sixth."},
+        {"heading": "Ask what the seat displaces", "text": "The result depends on an otherwise empty chair, no extra staff time and no change to the five paid bookings. If accepting the offer means turning away a full-price visitor, the comparison changes. The alternative matters as much as the receipt."}
+      ],
+      "interaction": {"prompt": "Change one detail: the sixth visitor also needs a $6 protective apron that cannot be reused. Take the $8?", "reveal": "Not on these terms alone. The extra paper, ink and apron cost $9 together. Accepting $8 would leave the studio $1 worse off than leaving the chair empty. The room fee still drops out of the comparison."}
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+/* Bench Receipt: paper, ink, one spot colour. All faces are local. */
+:root {
+  color-scheme: light dark;
+  --paper: #f8f5ec; --ink: #24251e; --quiet: #55594f; --line: #aaa99b;
+  --spot: #89381f; --wash: #ede3d4; --focus: #005cb1;
+  --display: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --reading: Charter, 'Iowan Old Style', Georgia, serif;
+  --label: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--paper); color:var(--ink); font:1.1875rem/1.65 var(--reading); overflow-wrap:anywhere}
+body.lab {--spot:#17533e; --wash:#e3ebdc}
+body.explainer {--spot:#2c4d84; --wash:#e1e7f0}
+body.brief {--spot:#863c26; --wash:#f0e4d7}
+@media (prefers-color-scheme:dark) {
+  :root {--paper:#1b1c19; --ink:#f0eee3; --quiet:#c1c1b2; --line:#64665a; --spot:#f3ae8d; --wash:#353027; --focus:#90c7ff}
+  body.lab {--spot:#a3d7b4; --wash:#26392e}
+  body.explainer {--spot:#acc9fb; --wash:#293343}
+  body.brief {--spot:#f3ae8d; --wash:#3e302a}
+}
+a {color:var(--spot); text-decoration:underline; text-decoration-thickness:.07em; text-underline-offset:.17em}
+a:hover {text-decoration-thickness:.14em}
+:focus-visible {outline:3px solid var(--focus); outline-offset:4px}
+.masthead,.wrap,body>footer {width:min(70rem, calc(100% - clamp(2.25rem,8vw,8rem))); margin-inline:auto}
+.masthead {border-top:.42rem solid var(--spot); border-bottom:1px solid var(--line); padding:.65rem 0; display:flex; align-items:center; justify-content:space-between; gap:.65rem 2rem; flex-wrap:wrap; font:650 .95rem/1.45 var(--display)}
+.masthead a,.chips a,footer a {display:inline-flex; align-items:center; min-height:44px}
+.masthead > a:first-child {font-weight:750; color:var(--ink)}
+.masthead .chips {margin:0}
+.wrap {padding-block:clamp(2rem,6vw,5.2rem)}
+h1,h2,h3 {font-family:var(--display); line-height:1.1; letter-spacing:-.035em; text-wrap:balance; margin:0 0 .45em}
+h1 {font-size:clamp(2.55rem,6vw,5.6rem); max-width:19ch; font-weight:730}
+h2 {font-size:clamp(1.55rem,3vw,2.25rem)}
+h3 {font-size:1.4rem}
+p {margin:0 0 1em}
+.dek {max-width:48ch; font-size:clamp(1.25rem,2.6vw,1.75rem); line-height:1.42; color:var(--quiet); text-wrap:pretty}
+.eyebrow,.meta,footer {font:600 .8rem/1.55 var(--label); color:var(--quiet)}
+.eyebrow {text-transform:uppercase; letter-spacing:.1em; color:var(--spot); margin-bottom:.8rem}
+.chips {display:flex; flex-wrap:wrap; align-items:center; gap:.25rem 1rem; margin:1.6rem 0; font:600 .94rem/1.35 var(--display)}
+.chips a[aria-current=page] {font-weight:800; text-decoration-style:double}
+.cards {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr)); gap:1.5rem; margin-top:2rem}
+.card {min-width:0; padding:1.15rem .2rem 1.2rem 0; border-top:3px double var(--line)}
+.card h2,.card h3 {font-size:clamp(1.5rem,2.7vw,2.15rem)}
+.card h2 a,.card h3 a {color:var(--ink); text-decoration-thickness:1px}
+.card p {font-size:1.1rem; line-height:1.55} .card .eyebrow {font-size:.8rem}
+.article .wrap {max-width:51rem} .article h1 {max-width:17ch}
+.prose {max-width:64ch; margin:2rem 0; line-height:1.7}
+.prose h2,.prose h3 {margin-top:1.6em} .prose p {text-wrap:pretty}
+.prose blockquote {border-inline-start:3px solid var(--spot); margin-inline:0; padding-inline-start:1.25em}
+.prose pre {max-width:100%; overflow:auto} img {max-width:100%;height:auto}
+.activity {background:var(--wash); border-block:1px dashed var(--spot); max-width:64ch; margin:2.25rem 0; padding:.4rem clamp(.9rem,3vw,1.6rem)}
+.activity summary {cursor:pointer; color:var(--spot); min-height:48px; padding:.75rem 0; font:650 1.1rem/1.5 var(--display)}
+.activity summary:hover {text-decoration:underline} .activity[open] summary {margin-bottom:.45rem}
+footer {border-top:1px solid var(--line); padding:1.25rem 0 2rem}
+@media (max-width:36rem) {.cards {grid-template-columns:1fr;gap:.5rem}.chips {gap:.125rem .8rem} body {font-size:1.125rem}}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto} *,*::before,*::after {animation:none!important; transition:none!important}}

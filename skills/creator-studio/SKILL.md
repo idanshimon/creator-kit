@@ -35,6 +35,7 @@ Repo docs own the details of each command: `docs/GSAP.md`, `docs/DIAGRAMS.md`, `
 | Narrated walkthrough: arrows, spotlight, cursor, captions | `creator.py walkthrough --spec S --output D [--gif]` (docs/WALKTHROUGH.md) |
 | TikTok / Reels / Shorts / LinkedIn short-form | `creator.py reel --spec S --output D [--platform tiktok|reels|shorts] [--format 9:16|1:1|4:5|16:9] [--gif]` (docs/REEL.md) |
 | Interactive architecture diagram | `creator.py diagram install|doctor|validate|render` |
+| Blog, article, or written LinkedIn post | [Blog creator skill](../blog-creator/SKILL.md); `creator.py blog build` for a publication |
 | Evidence-backed reading page | `creator.py data-story validate|render [--video out.mp4]` |
 | Static hosting kit for an HTML page | `creator.py fabric package` |
 | Orbital operator cockpit | `creator.py mission-control validate|render|serve` |

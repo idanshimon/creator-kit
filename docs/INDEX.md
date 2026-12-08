@@ -1,6 +1,7 @@
 # Documentation index
 
 Making things:
+- [Blog publications](BLOG.md): editorial planning, category archives, article formats and interactive reading
 - [Voices and narration](VOICES.md): every `narrate` engine, Azure Speech sign-in, local model registry
 - [GSAP motion](GSAP.md): offline animated compositions and seek-safe capture
 - [Showcase recording](SHOWCASE.md): record any page to frame-exact MP4

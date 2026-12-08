@@ -42,6 +42,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description='Creator: explicit model calls, reviewable edit plans, local FFmpeg rendering. No automatic uploads.')
     parser.add_argument('--inventory', default=str(ROOT/'local'/'azure-inventory.json'), help='Local Azure deployment inventory JSON')
     sub = parser.add_subparsers(dest='command', required=True)
+    blog = sub.add_parser('blog', help='Build an offline category-based publication')
+    blog_build = blog.add_subparsers(dest='blog_action', required=True).add_parser('build', help='Generate a static site from JSON')
+    blog_build.add_argument('--input', required=True, help='Publication JSON with categories and posts')
+    blog_build.add_argument('--output', required=True, help='New site directory; never overwrite')
     motion = sub.add_parser('motion', help='Offline GSAP motion compositions, code-authored and seekable')
     motion_sub = motion.add_subparsers(dest='motion_action', required=True)
     motion_sub.add_parser('doctor', help='Verify the checksum-pinned local GSAP runtime')
@@ -240,6 +244,10 @@ def main(argv=None):
             cmd.add_argument('--quality',default='low',choices=['low','medium','high'])
     args = parser.parse_args(argv)
     try:
+        if args.command == 'blog':
+            from creator_tools import blog
+            print(json.dumps(blog.build(args.input, args.output), indent=2))
+            return 0
         if args.command == 'fabric':
             from creator_tools import fabric_export
             result = fabric_export.package_site(args.input, args.output, args.name)

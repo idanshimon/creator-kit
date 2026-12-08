@@ -1,0 +1,24 @@
+# Plan and build a category-based publication
+
+**Start with an editorial promise.** For a mixed technology and economics audience, try: *We explain how a technical choice works, what it costs, and when another choice makes sense.* This is a starting point, not a requirement that every article cover both topics. For a different publication, ask who reads it and what decision the writing helps them make.
+
+## Plan the first issue
+
+1. Choose recurring subjects readers will look for by name. Engineering covers implementation; Technology covers mechanisms and implications; Economics covers allocation, prices and trade-offs. Change those labels for your audience.
+2. Pick an article treatment independently: `lab` for a hands-on sequence, `explainer` for a mechanism, `brief` for a decision. Cross-list an article when it answers a real question for both audiences.
+3. Give each piece a small interaction that earns its space. In a lab, invite a prediction before revealing the next step. In a brief, ask what happens if a fixed fee is spread over fewer units. State units and assumptions before the reader guesses.
+4. Keep one shared type system and navigation across desks. Use variation in headings, section rhythm and activities to distinguish formats. Don't make a reader relearn the site when they switch subjects.
+
+## Build a local preview
+
+From the Creator Kit root, with Python 3.10+:
+
+```sh
+python3 creator.py blog build --input examples/blog/site.json --output productions/blog-preview
+```
+
+Open `productions/blog-preview/index.html`. No account, web server or deployment is required. Choose a **new** output directory for each build; edit the JSON rather than the generated pages. A category archive lives at `categories/<slug>/index.html`; the article itself lives at `posts/<slug>/index.html`, independent of its categories. Share the whole output folder to preserve its links and stylesheet.
+
+To add a desk, add a stable slug and a reader-facing label to `categories`. To add an article, append an entry to `posts` with its own permanent `slug`, `title`, `dek` (one-sentence introduction), `categories`, `format`, `sections` (heading and text), and `interaction` (prompt and reveal). Use plain text, not HTML. The build derives the home and archive listings; don't keep a second copy of an article or update category pages by hand.
+
+This is an offline prototype workflow, not a CMS or an instruction to move an existing blog. For a published site, map existing permalinks and theme conventions before proposing a migration. For an individual article or a LinkedIn draft, start with the [blog creator skill](../skills/blog-creator/SKILL.md) instead of generating a new publication.
