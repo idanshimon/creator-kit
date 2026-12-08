@@ -8,6 +8,7 @@ STYLE = Path(__file__).resolve().parents[1] / 'templates/blog/style.css'
 # Optional trusted theme directories: layer.css and cover.html (listing artwork).
 PLATE_THEMES = ('orrery', 'relief', 'pleat')
 THEMES = {'paper': None, **{name: STYLE.parent / name for name in ('strata', 'strata-stack', *PLATE_THEMES)}}
+THEMES['strata-stack-light'] = THEMES['strata-stack']  # Same structure and hit targets, different materials.
 FORMATS = {'lab': 'Lab', 'explainer': 'Explainer', 'brief': 'Decision brief'}
 _RESERVED = {'con', 'prn', 'aux', 'nul', *(f'{p}{i}' for p in ('com', 'lpt') for i in range(1, 10))}
 
@@ -220,7 +221,7 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
         raise ValueError(f'Unknown blog theme: {theme}')
     css = STYLE.read_bytes()
     cover = ''
-    if theme == 'strata-stack':
+    if theme in ('strata-stack', 'strata-stack-light'):
         css += b'\n' + (THEMES['strata']/'layer.css').read_bytes()
     if theme in PLATE_THEMES:
         css += b'\n' + (STYLE.parent/'plate-layout.css').read_bytes()
@@ -229,7 +230,7 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
         cover = (theme_dir/'cover.html').read_text(encoding='utf-8')
         if '@@TOPICS@@' in cover:
             cover = cover.replace('@@TOPICS@@', _topic_plates(site))
-        if theme == 'strata-stack':
+        if theme in ('strata-stack', 'strata-stack-light'):
             cover = cover.replace('@@STACK@@', _stack(site)).replace('@@COUNT@@', str(len(site['posts'])))
     finder = ''
     if finding_reveal and site['posts']:
@@ -237,6 +238,8 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
         css += b'\n' + (widget/'style.css').read_bytes()
         finder = _finding_panel(site['posts'])
         script = (widget/'finding.js').read_bytes()
+    if theme == 'strata-stack-light':
+        css += b'\n' + (theme_dir/'daylight.css').read_bytes()
     out = Path(output_dir).expanduser().absolute()
     posts = site['posts']
     desks = site['categories']
@@ -250,7 +253,7 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
 
     (out / 'assets').mkdir()
     (out / 'assets/style.css').write_bytes(css)
-    if theme == 'strata-stack':
+    if theme in ('strata-stack', 'strata-stack-light'):
         (out/'assets/stack.js').write_bytes((theme_dir/'stack.js').read_bytes())
     if finder:
         (out/'assets/finding.js').write_bytes(script)
