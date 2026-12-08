@@ -61,10 +61,27 @@
   desk.addEventListener('keydown', e => { if (e.key === 'Escape') { armed = null; update(); } });
   desk.addEventListener('focusout', e => { if (!desk.contains(e.relatedTarget)) light(null); });
   desk.querySelector('.all-desks').onclick = () => { select(null); light(null); };
-  desk.querySelector('.separate').onclick = e => {
-    const spread = desk.classList.toggle('spread');
-    e.target.setAttribute('aria-pressed', String(spread));
-    e.target.textContent = spread ? 'Collapse layers' : 'Separate layers';
-  };
+  const pads=[];
+  function toggleStack() {
+    const expanded=desk.classList.toggle('spread');
+    for (const pad of pads) pad.setAttribute('aria-pressed',String(expanded));
+  }
+  for(const stage of desk.querySelectorAll('.stack-stage')) {
+    stage.removeAttribute('aria-hidden');
+    stage.querySelector('.lens-plane').setAttribute('aria-hidden','true');
+    const pad=document.createElement('button'); pad.type='button'; pad.className='stack-background';
+    pad.setAttribute('aria-label','Separate or collapse glass layers'); pad.setAttribute('aria-pressed','false');
+    pad.title='Double-click the background to separate or collapse layers';
+    pads.push(pad); stage.append(pad);
+    let last=null, touchAt=-Infinity;
+    pad.addEventListener('click',e=>{
+      if(e.detail===0){toggleStack();return;} // Keyboard or assistive technology
+      if(e.pointerType!=='touch')return;
+      touchAt=e.timeStamp;
+      if(last && touchAt-last.t<430 && Math.hypot(last.x-e.clientX,last.y-e.clientY)<24){last=null;toggleStack();}
+      else last={t:touchAt,x:e.clientX,y:e.clientY};
+    });
+    pad.addEventListener('dblclick',e=>{if(e.timeStamp-touchAt>600)toggleStack();});
+  }
   desk.querySelector('footer').hidden = false;
 })();

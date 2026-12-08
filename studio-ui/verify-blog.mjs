@@ -71,7 +71,7 @@ try {
     }
     if (await page.locator('.glass-desk').count()) {
       for(const expanded of [false,true]) {
-        if(expanded) await page.locator('.separate').click();
+        if(expanded) await page.locator('.stack-background').first().dblclick({position:{x:6,y:6}});
         for(const stage of await page.locator('.stack-stage').all()) {
           await stage.scrollIntoViewIfNeeded();
           // Sample both sides of each visible edge, not the obscured center of a lower plate.
@@ -102,7 +102,7 @@ try {
           }
         }
       }
-      await page.locator('.all-desks').click(); await page.locator('.separate').click(); await fit();
+      await page.locator('.all-desks').click(); await page.locator('.stack-background').first().dblclick({position:{x:6,y:6}}); await fit();
     }
     const control = page.getByRole('checkbox', {name:'Separate layers'});
     if (await control.count()) {

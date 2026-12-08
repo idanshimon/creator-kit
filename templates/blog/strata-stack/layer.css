@@ -4,6 +4,7 @@
 /* Reserve a status line so a long desk name never pushes the pointer target. */
 .glass-desk figcaption{display:grid;grid-template-columns:1fr;gap:.22rem}.glass-desk output{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:64rem){.glass-desk figcaption{grid-template-columns:auto minmax(0,1fr)}.glass-desk output{text-align:right}}
+.glass-desk button.stack-background,.glass-desk button.stack-background:hover{position:absolute;inset:0;z-index:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:4px;background:transparent;touch-action:manipulation;user-select:none;cursor:zoom-in}.glass-desk.spread button.stack-background{cursor:zoom-out}.stack-background:focus-visible{outline:2px solid var(--focus);outline-offset:-3px}
 /* Fixed hit areas. Only a non-interactive rim pulses, once, on arming. */
 .glass.armed{outline:2px solid var(--tone);outline-offset:1px}.desk-key.armed{text-decoration:underline;text-underline-offset:.2em}
 @keyframes glass-press{from{transform:scale(.97);opacity:1}to{transform:scale(1.09);opacity:0}}
