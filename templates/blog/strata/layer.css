@@ -17,3 +17,4 @@ body,body.lab,body.explainer,body.brief{color-scheme:dark;--paper:#0e151d;--ink:
 .prose{margin-inline:auto}.article .prose header{border-bottom:1px solid var(--line);padding-bottom:1rem}.article .prose h2{color:var(--ink)}.activity{border:1px solid var(--line);border-inline-start:3px solid var(--spot)}
 @media (prefers-reduced-motion:no-preference){.assembly i{transition:transform .55s cubic-bezier(.2,.8,.2,1)}}
 @media(max-width:46rem){.cover{grid-template-columns:minmax(0,1fr)}.cover h1{font-size:clamp(3rem,13vw,4.6rem)}.viewport{height:185px}.assembly{width:118px}.instrument input:checked~.viewport{--depth:26px}}
+.story-card{--card-ground:#16252f;--card-radius:3px 16px 3px 3px;--card-shadow:3px 4px 0 #273a45}.card-folio{background:repeating-linear-gradient(90deg,transparent 0 11px,#a7f2ce20 11px 12px) bottom/100% 5px no-repeat}

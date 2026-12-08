@@ -28,6 +28,15 @@ try {
       assert.equal(await page.locator('h1').count(),1);
     };
     const listing = async expected => {
+      const boxes=await page.locator('.story-card').evaluateAll(cards=>cards.map(card=>{
+        const title=card.querySelector('.story-title');
+        if(title.clientWidth < card.clientWidth*.65) throw Error('Collapsed card text column');
+        const y=s=>Math.round(card.querySelector(s).getBoundingClientRect().top);
+        return [Math.round(card.getBoundingClientRect().top),y('.story-title'),y('.story-dek'),y('.story-foot')];
+      }));
+      assert.equal(boxes.length,expected.length);
+      for (let i=1;i<boxes.length;i++) if(boxes[i][0]===boxes[i-1][0])
+        assert.deepEqual(boxes[i],boxes[i-1],`Unaligned story rows: ${page.url()}`);
       const hrefs = await page.locator('a').evaluateAll(as=>as.map(a=>a.href));
       assert.deepEqual(hrefs.filter(h=>h.includes('/posts/')).sort(), expected.map(postURL).sort(), `Wrong listing at ${page.url()}`);
     };
