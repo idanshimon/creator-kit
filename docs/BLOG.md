@@ -15,7 +15,7 @@ Use the [matching guide](../skills/blog-creator/references/theme-matching.md) an
 
 ## Pick a visual edition
 
-`--theme paper` (default) keeps the original editorial layout. `--theme strata` uses an ink-dark reading surface and a CSS perspective cover with four etched plates. Check **Separate layers** to open the stack. It works offline without JavaScript, and switches instantly for reduced-motion readers. Both editions render the same articles, categories, links and interactions.
+`--theme paper` (default) keeps the original editorial layout. `--theme strata` uses an ink-dark reading surface and an optical topic index: each etched plate shows a category and its article count. Tap the plate or its label to open the archive. **Separate layers** increases spacing without changing the links. It works offline without JavaScript, and switches instantly for reduced-motion readers. Both editions render the same articles, categories, links and interactions.
 
 Three related editions use original interactive SVG covers and the same content schema:
 
