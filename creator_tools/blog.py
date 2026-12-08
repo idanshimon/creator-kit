@@ -3,6 +3,8 @@ import json
 import re
 from html import escape
 from pathlib import Path
+from .blog_video import prepare_videos, copy_videos, render_videos
+from .blog_social import validate_social, social_links, article_social, social_head
 
 STYLE = Path(__file__).resolve().parents[1] / 'templates/blog/style.css'
 # Optional trusted theme directories: layer.css and cover.html (listing artwork).
@@ -22,8 +24,8 @@ def _unique_keys(pairs):
     return result
 
 
-def _fields(value, names, location):
-    if not isinstance(value, dict) or set(value) != set(names.split()):
+def _fields(value, names, location, optional=()):
+    if not isinstance(value, dict) or set(value).difference(optional) != set(names.split()):
         raise ValueError(f'{location} must be an object with fields: {names}')
 
 
@@ -41,7 +43,7 @@ def _slug(value, location):
 
 def validate(site):
     """Reject malformed content, ambiguous references and unsafe path segments."""
-    _fields(site, 'title description categories posts', 'site')
+    _fields(site, 'title description categories posts', 'site', ('base_url', 'social'))
     _text(site['title'], 'title')
     _text(site['description'], 'description')
     desks = site['categories']
@@ -55,7 +57,7 @@ def validate(site):
     seen = set()
     for i, post in enumerate(site['posts']):
         loc = f'posts[{i}]'
-        _fields(post, 'slug title dek categories format sections interaction', loc)
+        _fields(post, 'slug title dek categories format sections interaction', loc, ('social', 'videos'))
         slug = post['slug']
         _slug(slug, loc)
         if slug in seen:
@@ -82,16 +84,19 @@ def validate(site):
             _text(post['interaction'][key], f'{loc}.interaction.{key}')
 
 
-def _page(site, title, classes, prefix, content):
+    validate_social(site)
+
+
+def _page(site, title, classes, prefix, content, metadata=''):
     brand = escape(site['title'])
     chips = ''.join(f'<a href="{prefix}categories/{slug}/index.html">{escape(label)}</a>'
                     for slug, label in site['categories'].items())
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css"></head>
+<title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css">{metadata}</head>
 <body class="{classes}"><header class="masthead"><a href="{prefix}index.html">{brand}</a>
 <nav class="chips" aria-label="Categories">{chips}</nav></header>
-<main class="wrap">{content}</main><footer><a href="{prefix}index.html">Back to {brand}</a></footer></body></html>
+<main class="wrap">{content}</main><footer><a href="{prefix}index.html">Back to {brand}</a>{social_links(site, 'Follow')}</footer></body></html>
 '''
 
 
@@ -116,8 +121,8 @@ def _story_card(post, prefix, number):
             'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div></article>')
 
 
-def _listing(title, description, posts, prefix, label, cover='', finder=''):
-    cards = ''.join(_story_card(p, prefix, n) for n, p in enumerate(posts, 1))
+def _listing(title, description, posts, prefix, label, cover='', finder='', *, offset=0):
+    cards = ''.join(_story_card(p, prefix, n) for n, p in enumerate(posts, offset + 1))
     intro = f'<p class="eyebrow">{label}</p><h1>{escape(title)}</h1>'
     if description:
         intro += f'<p class="dek">{escape(description)}</p>'
@@ -126,6 +131,35 @@ def _listing(title, description, posts, prefix, label, cover='', finder=''):
     elif finder:
         intro += finder
     return intro + '<div class="cards story-index">' + (cards or '<p>No articles yet.</p>') + '</div>'
+
+
+def _listing_path(base, number):
+    return base / ('index.html' if number == 1 else f'page/{number}/index.html')
+
+
+def _listing_pages(base, title, description, articles, label, page_size, cover='', finder=''):
+    total = len(articles)
+    pages = max(1, (total + page_size - 1) // page_size)
+    for number in range(1, pages + 1):
+        path = _listing_path(base, number)
+        prefix = '../' * len(path.parent.parts)
+        start = (number - 1) * page_size
+        end = min(start + page_size, total)
+        body = _listing(title, description, articles[start:end], prefix, label,
+                        cover if number == 1 else '', finder if number == 1 else '', offset=start)
+        page_title = title
+        if pages > 1:
+            page_title = f'{title} · Page {number} of {pages}'
+            controls = []
+            for dest, rel, text in [(number - 1, 'prev', 'Previous page'), (number + 1, 'next', 'Next page')]:
+                if 1 <= dest <= pages:
+                    href = prefix + _listing_path(base, dest).as_posix()
+                    controls.append(f'<a href="{href}" rel="{rel}">{text}</a>')
+            body += (f'<nav class="chips" aria-label="Pagination"><span>Page {number} of {pages} · '
+                     f'Articles {start+1}–{end} of {total}</span> ' + ' '.join(controls) + '</nav>')
+        elif total:
+            body += f'<p class="meta">Collection total: {total} {"article" if total == 1 else "articles"}</p>'
+        yield path, page_title, prefix, body
 
 
 def _article(post, categories):
@@ -203,7 +237,7 @@ def _stack(site):
     return ''.join(groups)
 
 
-def _finding_panel(posts):
+def _finding_panel(posts, paginated=False):
     # Inert DOM templates keep authored findings escaped and out of keyboard navigation.
     items = ''.join(f'<template><p>{escape(p["interaction"]["reveal"])}</p>'
                     f'<a href="posts/{p["slug"]}/index.html">{escape(p["title"])}</a></template>' for p in posts)
@@ -211,70 +245,79 @@ def _finding_panel(posts):
             '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" '
             'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c0-4.4 3.6-8 8-8 2.5 0 4.6 1 6.1 2.5M20 12c0 4.4-3.6 8-8 8-2.5 0-4.6-1-6.1-2.5M9 12l3-3 3 3-3 3z"/></svg>'
             '<span>Reveal a Surprising Finding</span>'
-            f'<small>{len(posts)} {"POST" if len(posts)==1 else "POSTS"}</small></button>'
+            f'<small>{len(posts)} {"POST" if len(posts)==1 else "POSTS"}{" ON THIS PAGE" if paginated else ""}</small></button>'
             '<div class="finding-result" aria-live="polite" aria-atomic="true">Pick a finding from this issue.</div>'
             '</aside><script defer src="assets/finding.js"></script>')
 
 
-def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
+def build(input_path, output_dir, *, theme='paper', finding_reveal=False, page_size=24):
     """Validate a local JSON file, build into a new directory and return a JSON-ready receipt."""
     site = json.loads(Path(input_path).read_text(encoding='utf-8'), object_pairs_hook=_unique_keys)
     validate(site)
+    videos = prepare_videos(site, Path(input_path).parent)
     if theme not in THEMES:
         raise ValueError(f'Unknown blog theme: {theme}')
+    if type(page_size) is not int or page_size < 1:
+        raise ValueError('page_size must be a positive integer')
+    posts = site['posts']
+    paginated = len(posts) > page_size
+    stack_theme = theme in ('strata-stack', 'strata-stack-light')
     css = STYLE.read_bytes()
     cover = ''
-    if theme in ('strata-stack', 'strata-stack-light'):
+    if stack_theme:
         css += b'\n' + (THEMES['strata']/'layer.css').read_bytes()
     if theme in PLATE_THEMES:
         css += b'\n' + (STYLE.parent/'plate-layout.css').read_bytes()
     if theme_dir := THEMES[theme]:
         css += b'\n' + (theme_dir/'layer.css').read_bytes()
-        cover = (theme_dir/'cover.html').read_text(encoding='utf-8')
+        template = 'archive-cover.html' if stack_theme and paginated else 'cover.html'
+        cover = (theme_dir/template).read_text(encoding='utf-8')
         if theme in PLATE_THEMES:
             links = ''.join(f'<a href="categories/{slug}/index.html"><small>{n:02}</small> {escape(label)}</a>'
                             for n, (slug, label) in enumerate(site['categories'].items(), 1))
             cover = cover.replace('@@DESKS@@', links)
         if '@@TOPICS@@' in cover:
             cover = cover.replace('@@TOPICS@@', _topic_plates(site))
-        if theme in ('strata-stack', 'strata-stack-light'):
+        if stack_theme:
             cover = cover.replace('@@STACK@@', _stack(site)).replace('@@COUNT@@', str(len(site['posts'])))
     finder = ''
     if finding_reveal and site['posts']:
         widget = STYLE.parent/'components'/'finding-reveal'
         css += b'\n' + (widget/'style.css').read_bytes()
-        finder = _finding_panel(site['posts'])
+        # Front-page discovery draws only from that page's cards, never a hidden site-wide deck.
+        finder = _finding_panel(posts[:page_size], paginated)
         script = (widget/'finding.js').read_bytes()
     if theme == 'strata-stack-light':
         css += b'\n' + (theme_dir/'daylight.css').read_bytes()
     out = Path(output_dir).expanduser().absolute()
-    posts = site['posts']
     desks = site['categories']
     out.mkdir(parents=True, exist_ok=False)
+    copy_videos(videos, out)
 
-    def write_page(path, title, classes, prefix, body):
+    def write_page(path, title, classes, prefix, body, metadata=''):
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open('x', encoding='utf-8') as stream:
-            stream.write(_page(site, title, classes, prefix, body))
+            stream.write(_page(site, title, classes, prefix, body, metadata))
 
     (out / 'assets').mkdir()
     (out / 'assets/style.css').write_bytes(css)
-    if theme in ('strata-stack', 'strata-stack-light'):
+    if stack_theme and not paginated:
         (out/'assets/stack.js').write_bytes((theme_dir/'stack.js').read_bytes())
     if finder:
         (out/'assets/finding.js').write_bytes(script)
-    write_page('index.html', site['title'], 'home', '',
-               _listing(site['title'], site['description'], posts, '', 'Publication', cover, finder))
+    for path, title, prefix, body in _listing_pages(Path(), site['title'], site['description'], posts,
+                                                   'Publication', page_size, cover, finder):
+        write_page(path, title, 'home', prefix, body)
     by_category = {slug: [] for slug in desks}
     for post in posts:
         for slug in post['categories']:
             by_category[slug].append(post)
     for slug, label in desks.items():
-        articles = by_category[slug]
-        write_page(f'categories/{slug}/index.html', label, 'archive', '../../',
-                   _listing(label, '', articles, '../../', 'Category archive'))
+        for path, title, prefix, body in _listing_pages(Path('categories')/slug, label, '', by_category[slug],
+                                                       'Category archive', page_size):
+            write_page(path, title, 'archive', prefix, body)
     for post in posts:
         write_page(f'posts/{post["slug"]}/index.html', post['title'], 'article ' + post['format'],
-                   '../../', _article(post, desks))
+                   '../../', _article(post, desks) + render_videos(post, videos) + article_social(site, post), social_head(site, post))
     return {'index': str(out / 'index.html'), 'categories': len(desks), 'posts': len(posts)}

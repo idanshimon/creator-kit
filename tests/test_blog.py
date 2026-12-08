@@ -113,8 +113,11 @@ class BlogTests(unittest.TestCase):
         build(self.source, self.out, theme='strata')
         home = (self.out/'index.html').read_text()
         self.assertIn('Separate layers', home)
-        articles = [h for h in Links(home).hrefs if h.startswith('posts/')]
-        self.assertEqual(len(set(articles)), 250)
+        pages = [self.out/'index.html', *sorted((self.out/'page').glob('*/index.html'),
+                                                key=lambda p: int(p.parent.name))]
+        articles = [(page.parent/h).resolve() for page in pages for h in Links(page.read_text()).hrefs
+                    if 'posts/' in h]
+        self.assertEqual(articles, [(self.out/f'posts/p{i}/index.html').resolve() for i in range(250)])
         for p in self.spec['posts']:
             self.assertTrue((self.out/'posts'/p['slug']/'index.html').is_file())
         self.assertEqual(len(list((self.out/'categories').glob('*/index.html'))), 25)
