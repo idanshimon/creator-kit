@@ -1,0 +1,9 @@
+/* Shared optical-plate layout; each edition owns its art, ink and reading rhythm. */
+.cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,5vw,5rem)}
+.plate{margin:0;display:grid;grid-template-columns:auto 1fr;align-items:center;min-width:0;border:1px solid var(--line);padding:.8rem 1rem;background:var(--panel);font:600 .85rem/1.45 var(--label);color:var(--ink)}
+.plate figcaption{grid-column:span 2;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:.5rem}.plate figcaption small{font-size:inherit;color:var(--quiet)}
+.plate svg{grid-column:span 2;grid-row:2;width:100%;height:auto;max-height:295px;display:block;color:var(--spot)}
+.plate input{accent-color:var(--spot);width:18px;height:18px;margin:0 .65rem 0 0}.plate label{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.plate svg .moving{transform-box:fill-box;transform-origin:center}.plate svg text{font:10px monospace;fill:var(--quiet)}
+@media(prefers-reduced-motion:no-preference){.plate .moving{transition:transform .65s cubic-bezier(.2,.8,.2,1)}}
+@media(max-width:46rem){.cover{grid-template-columns:minmax(0,1fr)}.cover .plate{order:initial}.plate svg{max-height:205px}}

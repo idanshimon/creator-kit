@@ -9,9 +9,21 @@
 3. Give each piece a small interaction that earns its space. In a lab, invite a prediction before revealing the next step. In a brief, ask what happens if a fixed fee is spread over fewer units. State units and assumptions before the reader guesses.
 4. Keep one shared type system and navigation across desks. Use variation in headings, section rhythm and activities to distinguish formats. Don't make a reader relearn the site when they switch subjects.
 
+## From request to edition
+
+Use the [matching guide](../skills/blog-creator/references/theme-matching.md) and [brief template](../skills/blog-creator/templates/editorial-brief.md) to turn audience, reader goal and explicit style requests into a theme, article format and activity.
+
 ## Pick a visual edition
 
 `--theme paper` (default) keeps the original editorial layout. `--theme strata` uses an ink-dark reading surface and a CSS perspective cover with four etched plates. Check **Separate layers** to open the stack. It works offline without JavaScript, and switches instantly for reduced-motion readers. Both editions render the same articles, categories, links and interactions.
+
+Three related editions use original interactive SVG covers and the same content schema:
+
+- `--theme orrery`: violet observatory, wireframe globe and tilting orbit; systems explainers.
+- `--theme relief`: field atlas, lifted contours and numbered article index; economics or field research.
+- `--theme pleat`: warm print journal, folding paper sculpture and bold headlines; design and opinion.
+
+Each ships without JavaScript or external assets; they share `templates/blog/plate-layout.css` for the responsive frame and keyboard control.
 
 To extend Strata, edit `templates/blog/strata/layer.css` (palette, elevation, spacing) or `cover.html` (cover artwork). To add a new edition, register its trusted template directory in `creator_tools.blog.THEMES`; the CLI picks up the name. Keep article data as plain text, never user-supplied theme HTML.
 

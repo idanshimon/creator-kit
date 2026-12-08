@@ -11,6 +11,10 @@ Use for “build a blog”, “turn these notes into an article”, or “make t
 
 Read the request, any supplied sources, and (for an existing publication) its public home, navigation and two representative articles. Look for who reads it now, which topics are growing, and what URLs or branding must survive. State your editorial assumption in one sentence. If the direction is clear, proceed. If it would change the structure or writing, ask **one** useful question: “When a developer and an economics reader both open this, what question should they both leave able to answer?” For a new site with no context ask who the next three pieces are for and what those readers want to do. Don't turn discovery into a questionnaire.
 
+## Match the request to a design
+
+For a site or article request, use the [request-to-theme guide](references/theme-matching.md) and fill the [editorial brief template](templates/editorial-brief.md) before building. Quote the deciding cue, select the article format separately, and give the reader a concrete activity. For text-only social copy, skip visual selection.
+
 ## Pick the output before building
 
 - **Publication:** draft a one-sentence promise, recurring categories with inclusion rules, three opening headlines, and one reader action for each. Keep one identity unless the audiences need substantially different promises. Prototype locally, not in the live site.
@@ -33,7 +37,7 @@ Use the [icon designer](../icon-designer/SKILL.md) for original category marks. 
 
 ## Publication depth
 
-For a futuristic publication, use `blog build --theme strata` on the same JSON. Keep 3D on the cover, with a reader-operated layer control. Keep the text plane stationary. Add future visual editions in the theme registry, not as new article formats.
+For a futuristic publication, use `blog build --theme strata` on the same JSON. For related editions, use `orrery` for systems explainers, `relief` for an indexed field journal, or `pleat` for a bold print column. Keep 3D on the cover, with a reader-operated layer control. Keep the text plane stationary. Add future visual editions in the theme registry, not as new article formats.
 
 ## Build and hand off
 

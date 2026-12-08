@@ -6,7 +6,8 @@ from pathlib import Path
 
 STYLE = Path(__file__).resolve().parents[1] / 'templates/blog/style.css'
 # Optional trusted theme directories: layer.css and cover.html (listing artwork).
-THEMES = {'paper': None, 'strata': STYLE.parent / 'strata'}
+PLATE_THEMES = ('orrery', 'relief', 'pleat')
+THEMES = {'paper': None, **{name: STYLE.parent / name for name in ('strata', *PLATE_THEMES)}}
 FORMATS = {'lab': 'Lab', 'explainer': 'Explainer', 'brief': 'Decision brief'}
 _RESERVED = {'con', 'prn', 'aux', 'nul', *(f'{p}{i}' for p in ('com', 'lpt') for i in range(1, 10))}
 
@@ -133,6 +134,8 @@ def build(input_path, output_dir, *, theme='paper'):
         raise ValueError(f'Unknown blog theme: {theme}')
     css = STYLE.read_bytes()
     cover = ''
+    if theme in PLATE_THEMES:
+        css += b'\n' + (STYLE.parent/'plate-layout.css').read_bytes()
     if theme_dir := THEMES[theme]:
         css += b'\n' + (theme_dir/'layer.css').read_bytes()
         cover = (theme_dir/'cover.html').read_text(encoding='utf-8')

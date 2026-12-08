@@ -54,6 +54,16 @@ try {
       await snap('expanded'); await fit();
       await control.uncheck(); assert.equal(await depth(),compact);
     }
+    const plate = page.locator('.plate');
+    if (await plate.count()) {
+      const toggle = plate.getByRole('checkbox');
+      const mark = plate.locator('.moving').last();
+      const transform = () => mark.evaluate(el => getComputedStyle(el).transform);
+      const before = await transform();
+      await toggle.focus(); await page.keyboard.press('Space');
+      assert.notEqual(await transform(),before);
+      await fit(); await snap('active'); await toggle.uncheck(); assert.equal(await transform(),before);
+    }
     for (const [category,label] of Object.entries(spec.categories)) {
       await follow(archiveURL(category));
       assert.ok((await page.locator('h1').innerText()).includes(label));
