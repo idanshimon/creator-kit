@@ -97,6 +97,12 @@
   },
   {
     "group": "Feature guides",
+    "title": "LinkedIn personal profile cover",
+    "path": "docs/LINKEDIN-COVER.md",
+    "cues": ""
+  },
+  {
+    "group": "Feature guides",
     "title": "Mission Control Orbital Cockpits (`creator.py mission-control`)",
     "path": "docs/MISSION-CONTROL.md",
     "cues": "fleet cockpit workload orbital operator dashboard"
