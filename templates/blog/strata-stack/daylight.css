@@ -1,4 +1,5 @@
 .edge-name{color:#122938;background:linear-gradient(145deg,#fff 0%,#f0f6f7 65%,#e0e9ee);border:1px solid #718695;border-top-color:white;box-shadow:inset 0 -1px 0 #bac9d0;backdrop-filter:none;-webkit-backdrop-filter:none}.edge-title{font-weight:650}.edge-index{font-weight:650}
+.desk-key[data-ink=security]{--key-ink:#852f23}.desk-key[data-ink=ai]{--key-ink:#005a50}.desk-key[data-ink=decision]{--key-ink:#563573}.desk-key[data-ink=economics]{--key-ink:#114f89}
 /* Daylight: drafting vellum, transparent tinted acetate, and registration ink. */
 body,body.lab,body.explainer,body.brief{color-scheme:light;--paper:#f7f5ef;--ink:#172e37;--quiet:#475b62;--line:#a6b1aa;--spot:#075f59;--wash:#e4eee6;--focus:#9d401a;--plate:#176760}
 .glass-desk{border-color:#9caca5;border-radius:6px;background:#fcfcf6;box-shadow:0 3px 0 #d9e0d7}

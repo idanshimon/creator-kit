@@ -192,10 +192,12 @@ def _stack(site):
             attrs = f'href="categories/{slug}/index.html" data-topic="{slug}"'
             number = f'L{start+i+1}'
             signal = _topic_signal(slug, label)
+            kind = re.search(r'data-signal="([a-z]+)"', signal)
+            swatch = kind[1] if kind else 'other'
             plates.append(f'<a {attrs} class="glass" style="--i:{i};z-index:{4-i}" '
                           f'tabindex="-1" aria-label="{escape(label)}">{signal}'
                           f'<span class="edge-name"><small class="edge-index">{number}</small><span class="edge-title">{escape(label)}</span></span></a>')
-            chips.append(f'<a {attrs} class="desk-key"><small>{number}</small> {escape(label)}</a>')
+            chips.append(f'<a {attrs} class="desk-key" data-ink="{swatch}"><small>{number}</small> {escape(label)}</a>')
         groups.append('<div class="stack-stage" aria-hidden="true">'+''.join(plates)+'</div>'
                       '<nav class="desk-keys" aria-label="Topic filters">'+''.join(chips)+'</nav>')
     return ''.join(groups)
@@ -229,6 +231,10 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
     if theme_dir := THEMES[theme]:
         css += b'\n' + (theme_dir/'layer.css').read_bytes()
         cover = (theme_dir/'cover.html').read_text(encoding='utf-8')
+        if theme in PLATE_THEMES:
+            links = ''.join(f'<a href="categories/{slug}/index.html"><small>{n:02}</small> {escape(label)}</a>'
+                            for n, (slug, label) in enumerate(site['categories'].items(), 1))
+            cover = cover.replace('@@DESKS@@', links)
         if '@@TOPICS@@' in cover:
             cover = cover.replace('@@TOPICS@@', _topic_plates(site))
         if theme in ('strata-stack', 'strata-stack-light'):

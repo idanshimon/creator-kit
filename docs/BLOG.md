@@ -19,7 +19,7 @@ Use the [matching guide](../skills/blog-creator/references/theme-matching.md) an
 
 `--theme strata-stack` adds the isometric glass stack as a separate edition. Hover lifts a visual copy of the glass into the light without moving its clickable edge. A reflection crosses once, then settles. Double-click or double-tap the empty stack background to separate or collapse the layers; with keyboard focus on the background, press Enter or Space. Press a plate or its topic chip once to bring it to the front with a single rim pulse, then press again to filter the homepage. Escape cancels the preview; **All** resets it. Without JavaScript each opens the corresponding archive. Try `examples/blog/signal-desk.json`. Choose `--theme strata-stack-light` for Daylight: warm paper, a ruled drafting surface and ink-edged glass. It shares the dark edition’s filters and pointer targets.
 
-Three related editions use original interactive SVG covers and the same content schema:
+Three related editions use original interactive SVG covers, a numbered topic index with direct archive links, and the same content schema:
 
 - `--theme orrery`: violet observatory, wireframe globe and tilting orbit; systems explainers.
 - `--theme relief`: field atlas, lifted contours and numbered article index; economics or field research.
