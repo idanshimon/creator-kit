@@ -34,3 +34,26 @@ body,body.lab,body.explainer,body.brief{color-scheme:dark;--paper:#0e151d;--ink:
 .topic-plate:is(:hover,:focus-visible) :is(.contact,.endpoint){animation:desk-contact 1.1s linear both}
 .topic-plate:is(:hover,:focus-visible) .trace{animation:desk-route .9s ease-out both}
 .topic-plate:is(:hover,:focus-visible) .cursor{animation:desk-cost .9s ease-out both}}
+/* One short phrase per signal; all artwork is stationary in reduced motion. */
+.scan-fan{transform-origin:33px 24px}.capture{transform-origin:48px 17px}.gyre,.crystal{transform-origin:40px 24px}.bolt{stroke-width:2.4}.doorway{opacity:.55}
+@keyframes signal-scan{0%{transform:rotate(-200deg)}78%,100%{transform:rotate(65deg)}}
+@keyframes signal-lock{0%,62%{opacity:0;transform:scale(1.65)}84%,100%{opacity:1;transform:scale(1)}}
+@keyframes signal-field{0%{transform:rotate(-75deg) scaleX(.55)}70%{transform:rotate(12deg) scaleX(1.08)}100%{transform:none}}
+@keyframes signal-crystal{0%{transform:scale(.45) rotate(-45deg)}100%{transform:none}}
+@keyframes signal-shard{0%,18%{transform:translate(var(--dx),var(--dy)) rotate(var(--twist))}78%,100%{transform:none}}
+.shard{transform-box:fill-box;transform-origin:center}.shard-a{--dx:-19px;--dy:7px;--twist:-74deg}.shard-b{--dx:16px;--dy:-4px;--twist:68deg}
+@keyframes signal-door{0%,70%{opacity:0}100%{opacity:1}}
+@keyframes signal-relay{from{stroke-dashoffset:1;opacity:.3}to{stroke-dashoffset:0;opacity:.85}}
+@keyframes signal-breathe{0%,100%{opacity:.65}55%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+:is(.glass.lit,.glass:hover,.topic-plate:hover,.topic-plate:focus-visible) .scan-fan{animation:signal-scan 1.45s ease-out both}
+:is(.glass.lit,.glass:hover,.topic-plate:hover,.topic-plate:focus-visible) .capture{animation:signal-lock 1.45s ease-out both}
+:is(.glass.lit,.glass:hover,.topic-plate:hover,.topic-plate:focus-visible) .gyre{animation:signal-field 1.3s ease-in-out both}
+:is(.glass.lit,.glass:hover,.topic-plate:hover,.topic-plate:focus-visible) .crystal{animation:signal-crystal 1.15s ease-out both}
+:is(.glass.lit,.glass:hover,.topic-plate:hover,.topic-plate:focus-visible) .shard{animation:signal-shard 1.5s cubic-bezier(.26,.65,.25,1) both}
+:is(.glass.lit,.glass:hover,.topic-plate:hover,.topic-plate:focus-visible) .doorway{animation:signal-door 1.6s ease-out both}
+:is(.glass.lit,.glass:hover,.topic-plate:hover,.topic-plate:focus-visible) .bolt{animation:signal-breathe 1.7s ease-in-out both}
+:is(.glass.lit,.glass:hover,.topic-plate:hover,.topic-plate:focus-visible) .relay{animation:signal-relay 1.25s .35s ease-in-out both}
+:is(.glass.lit,.glass:hover,.topic-plate:hover,.topic-plate:focus-visible) .ports{animation:signal-breathe 1.4s .6s ease-in-out both}
+.relay{stroke-dasharray:1}
+}

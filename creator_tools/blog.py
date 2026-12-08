@@ -150,10 +150,10 @@ def _article(post, categories):
 
 # Decorative micro-interactions: never report simulated signals as live telemetry.
 _PLATE_INK = {
-    'security': '<circle cx="40" cy="24" r="18"/><circle cx="40" cy="24" r="10"/><path class="sweep" d="M40 24V6a18 18 0 0 1 7 1.4Z"/><circle class="contact" cx="52" cy="18" r="3"/>',
-    'ai': '<path d="M7 24 30 9 53 24 30 39 7 24h46l19-14"/><path class="trace" pathLength="1" d="M7 24 30 9 53 24 72 10"/><g class="terminals"><circle cx="7" cy="24" r="3"/><circle cx="30" cy="9" r="3"/><circle cx="53" cy="24" r="3"/><circle cx="72" cy="10" r="3"/></g>',
-    'decision': '<path d="M8 24h20l17-14h26M28 24l17 14h26"/><path class="trace" pathLength="1" d="M8 24h20l17-14h26"/><path class="endpoint" d="m63 9 4 4 8-9"/>',
-    'economics': '<path d="M8 38h64M12 32l18-7 18 1 20-16"/><path class="trace" pathLength="1" d="M12 32l18-7 18 1 20-16"/><path class="cursor" d="M68 8v29"/><circle cx="68" cy="10" r="2.5"/>',
+    'security': '<g opacity=".55"><circle cx="33" cy="24" r="20"/><circle cx="33" cy="24" r="12"/><path d="M10 24h6m34 0h6M33 1v5m0 36v5"/></g><g class="scan-fan"><path d="M33 24V4a20 20 0 0 1 11 3Z" fill="currentColor" opacity=".32"/><path d="M33 24V4"/></g><circle cx="48" cy="17" r="2.3" fill="currentColor"/><path class="capture" d="M40 14v-4h5m6 0h5v5m0 5v4h-5m-6 0h-5v-4"/>',
+    'ai': '<g class="core-field"><ellipse cx="40" cy="24" rx="33" ry="8" opacity=".5"/><g class="gyre"><ellipse cx="40" cy="24" rx="12" ry="21" transform="rotate(50 40 24)"/><ellipse cx="40" cy="24" rx="12" ry="21" transform="rotate(-50 40 24)"/></g><g class="crystal"><path d="m40 11 12 13-12 13-12-13zM28 24h24m-12-13v26"/><circle cx="40" cy="24" r="2.5" fill="currentColor"/></g></g>',
+    'decision': '<g class="shard shard-a"><path d="M31 22a10 10 0 0 1 9-15"/><circle cx="31" cy="22" r="2"/></g><g class="shard shard-b"><path d="M40 7a10 10 0 0 1 5 19l5 14H30l5-14-4-4"/><circle cx="45" cy="26" r="2"/></g><path class="doorway" d="M40 19v13m-4-4 4 4 4-4"/>',
+    'economics': '<path d="M22 25a7 7 0 1 1 0-14 11 11 0 0 1 21-1 8 8 0 0 1 12 7 5 5 0 0 1-3 9H22Z"/><path class="bolt" d="m38 15-6 8h7l-6 9"/><g stroke-width="1.3"><path opacity=".38" d="M33 32v3H13v6m20-6h27v6m-20-6v8"/><path class="relay" pathLength="1" d="M33 32v3H13v6m20-6h27v6"/></g><g class="ports" fill="currentColor"><circle cx="13" cy="42" r="2.4"/><circle cx="40" cy="43" r="2.4"/><circle cx="60" cy="42" r="2.4"/></g>',
 }
 
 
