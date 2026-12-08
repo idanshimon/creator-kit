@@ -13,12 +13,29 @@
 ![Local](https://img.shields.io/badge/100%25-local_by_default-ff3cac?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-ffd166?style=for-the-badge)
 
-**Describe it to your coding agent. Get back a narrated, animated, verified MP4.**
+**Build a narrated video, an interactive publication, or an original SVG icon family with your coding agent.**
 <br/>Claude Code · GitHub Copilot CLI · Codex · Hermes — any agent that can read Markdown.
 
 </div>
 
 ---
+
+## Build an interactive publication
+
+One [publication spec](examples/blog/site.json) produces a homepage, category archives and articles. A post can sit under both Engineering and Economics without changing its URL. Choose the edition independently of the article format: `paper` for quiet reading, `strata` for a layered teardown, `orrery` for systems, `relief` for comparisons, or `pleat` for a visual argument.
+
+```bash
+python3 creator.py blog build --theme relief --input examples/blog/site.json --output productions/first-issue
+python3 creator.py icons build --input examples/icons/pressline.json --output productions/first-icons
+```
+
+Open `index.html` in each output folder: one is an offline publication, the other a proof sheet with **12 original SVG icons** in four sizes. Both commands expect a new output directory.
+
+[Blog guide](docs/BLOG.md) · [Match a request to a theme](skills/blog-creator/references/theme-matching.md) · [View the icon proof sheet](skills/icon-designer/references/pressline.png)
+
+## Maintain the kit with an agent
+
+Tell your agent **“update creator-kit.”** The [upgrade skill](skills/kit-upgrade/SKILL.md) inventories tracked components, checks dependency and design guidance, and discovers available frontier models rather than relying on a fixed model name. Its report distinguishes what changed, what stayed, and what was deferred or blocked, with verification for each decision. A maintenance run does not publish your blog.
 
 ## 🎬 The machine
 
