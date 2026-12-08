@@ -20,22 +20,39 @@
 
 ---
 
-## Build an interactive publication
+## Quick start
 
-One [publication spec](examples/blog/site.json) produces a homepage, category archives and articles. A post can sit under both Engineering and Economics without changing its URL. Choose the edition independently of the article format: `paper` for quiet reading, `strata` for a layered teardown, `orrery` for systems, `relief` for comparisons, or `pleat` for a visual argument.
+Build a working blog first. This path needs **Git and Python 3.10+**; it does not need Node, FFmpeg, an API key, or a running server.
 
 ```bash
+git clone https://github.com/idanshimon/creator-kit.git
+cd creator-kit
 python3 creator.py blog build --theme strata --finding-reveal --input examples/blog/site.json --output productions/first-issue
-python3 creator.py icons build --input examples/icons/pressline.json --output productions/first-icons
 ```
 
-**Try the spinning reveal:** open the publication and select **Reveal a Surprising Finding**. The orbit glyph turns once and the panel shows a finding from a real article with its link. Keyboard activation works too; reduced-motion mode reveals the answer immediately without animation.
+Open `productions/first-issue/index.html` in your browser. Select **Reveal a Surprising Finding**, follow its article link, then open a category from the header. To make it yours, copy [the example JSON](examples/blog/site.json), edit a title or finding, and build to a **new output directory**. Building writes local files; it does not publish them.
 
-![Finding reveal button and its article result](docs/assets/readme/finding-reveal.png)
+If you came for video instead, go to [Install the media studio](#install-the-media-studio). For an agent-assisted setup, start with [AGENTS.md](AGENTS.md).
 
-Open `index.html` in each output folder: one is an offline publication, the other a proof sheet with **12 original SVG icons** in four sizes. Both commands expect a new output directory.
+## Build an interactive publication
 
-[Blog guide](docs/BLOG.md) · [Match a request to a theme](skills/blog-creator/references/theme-matching.md) · [View the icon proof sheet](skills/icon-designer/references/pressline.png)
+A publication has one homepage, an archive for each category, and one URL per article, even when it appears in several archives. Choose **what the reader does** (try a lab, understand an explainer, or weigh a decision brief) separately from **how the issue looks**:
+
+| Edition on `main` | What the reader sees |
+|---|---|
+| `paper` | A quiet editorial layout without a 3D cover. |
+| `strata` | Etched topic plates that open category archives. |
+| `orrery` | An orbital ring the reader can tilt. |
+| `relief` | A contour map with layers the reader can lift. |
+| `pleat` | A folded sheet the reader can open. |
+
+![The finding reveal on a generated publication, with the result and its article link](docs/assets/readme/finding-reveal.png)
+
+[Publication schema and examples](docs/BLOG.md) · [Choose an edition](skills/blog-creator/references/theme-matching.md) · [Strata Stack development preview (PR #10)](https://github.com/idanshimon/creator-kit/pull/10)
+
+**Sharing and video:** You can host the generated site on a static host and share its public article URLs. To turn an article into a short video for LinkedIn, Reels, TikTok, or Shorts, use the [reel renderer](docs/REEL.md). Rendering creates a file for you to post; it does not connect to or publish through your social accounts.
+
+**Want icons instead?** Run `python3 creator.py icons build --input examples/icons/pressline.json --output productions/first-icons`, then open `productions/first-icons/index.html` to inspect the [Pressline family](skills/icon-designer/references/pressline.png) at four sizes.
 
 ## Maintain the kit with an agent
 
@@ -205,10 +222,11 @@ Use Creator Kit to make a 9:16 reel from this blog post, 30 seconds, with captio
 Open the Creator Kit studio and help me trim my last video, add music and fade in/out.
 ```
 
-## Quick start
+## Install the media studio
+
+From the cloned repository, run:
 
 ```bash
-git clone <this repo> creator-kit && cd creator-kit
 scripts/bootstrap.sh        # installs pinned tools; safe to re-run
 scripts/smoke.sh            # checks every renderer, then renders a narrated MP4
 python3 creator.py studio   # browser editor at http://127.0.0.1:4318
@@ -225,6 +243,8 @@ and tells you what to install. `--minimal` installs only the editor and CLI.
 
 | Goal | Tool | Start here |
 |---|---|---|
+| Static publication with category archives | `creator.py blog build` | [docs/BLOG.md](docs/BLOG.md) |
+| Original SVG icon family and proof sheet | `creator.py icons build` | [Icon designer](skills/icon-designer/SKILL.md) |
 | Narrated explainer / product walkthrough video | HyperFrames + `creator.py narrate` | [skills/video-production](skills/video-production/SKILL.md) |
 | Narration with many voices, synced timeline | `creator.py narrate` (Kokoro, Qwen3, Chatterbox, F5, Azure Speech) | [docs/VOICES.md](docs/VOICES.md) |
 | Animated title cards and motion graphics | `creator.py motion` (GSAP) + `creator.py showcase` | [docs/GSAP.md](docs/GSAP.md), [docs/SHOWCASE.md](docs/SHOWCASE.md) |
