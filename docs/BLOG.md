@@ -27,6 +27,10 @@ Each ships without JavaScript or external assets; they share `templates/blog/pla
 
 To extend Strata, edit `templates/blog/strata/layer.css` (palette, elevation, spacing) or `cover.html` (cover artwork). To add a new edition, register its trusted template directory in `creator_tools.blog.THEMES`; the CLI picks up the name. Keep article data as plain text, never user-supplied theme HTML.
 
+## Finding roulette (optional)
+
+Add `--finding-reveal` to any blog build for an orbiting emerald/cyan/violet button on the home page. Each click spins the icon once and reveals a post’s actual `interaction.reveal` with its article link. Use it when the reveals make sense out of context; write complete findings rather than bare answers. The count comes from the input, the deck cycles without immediate repeats when possible, and reduced-motion readers see the result without animation. No JavaScript means no button; the article list still works.
+
 ## Build a local preview
 
 From the Creator Kit root, with Python 3.10+:

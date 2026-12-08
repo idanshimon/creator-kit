@@ -39,6 +39,10 @@ Use the [icon designer](../icon-designer/SKILL.md) for original category marks. 
 
 For a futuristic publication, use `blog build --theme strata` on the same JSON. For related editions, use `orrery` for systems explainers, `relief` for an indexed field journal, or `pleat` for a bold print column. Keep 3D on the cover, with a reader-operated layer control. Keep the text plane stationary. Add future visual editions in the theme registry, not as new article formats.
 
+## Discovery button
+
+When a user asks for an orbiting border, spinning reveal button or finding roulette, use `blog build --finding-reveal` with the chosen edition. Use complete, sourced reveal sentences; keep the result and count tied to the actual posts. Use motion on the control, not on the prose.
+
 ## Build and hand off
 
 Start with [the publication recipe](../../docs/BLOG.md) and [the editable example](../../examples/blog/site.json). Work in a new production directory. Build native, clearly labelled activities: “Reveal the next request” is better than “Click here”. The conclusion belongs in the prose; participation should deepen understanding, not be a prerequisite to reading. Use a comfortable narrow text column, larger body type, underlined links, visible keyboard focus and generous tap areas. Don't add motion just to fill space.
