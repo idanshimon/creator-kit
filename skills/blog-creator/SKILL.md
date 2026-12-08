@@ -27,6 +27,10 @@ A category is a shelf a reader would browse; a format is how a reader learns. An
 
 Keep a source note for every changeable claim. For code, record the version and what actually ran; for economics, the date, units, denominator and source. If the evidence isn't available, qualify or remove the claim. Don't convert private material into public examples without permission.
 
+## Category and action icons
+
+Use the [icon designer](../icon-designer/SKILL.md) for original category marks. Keep the written desk or action label next to the mark. No emoji placeholders or decorative icon on every heading.
+
 ## Build and hand off
 
 Start with [the publication recipe](../../docs/BLOG.md) and [the editable example](../../examples/blog/site.json). Work in a new production directory. Build native, clearly labelled activities: “Reveal the next request” is better than “Click here”. The conclusion belongs in the prose; participation should deepen understanding, not be a prerequisite to reading. Use a comfortable narrow text column, larger body type, underlined links, visible keyboard focus and generous tap areas. Don't add motion just to fill space.

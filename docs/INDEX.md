@@ -17,6 +17,7 @@ Making things:
 - [Production bundle](BUNDLE.md): manifest with hashes, durations and open decisions
 
 Design and quality:
+- [Custom SVG icons](../skills/icon-designer/SKILL.md): draw an original family and proof it at interface sizes
 - [Styles and design gate](STYLES.md): brand palettes and `design-check`
 - [UI decisions](UI-DECISIONS.md): rules learned from real dashboards
 

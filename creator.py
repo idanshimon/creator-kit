@@ -42,6 +42,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description='Creator: explicit model calls, reviewable edit plans, local FFmpeg rendering. No automatic uploads.')
     parser.add_argument('--inventory', default=str(ROOT/'local'/'azure-inventory.json'), help='Local Azure deployment inventory JSON')
     sub = parser.add_subparsers(dest='command', required=True)
+    icon_build = sub.add_parser('icons', help='Original SVG icon families').add_subparsers(dest='icon_action', required=True).add_parser('build')
+    icon_build.add_argument('--input', default=str(ROOT/'examples/icons/pressline.json'), help='JSON icon family')
+    icon_build.add_argument('--output', required=True, help='New directory for SVGs and proof sheet')
     blog = sub.add_parser('blog', help='Build an offline category-based publication')
     blog_build = blog.add_subparsers(dest='blog_action', required=True).add_parser('build', help='Generate a static site from JSON')
     blog_build.add_argument('--input', required=True, help='Publication JSON with categories and posts')
@@ -244,6 +247,10 @@ def main(argv=None):
             cmd.add_argument('--quality',default='low',choices=['low','medium','high'])
     args = parser.parse_args(argv)
     try:
+        if args.command == 'icons':
+            from creator_tools import icons
+            print(json.dumps(icons.build(args.input, args.output), indent=2))
+            return 0
         if args.command == 'blog':
             from creator_tools import blog
             print(json.dumps(blog.build(args.input, args.output), indent=2))

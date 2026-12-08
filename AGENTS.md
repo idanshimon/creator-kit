@@ -52,6 +52,7 @@ Load the kit's skills before producing anything:
 
 | Skill | Use it for |
 |---|---|
+| `skills/icon-designer/` | Draw original SVG families for articles, navigation, controls and status |
 | `skills/blog-creator/` | Plan a multi-subject blog, write an interactive article, or draft a LinkedIn post |
 | `skills/creator-studio/` | Router: which tool for which job, design rules, style choice, verification |
 | `skills/video-production/` | Narrated explainer and walkthrough videos, end to end |
