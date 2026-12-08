@@ -16,6 +16,8 @@ Making things:
 - [Living wall](WALL.md): hero of past work as drifting columns
 - [Production bundle](BUNDLE.md): manifest with hashes, durations and open decisions
 
+Maintenance: [Agentic whole-kit updates](../skills/kit-upgrade/SKILL.md) — inventory, live model selection, creative trials and verification.
+
 Design and quality:
 - [Custom SVG icons](../skills/icon-designer/SKILL.md): draw an original family and proof it at interface sizes
 - [Styles and design gate](STYLES.md): brand palettes and `design-check`

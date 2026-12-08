@@ -5,6 +5,8 @@ videos, motion graphics, interactive diagrams and data stories. Read this whole 
 before doing anything. It tells you how to set the kit up, how to make things with it,
 and the rules that keep the output honest.
 
+**Maintenance trigger:** For “update creator-kit” or “upgrade the kit”, execute [the whole-kit upgrade skill](skills/kit-upgrade/SKILL.md), starting with the tracked-component inventory and live frontier-model discovery.
+
 ## 1. Bootstrap (first session on a machine)
 
 Do these in order. Do not skip the proof in step 5.
