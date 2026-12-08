@@ -1,13 +1,16 @@
 """Generate an offline publication from a plain-text JSON editorial spec."""
 import json
 import re
+from collections import Counter
 from html import escape
+from itertools import combinations
 from pathlib import Path
 
 STYLE = Path(__file__).resolve().parents[1] / 'templates/blog/style.css'
 # Optional trusted theme directories: layer.css and cover.html (listing artwork).
 PLATE_THEMES = ('orrery', 'relief', 'pleat')
-THEMES = {'paper': None, **{name: STYLE.parent / name for name in ('strata', *PLATE_THEMES)}}
+THEMES = {'paper': None, **{name: STYLE.parent / name for name in ('strata', 'strata-stack', *PLATE_THEMES)}}
+THEMES['strata-stack-light'] = THEMES['strata-stack']  # Same structure and hit targets, different materials.
 FORMATS = {'lab': 'Lab', 'explainer': 'Explainer', 'brief': 'Decision brief'}
 _RESERVED = {'con', 'prn', 'aux', 'nul', *(f'{p}{i}' for p in ('com', 'lpt') for i in range(1, 10))}
 
@@ -108,14 +111,14 @@ def _story_card(post, prefix, number):
     art = ('<svg class="story-mark" aria-hidden="true" focusable="false" viewBox="0 0 78 54" '
            'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
            + _MARKS[fmt] + '</svg>')
-    return (f'<article class="card story-card"><div class="card-folio">{art}<span>{number:02d}</span></div>'
+    return (f'<article class="card story-card" data-desks="{" ".join(post["categories"])}"><div class="card-folio">{art}<span>{number:02d}</span></div>'
             f'<p class="story-kind">{FORMATS[fmt]}</p><h2 class="story-title"><a href="{prefix}posts/{post["slug"]}/index.html">'
             f'{escape(post["title"])}</a></h2><p class="story-dek">{escape(post["dek"])}</p>'
             f'<div class="story-foot" aria-hidden="true">{_ACTIONS[fmt]}<svg width="19" height="19" viewBox="0 0 24 24" fill="none" '
             'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div></article>')
 
 
-def _listing(title, description, posts, prefix, label, cover='', finder=''):
+def _listing(title, description, posts, prefix, label, cover='', finder='', before_cards=''):
     cards = ''.join(_story_card(p, prefix, n) for n, p in enumerate(posts, 1))
     intro = f'<p class="eyebrow">{label}</p><h1>{escape(title)}</h1>'
     if description:
@@ -124,7 +127,7 @@ def _listing(title, description, posts, prefix, label, cover='', finder=''):
         intro = f'<header class="cover"><div>{intro}{finder}</div>{cover}</header>'
     elif finder:
         intro += finder
-    return intro + '<div class="cards story-index">' + (cards or '<p>No articles yet.</p>') + '</div>'
+    return intro + before_cards + '<div class="cards story-index">' + (cards or '<p>No articles yet.</p>') + '</div>'
 
 
 def _article(post, categories):
@@ -149,10 +152,10 @@ def _article(post, categories):
 
 # Decorative micro-interactions: never report simulated signals as live telemetry.
 _PLATE_INK = {
-    'security': '<circle cx="40" cy="24" r="18"/><circle cx="40" cy="24" r="10"/><path class="sweep" d="M40 24V6a18 18 0 0 1 7 1.4Z"/><circle class="contact" cx="52" cy="18" r="3"/>',
-    'ai': '<path d="M7 24 30 9 53 24 30 39 7 24h46l19-14"/><path class="trace" pathLength="1" d="M7 24 30 9 53 24 72 10"/><g class="terminals"><circle cx="7" cy="24" r="3"/><circle cx="30" cy="9" r="3"/><circle cx="53" cy="24" r="3"/><circle cx="72" cy="10" r="3"/></g>',
-    'decision': '<path d="M8 24h20l17-14h26M28 24l17 14h26"/><path class="trace" pathLength="1" d="M8 24h20l17-14h26"/><path class="endpoint" d="m63 9 4 4 8-9"/>',
-    'economics': '<path d="M8 38h64M12 32l18-7 18 1 20-16"/><path class="trace" pathLength="1" d="M12 32l18-7 18 1 20-16"/><path class="cursor" d="M68 8v29"/><circle cx="68" cy="10" r="2.5"/>',
+    'security': '<g opacity=".55"><circle cx="33" cy="24" r="20"/><circle cx="33" cy="24" r="12"/><path d="M10 24h6m34 0h6M33 1v5m0 36v5"/></g><g class="scan-fan"><path d="M33 24V4a20 20 0 0 1 11 3Z" fill="currentColor" opacity=".32"/><path d="M33 24V4"/></g><circle cx="48" cy="17" r="2.3" fill="currentColor"/><path class="capture" d="M40 14v-4h5m6 0h5v5m0 5v4h-5m-6 0h-5v-4"/>',
+    'ai': '<g class="core-field"><ellipse cx="40" cy="24" rx="33" ry="8" opacity=".5"/><g class="gyre"><ellipse cx="40" cy="24" rx="12" ry="21" transform="rotate(50 40 24)"/><ellipse cx="40" cy="24" rx="12" ry="21" transform="rotate(-50 40 24)"/></g><g class="crystal"><path d="m40 11 12 13-12 13-12-13zM28 24h24m-12-13v26"/><circle cx="40" cy="24" r="2.5" fill="currentColor"/></g></g>',
+    'decision': '<g class="shard shard-a"><path d="M31 22a10 10 0 0 1 9-15"/><circle cx="31" cy="22" r="2"/></g><g class="shard shard-b"><path d="M40 7a10 10 0 0 1 5 19l5 14H30l5-14-4-4"/><circle cx="45" cy="26" r="2"/></g><path class="doorway" d="M40 19v13m-4-4 4 4 4-4"/>',
+    'economics': '<path d="M22 25a7 7 0 1 1 0-14 11 11 0 0 1 21-1 8 8 0 0 1 12 7 5 5 0 0 1-3 9H22Z"/><path class="bolt" d="m38 15-6 8h7l-6 9"/><g stroke-width="1.3"><path opacity=".38" d="M33 32v3H13v6m20-6h27v6m-20-6v8"/><path class="relay" pathLength="1" d="M33 32v3H13v6m20-6h27v6"/></g><g class="ports" fill="currentColor"><circle cx="13" cy="42" r="2.4"/><circle cx="40" cy="43" r="2.4"/><circle cx="60" cy="42" r="2.4"/></g>',
 }
 
 
@@ -181,6 +184,27 @@ def _topic_plates(site):
         for n, (slug, label) in enumerate(site['categories'].items(), 1))
 
 
+def _stack(site):
+    # Four layers per instrument keep every exposed edge reachable at phone widths.
+    topics = list(site['categories'].items())
+    groups = []
+    for start in range(0, len(topics), 4):
+        plates, chips = [], []
+        for i, (slug, label) in enumerate(topics[start:start+4]):
+            attrs = f'href="categories/{slug}/index.html" data-topic="{slug}"'
+            number = f'L{start+i+1}'
+            signal = _topic_signal(slug, label)
+            kind = re.search(r'data-signal="([a-z]+)"', signal)
+            swatch = kind[1] if kind else 'other'
+            plates.append(f'<a {attrs} class="glass" style="--i:{i};z-index:{4-i}" '
+                          f'tabindex="-1" aria-label="{escape(label)}">{signal}'
+                          f'<span class="edge-name"><small class="edge-index">{number}</small><span class="edge-title">{escape(label)}</span></span></a>')
+            chips.append(f'<a {attrs} class="desk-key" data-ink="{swatch}"><small>{number}</small> {escape(label)}</a>')
+        groups.append('<div class="stack-stage" aria-hidden="true">'+''.join(plates)+'</div>'
+                      '<nav class="desk-keys" aria-label="Topic filters">'+''.join(chips)+'</nav>')
+    return ''.join(groups)
+
+
 def _finding_panel(posts):
     # Inert DOM templates keep authored findings escaped and out of keyboard navigation.
     items = ''.join(f'<template><p>{escape(p["interaction"]["reveal"])}</p>'
@@ -194,7 +218,25 @@ def _finding_panel(posts):
             '</aside><script defer src="assets/finding.js"></script>')
 
 
-def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
+def _signal_map(site):
+    counts, shared = Counter(), Counter()
+    for post in site['posts']:
+        counts.update(post['categories'])
+        shared.update(combinations(sorted(post['categories']), 2))
+    hubs = ''.join(f'<button type="button" data-hub="{slug}" aria-pressed="false">{escape(label)} '
+                   f'<b>{counts[slug]}</b></button>' for slug, label in site['categories'].items())
+    edges = ''.join(f'<path data-pair="{a} {b}" data-shared="{count}"/>' for (a, b), count in shared.items())
+    hint = 'Lines connect desks that share articles.' if shared else 'No articles are cross-listed.'
+    return (f'<section class="signal-map" aria-label="Domain Signal Map" hidden><div><p class="eyebrow">Topic index</p>'
+            f'<h2>Domain Signal Map</h2><p>{hint} Select a desk to filter the listing.</p>'
+            f'<button type="button" data-hub="" aria-pressed="true">ALL <b>{len(site["posts"])}</b></button>'
+            '</div>'
+            f'<div class="signal-hubs">{hubs}<svg aria-hidden="true">{edges}</svg></div>'
+            '<p class="signal-preview" role="status"></p></section>'
+            '<script defer src="assets/signal-map.js"></script>')
+
+
+def build(input_path, output_dir, *, theme='paper', finding_reveal=False, signal_map=False):
     """Validate a local JSON file, build into a new directory and return a JSON-ready receipt."""
     site = json.loads(Path(input_path).read_text(encoding='utf-8'), object_pairs_hook=_unique_keys)
     validate(site)
@@ -202,19 +244,34 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
         raise ValueError(f'Unknown blog theme: {theme}')
     css = STYLE.read_bytes()
     cover = ''
+    if theme in ('strata-stack', 'strata-stack-light'):
+        css += b'\n' + (THEMES['strata']/'layer.css').read_bytes()
     if theme in PLATE_THEMES:
         css += b'\n' + (STYLE.parent/'plate-layout.css').read_bytes()
     if theme_dir := THEMES[theme]:
         css += b'\n' + (theme_dir/'layer.css').read_bytes()
         cover = (theme_dir/'cover.html').read_text(encoding='utf-8')
+        if theme in PLATE_THEMES:
+            links = ''.join(f'<a href="categories/{slug}/index.html"><small>{n:02}</small> {escape(label)}</a>'
+                            for n, (slug, label) in enumerate(site['categories'].items(), 1))
+            cover = cover.replace('@@DESKS@@', links)
         if '@@TOPICS@@' in cover:
             cover = cover.replace('@@TOPICS@@', _topic_plates(site))
+        if theme in ('strata-stack', 'strata-stack-light'):
+            cover = cover.replace('@@STACK@@', _stack(site)).replace('@@COUNT@@', str(len(site['posts'])))
     finder = ''
     if finding_reveal and site['posts']:
         widget = STYLE.parent/'components'/'finding-reveal'
         css += b'\n' + (widget/'style.css').read_bytes()
         finder = _finding_panel(site['posts'])
         script = (widget/'finding.js').read_bytes()
+    if theme == 'strata-stack-light':
+        css += b'\n' + (theme_dir/'daylight.css').read_bytes()
+    map_panel = ''
+    if signal_map:
+        widget_dir = STYLE.parent/'components'/'signal-map'
+        css += b'\n' + (widget_dir/'style.css').read_bytes()
+        map_panel = _signal_map(site)
     out = Path(output_dir).expanduser().absolute()
     posts = site['posts']
     desks = site['categories']
@@ -228,10 +285,18 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
 
     (out / 'assets').mkdir()
     (out / 'assets/style.css').write_bytes(css)
+    if theme in ('strata-stack', 'strata-stack-light'):
+        (out/'assets/stack.js').write_bytes((theme_dir/'stack.js').read_bytes())
     if finder:
         (out/'assets/finding.js').write_bytes(script)
-    write_page('index.html', site['title'], 'home', '',
-               _listing(site['title'], site['description'], posts, '', 'Publication', cover, finder))
+    filter_script = ''
+    if signal_map or theme in ('strata-stack', 'strata-stack-light'):
+        (out/'assets/listing-filter.js').write_bytes((STYLE.parent/'listing-filter.js').read_bytes())
+        filter_script = '<script defer src="assets/listing-filter.js"></script>'
+    if signal_map:
+        (out/'assets/signal-map.js').write_bytes((widget_dir/'signal-map.js').read_bytes())
+    write_page('index.html', site['title'], 'home', '', filter_script +
+               _listing(site['title'], site['description'], posts, '', 'Publication', cover, finder, map_panel))
     by_category = {slug: [] for slug in desks}
     for post in posts:
         for slug in post['categories']:

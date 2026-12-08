@@ -15,9 +15,11 @@ Use the [matching guide](../skills/blog-creator/references/theme-matching.md) an
 
 ## Pick a visual edition
 
-`--theme paper` (default) keeps the original editorial layout. `--theme strata` uses an ink-dark reading surface and an optical topic index: each etched plate shows a category and its article count. Tap the plate or its label to open the archive. **Separate layers** increases spacing without changing the links. It works offline without JavaScript, and switches instantly for reduced-motion readers. Security, AI Systems, Decision and Cloud/Economics plates have distinct decorative signals on hover or keyboard focus: a radar contact, a routed pulse, a chosen branch and a cost cursor. Matching uses the category slug and label; unmatched desks keep the optical etching. The drawings are navigation cues, not live measurements. Both editions render the same articles, categories, links and interactions.
+`--theme paper` (default) keeps the original editorial layout. `--theme strata` uses an ink-dark reading surface and an optical topic index: each etched plate shows a category and its article count. Tap the plate or its label to open the archive. **Separate layers** increases spacing without changing the links. It works offline without JavaScript, and switches instantly for reduced-motion readers. Security, AI Systems, Decision and Cloud/Economics plates have distinct decorative signals on hover or keyboard focus: a radar lock, a folding orbital core, fragments that align into a keyhole, and a cloud pulse that reaches network endpoints. Matching uses the category slug and label; unmatched desks keep the optical etching. The drawings are navigation cues, not live measurements. Both editions render the same articles, categories, links and interactions.
 
-Three related editions use original interactive SVG covers and the same content schema:
+`--theme strata-stack` adds the isometric glass stack as a separate edition. Hover lifts a visual copy of the glass into the light without moving its clickable edge. A reflection crosses once, then settles. Double-click or double-tap the empty stack background to separate or collapse the layers; with keyboard focus on the background, press Enter or Space. Press a plate or its topic chip once to bring it to the front with a single rim pulse, then press again to filter the homepage. Escape cancels the preview; **All** resets it. Without JavaScript each opens the corresponding archive. Try `examples/blog/signal-desk.json`. Choose `--theme strata-stack-light` for Daylight: warm paper, a ruled drafting surface and ink-edged glass. It shares the dark edition’s filters and pointer targets.
+
+Three related editions use original interactive SVG covers, a numbered topic index with direct archive links, and the same content schema:
 
 - `--theme orrery`: violet observatory, wireframe globe and tilting orbit; systems explainers.
 - `--theme relief`: field atlas, lifted contours and numbered article index; economics or field research.
@@ -30,6 +32,16 @@ To extend Strata, edit `templates/blog/strata/layer.css` (palette, elevation, sp
 ## Finding roulette (optional)
 
 Add `--finding-reveal` to any blog build for an orbiting emerald/cyan/violet button on the home page. Each click spins the icon once and reveals a post’s actual `interaction.reveal` with its article link. Use it when the reveals make sense out of context; write complete findings rather than bare answers. The count comes from the input, the deck cycles without immediate repeats when possible, and reduced-motion readers see the result without animation. No JavaScript means no button; the article list still works.
+
+## Domain Signal Map (optional)
+
+```sh
+python3 creator.py blog build --signal-map --input examples/blog/site.json --output productions/blog-map
+```
+
+The homepage map works offline with any edition and can be combined with `--finding-reveal`. Each desk shows its article count, including zero; **ALL** counts each article once. A line means the two desks share at least one article. In the example, Computing and Economics share *A receipt in whole cents*; Workbench has no line.
+
+Hover or focus a desk to trace its lines and read the number of shared articles per neighbor. Previewing leaves the listing alone. Click, tap, or press Enter or Space on a desk to filter the existing cards; **ALL** restores their original order. Both glass-stack editions share that selection, but retain their own two-press controls. Reduced motion keeps the traces still. Without JavaScript the map stays hidden and the complete listing and archive links remain usable.
 
 ## Build a local preview
 

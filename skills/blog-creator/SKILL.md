@@ -37,7 +37,14 @@ Use the [icon designer](../icon-designer/SKILL.md) for original category marks. 
 
 ## Publication depth
 
-For a futuristic publication, use `blog build --theme strata` on the same JSON. For related editions, use `orrery` for systems explainers, `relief` for an indexed field journal, or `pleat` for a bold print column. Keep 3D on the cover, with a reader-operated layer control. Keep the text plane stationary. Add future visual editions in the theme registry, not as new article formats.
+For a futuristic publication, use `blog build --theme strata` (or `--theme strata-stack` / `strata-stack-light` for the fixed-hit-area 3D glass stack) on the same JSON, optionally paired with `--finding-reveal`. For related editions, use `orrery` for systems explainers, `relief` for an indexed field journal, or `pleat` for a bold print column. Keep 3D on the cover, with a reader-operated layer control. Keep the text plane stationary. Add future visual editions in the theme registry, not as new article formats.
+
+Interactive craft rules for multi-domain publications:
+- **Derive every count and discovery pool from one manifest.** Never hand-edit duplicate article/topic counts across widgets; when a post is added or edited, badges, filters, and finding reveals must update together.
+- **Cut self-explanatory chrome.** Omit filler labels like "Plate 01", "Live Category Slideshow", or "Hover a plate"; let resting silhouettes, active states, and clean motion carry the affordance.
+- **Keep hit targets stationary.** Lift a `pointer-events: none` optical projection clone (the `strata-stack` `.lens-plane` pattern) instead of translating a `:hover` anchor out from under the cursor, and keep footer controls on a single `flex-wrap: nowrap` row so hover hints never shift buttons.
+- **Prefer bespoke inline SVG card diagrams over cropped social-card screenshots** so thumbnails explain the article at a glance in both dark and light themes.
+- **Make filtering and ordering obvious.** Pair format filters with a chronological sort toggle (`Newest first` / `Oldest first`) and removable active filter chips instead of repeating topic rows in multiple places.
 
 ## Discovery button
 

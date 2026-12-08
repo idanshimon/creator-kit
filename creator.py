@@ -49,6 +49,7 @@ def main(argv=None):
     blog_build = blog.add_subparsers(dest='blog_action', required=True).add_parser('build', help='Generate a static site from JSON')
     from creator_tools.blog import THEMES
     blog_build.add_argument('--theme', choices=tuple(THEMES), default='paper', help='Publication design; independent of article format')
+    blog_build.add_argument('--signal-map', action='store_true', help='Map category overlaps and filter homepage articles')
     blog_build.add_argument('--finding-reveal', action='store_true', help='Add a spinning discovery button to the homepage')
     blog_build.add_argument('--input', required=True, help='Publication JSON with categories and posts')
     blog_build.add_argument('--output', required=True, help='New site directory; never overwrite')
@@ -256,7 +257,8 @@ def main(argv=None):
             return 0
         if args.command == 'blog':
             from creator_tools import blog
-            print(json.dumps(blog.build(args.input, args.output, theme=args.theme, finding_reveal=args.finding_reveal), indent=2))
+            print(json.dumps(blog.build(args.input, args.output, theme=args.theme, finding_reveal=args.finding_reveal,
+                                        signal_map=args.signal_map), indent=2))
             return 0
         if args.command == 'fabric':
             from creator_tools import fabric_export
