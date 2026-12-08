@@ -9,6 +9,12 @@
 3. Give each piece a small interaction that earns its space. In a lab, invite a prediction before revealing the next step. In a brief, ask what happens if a fixed fee is spread over fewer units. State units and assumptions before the reader guesses.
 4. Keep one shared type system and navigation across desks. Use variation in headings, section rhythm and activities to distinguish formats. Don't make a reader relearn the site when they switch subjects.
 
+## Pick a visual edition
+
+`--theme paper` (default) keeps the original editorial layout. `--theme strata` uses an ink-dark reading surface and a CSS perspective cover with four etched plates. Check **Separate layers** to open the stack. It works offline without JavaScript, and switches instantly for reduced-motion readers. Both editions render the same articles, categories, links and interactions.
+
+To extend Strata, edit `templates/blog/strata/layer.css` (palette, elevation, spacing) or `cover.html` (cover artwork). To add a new edition, register its trusted template directory in `creator_tools.blog.THEMES`; the CLI picks up the name. Keep article data as plain text, never user-supplied theme HTML.
+
 ## Build a local preview
 
 From the Creator Kit root, with Python 3.10+:

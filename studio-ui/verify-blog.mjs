@@ -44,6 +44,16 @@ try {
     const snap = label => page.screenshot({path:path.join(shots,`${name}-${label}.png`), fullPage:true});
     await page.goto(url());
     await fit(); await listing(spec.posts); await snap('home');
+    const control = page.getByRole('checkbox', {name:'Separate layers'});
+    if (await control.count()) {
+      const top = page.locator('.assembly i').last();
+      const depth = () => top.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m43);
+      const compact = await depth();
+      await control.focus(); await page.keyboard.press('Space');
+      assert.ok(await depth() > compact && compact > 0);
+      await snap('expanded'); await fit();
+      await control.uncheck(); assert.equal(await depth(),compact);
+    }
     for (const [category,label] of Object.entries(spec.categories)) {
       await follow(archiveURL(category));
       assert.ok((await page.locator('h1').innerText()).includes(label));

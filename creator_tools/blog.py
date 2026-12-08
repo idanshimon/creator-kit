@@ -5,6 +5,8 @@ from html import escape
 from pathlib import Path
 
 STYLE = Path(__file__).resolve().parents[1] / 'templates/blog/style.css'
+# Optional trusted theme directories: layer.css and cover.html (listing artwork).
+THEMES = {'paper': None, 'strata': STYLE.parent / 'strata'}
 FORMATS = {'lab': 'Lab', 'explainer': 'Explainer', 'brief': 'Decision brief'}
 _RESERVED = {'con', 'prn', 'aux', 'nul', *(f'{p}{i}' for p in ('com', 'lpt') for i in range(1, 10))}
 
@@ -91,13 +93,16 @@ def _page(site, title, classes, prefix, content):
 '''
 
 
-def _listing(title, description, posts, prefix, label):
+def _listing(title, description, posts, prefix, label, cover=''):
     cards = ''.join(f'<article class="card"><p class="eyebrow">{FORMATS[p["format"]]}</p>'
                     f'<h2><a href="{prefix}posts/{p["slug"]}/index.html">{escape(p["title"])}</a></h2>'
                     f'<p>{escape(p["dek"])}</p></article>' for p in posts)
-    return (f'<p class="eyebrow">{label}</p><h1>{escape(title)}</h1>'
-            + (f'<p class="dek">{escape(description)}</p>' if description else '')
-            + '<div class="cards">' + (cards or '<p>No articles yet.</p>') + '</div>')
+    intro = f'<p class="eyebrow">{label}</p><h1>{escape(title)}</h1>'
+    if description:
+        intro += f'<p class="dek">{escape(description)}</p>'
+    if cover:
+        intro = f'<header class="cover"><div>{intro}</div>{cover}</header>'
+    return intro + '<div class="cards">' + (cards or '<p>No articles yet.</p>') + '</div>'
 
 
 def _article(post, categories):
@@ -120,11 +125,17 @@ def _article(post, categories):
     return '\n'.join(body)
 
 
-def build(input_path, output_dir):
+def build(input_path, output_dir, *, theme='paper'):
     """Validate a local JSON file, build into a new directory and return a JSON-ready receipt."""
     site = json.loads(Path(input_path).read_text(encoding='utf-8'), object_pairs_hook=_unique_keys)
     validate(site)
+    if theme not in THEMES:
+        raise ValueError(f'Unknown blog theme: {theme}')
     css = STYLE.read_bytes()
+    cover = ''
+    if theme_dir := THEMES[theme]:
+        css += b'\n' + (theme_dir/'layer.css').read_bytes()
+        cover = (theme_dir/'cover.html').read_text(encoding='utf-8')
     out = Path(output_dir).expanduser().absolute()
     posts = site['posts']
     desks = site['categories']
@@ -139,9 +150,13 @@ def build(input_path, output_dir):
     (out / 'assets').mkdir()
     (out / 'assets/style.css').write_bytes(css)
     write_page('index.html', site['title'], 'home', '',
-               _listing(site['title'], site['description'], posts, '', 'Publication'))
+               _listing(site['title'], site['description'], posts, '', 'Publication', cover))
+    by_category = {slug: [] for slug in desks}
+    for post in posts:
+        for slug in post['categories']:
+            by_category[slug].append(post)
     for slug, label in desks.items():
-        articles = (p for p in posts if slug in p['categories'])
+        articles = by_category[slug]
         write_page(f'categories/{slug}/index.html', label, 'archive', '../../',
                    _listing(label, '', articles, '../../', 'Category archive'))
     for post in posts:

@@ -105,6 +105,20 @@ class BlogTests(unittest.TestCase):
         self.assertIn('duplicate', result.stderr)
         self.assertFalse(self.out.exists())
 
+    def test_strata_scales_without_changing_canonical_links(self):
+        from creator_tools.blog import build
+        self.spec['categories'] = {f'c{i}': f'Desk {i}' for i in range(25)}
+        self.spec['posts'] = [dict(POST, slug=f'p{i}', categories=['c0', f'c{1+i%24}']) for i in range(250)]
+        self.source.write_text(json.dumps(self.spec))
+        build(self.source, self.out, theme='strata')
+        home = (self.out/'index.html').read_text()
+        self.assertIn('Separate layers', home)
+        articles = [h for h in Links(home).hrefs if h.startswith('posts/')]
+        self.assertEqual(len(set(articles)), 250)
+        for p in self.spec['posts']:
+            self.assertTrue((self.out/'posts'/p['slug']/'index.html').is_file())
+        self.assertEqual(len(list((self.out/'categories').glob('*/index.html'))), 25)
+
     def test_existing_output_is_not_modified(self):
         self.out.mkdir()
         marker = self.out / 'index.html'

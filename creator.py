@@ -47,6 +47,8 @@ def main(argv=None):
     icon_build.add_argument('--output', required=True, help='New directory for SVGs and proof sheet')
     blog = sub.add_parser('blog', help='Build an offline category-based publication')
     blog_build = blog.add_subparsers(dest='blog_action', required=True).add_parser('build', help='Generate a static site from JSON')
+    from creator_tools.blog import THEMES
+    blog_build.add_argument('--theme', choices=tuple(THEMES), default='paper', help='Publication design; independent of article format')
     blog_build.add_argument('--input', required=True, help='Publication JSON with categories and posts')
     blog_build.add_argument('--output', required=True, help='New site directory; never overwrite')
     motion = sub.add_parser('motion', help='Offline GSAP motion compositions, code-authored and seekable')
@@ -253,7 +255,7 @@ def main(argv=None):
             return 0
         if args.command == 'blog':
             from creator_tools import blog
-            print(json.dumps(blog.build(args.input, args.output), indent=2))
+            print(json.dumps(blog.build(args.input, args.output, theme=args.theme), indent=2))
             return 0
         if args.command == 'fabric':
             from creator_tools import fabric_export

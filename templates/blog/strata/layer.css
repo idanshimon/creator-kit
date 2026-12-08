@@ -1,0 +1,19 @@
+/* Strata: ink, phosphor, four etched optical plates. Nothing moves until requested. */
+body,body.lab,body.explainer,body.brief{color-scheme:dark;--paper:#0e151d;--ink:#f3f4e9;--quiet:#becbd3;--line:#475766;--spot:#a7f2ce;--wash:#1b3035;--focus:#ffce83;--plate:#9bf1db;--depth:13px}
+.masthead{border-top:0;border-bottom:1px solid var(--line);padding-block:1rem}
+.cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,5rem)}
+.cover h1{font-size:clamp(3.2rem,7.2vw,7.2rem);line-height:.96;letter-spacing:-.065em}
+.cover .eyebrow,.archive>.wrap>.eyebrow{display:flex;align-items:center;gap:.8rem}
+.cover .eyebrow:before,.archive>.wrap>.eyebrow:before{content:'';width:2.4rem;height:2px;background:var(--spot)}
+.instrument{margin:0;display:grid;grid-template-columns:auto 1fr;align-items:center;position:relative;padding:1rem;isolation:isolate;border:1px solid var(--line);border-radius:1rem;background:radial-gradient(ellipse at 50% 70%,#1d3641,transparent 65%),#121d27;font:600 .8rem/1.3 var(--label);color:var(--ink)}
+.instrument figcaption{grid-column:1/-1;color:var(--quiet);text-transform:uppercase;letter-spacing:.1em}.instrument figcaption span{color:var(--plate)}
+.viewport{grid-row:2;grid-column:1/-1;height:clamp(210px,23vw,300px);display:grid;place-items:center;perspective:800px;overflow:hidden}
+.assembly{width:clamp(108px,15vw,184px);aspect-ratio:1;position:relative;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-36deg)}
+.assembly i{position:absolute;inset:0;transform:translateZ(calc(var(--z)*var(--depth)));border-radius:14%;border:1.5px solid var(--plate);background:repeating-radial-gradient(circle at center,transparent 0 8%,#bbf2e387 8.5% 9%,transparent 9.5% 14%),linear-gradient(140deg,#476575d9,#122735ab 70%);box-shadow:inset 0 0 0 3px #adf4e01f,3px 4px 0 #283c49}
+.assembly i:nth-child(1){--z:-1.5}.assembly i:nth-child(2){--z:-.5}.assembly i:nth-child(3){--z:.5}.assembly i:nth-child(4){--z:1.5}
+.assembly i:last-child:before{content:'';position:absolute;inset:16%;border-radius:50%;border:2px dashed var(--plate)}
+.instrument input{width:18px;height:18px;accent-color:var(--spot);margin:0 .6rem 0 0}.instrument label{display:flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:.25em}.instrument input:checked~.viewport{--depth:36px}
+.cards{border-top:1px solid var(--line);padding-top:2rem;gap:1.2rem}.card{padding:1.25rem 1.3rem;background:#18242f;border:1px solid var(--line);border-radius:2px 14px 2px 2px;box-shadow:3px 4px 0 #22333d}.card:focus-within,.card:hover{border-color:var(--spot)}
+.prose{margin-inline:auto}.article .prose header{border-bottom:1px solid var(--line);padding-bottom:1rem}.article .prose h2{color:var(--ink)}.activity{border:1px solid var(--line);border-inline-start:3px solid var(--spot)}
+@media (prefers-reduced-motion:no-preference){.assembly i{transition:transform .55s cubic-bezier(.2,.8,.2,1)}}
+@media(max-width:46rem){.cover{grid-template-columns:minmax(0,1fr)}.cover h1{font-size:clamp(3rem,13vw,4.6rem)}.viewport{height:185px}.assembly{width:118px}.instrument input:checked~.viewport{--depth:26px}}
