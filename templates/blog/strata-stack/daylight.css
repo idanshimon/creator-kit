@@ -1,3 +1,4 @@
+.edge-name{color:#19343b;background:linear-gradient(150deg,#ffffffda,transparent 58%),linear-gradient(105deg,#edf4efe6,#dbe8e9da);border-color:#718d968a;border-top-color:#fff;box-shadow:inset 0 -1px 0 #859b9e55,0 1px 2px #2b43442e}
 /* Daylight: drafting vellum, transparent tinted acetate, and registration ink. */
 body,body.lab,body.explainer,body.brief{color-scheme:light;--paper:#f7f5ef;--ink:#172e37;--quiet:#475b62;--line:#a6b1aa;--spot:#075f59;--wash:#e4eee6;--focus:#9d401a;--plate:#176760}
 .glass-desk{border-color:#9caca5;border-radius:6px;background:#fcfcf6;box-shadow:0 3px 0 #d9e0d7}

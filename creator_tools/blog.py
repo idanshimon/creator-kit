@@ -194,7 +194,7 @@ def _stack(site):
             signal = _topic_signal(slug, label)
             plates.append(f'<a {attrs} class="glass" style="--i:{i};z-index:{4-i}" '
                           f'tabindex="-1" aria-label="{escape(label)}">{signal}'
-                          f'<span class="edge-name">{number} · {escape(label)}</span></a>')
+                          f'<span class="edge-name"><small class="edge-index">{number}</small><span class="edge-title">{escape(label)}</span></span></a>')
             chips.append(f'<a {attrs} class="desk-key"><small>{number}</small> {escape(label)}</a>')
         groups.append('<div class="stack-stage" aria-hidden="true">'+''.join(plates)+'</div>'
                       '<nav class="desk-keys" aria-label="Topic filters">'+''.join(chips)+'</nav>')
