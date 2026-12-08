@@ -13,6 +13,22 @@
 
 Use the [matching guide](../skills/blog-creator/references/theme-matching.md) and [brief template](../skills/blog-creator/templates/editorial-brief.md) to turn audience, reader goal and explicit style requests into a theme, article format and activity.
 
+## Larger publications and video
+
+Home and category listings show up to 24 articles at a time, in source order. Each archive is built from the full collection, including cross-listed articles. Page one keeps its URL; later pages use `page/2/index.html` and so on. Article links remain stable as the collection grows. In a paginated issue, Finding Reveal samples page one, not the entire archive.
+
+Add a post's optional `videos` list for native MP4/WebM players, WebVTT captions, posters or external watch links. See the [video schema and offline playback notes](blog-video.md).
+
+## Social profiles, article discussions and sharing
+
+Add optional `social` links at the site level for the **Follow** footer, or to a post for its **Elsewhere** links. Both accept any named HTTPS destination, including federated instances; no platform registration or tracking widget is needed.
+
+```json
+{"base_url":"https://example.org/journal/","social":[{"label":"LinkedIn","url":"https://www.linkedin.com/company/example/"},{"label":"Mastodon","url":"https://social.example.org/@editor"}]}
+```
+
+These are optional fields in the existing publication spec. Set `base_url` to the actual hosted publication root to generate each article's canonical URL, Open Graph metadata, X summary-card metadata, X/Twitter and LinkedIn share links, and a selectable URL for other apps. Without a public root, no share action suggests distributing a local file URL. Links open the provider; they do not log in, post automatically, pull feeds, or promise a platform-specific preview.
+
 ## Pick a visual edition
 
 `--theme paper` (default) keeps the original editorial layout. `--theme strata` uses an ink-dark reading surface and an optical topic index: each etched plate shows a category and its article count. Tap the plate or its label to open the archive. **Separate layers** increases spacing without changing the links. It works offline without JavaScript, and switches instantly for reduced-motion readers. Security, AI Systems, Decision and Cloud/Economics plates have distinct decorative signals on hover or keyboard focus: a radar lock, a folding orbital core, fragments that align into a keyhole, and a cloud pulse that reaches network endpoints. Matching uses the category slug and label; unmatched desks keep the optical etching. The drawings are navigation cues, not live measurements. Both editions render the same articles, categories, links and interactions.

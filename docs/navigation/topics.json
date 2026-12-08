@@ -168,6 +168,12 @@
     "cues": "bootstrap install agent skills smoke troubleshooting"
   },
   {
+    "group": "Feature guides",
+    "title": "Video on blog posts",
+    "path": "docs/blog-video.md",
+    "cues": ""
+  },
+  {
     "group": "Focused references",
     "title": "Match a request to an edition, not a topic to a colour",
     "path": "skills/blog-creator/references/theme-matching.md",

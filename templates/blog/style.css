@@ -54,6 +54,7 @@ footer {border-top:1px solid var(--line); padding:1.25rem 0 2rem}
 @media (max-width:36rem) {.cards {grid-template-columns:1fr;gap:.5rem}.chips {gap:.125rem .8rem} body {font-size:1.125rem}}
 @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto} *,*::before,*::after {animation:none!important; transition:none!important}}
 
+.publication-links{margin-block:1rem;line-height:1.55}.publication-links a,.publication-links label{display:inline-block;margin:.35rem .75rem .35rem 0}.publication-links input{max-width:100%;font:inherit}.publication-links summary{cursor:pointer}
 /* The folio grid shares tracks within each row; a long title pushes all excerpts
    down together. No fixed text heights, truncation or duplicate action links. */
 body{--reading:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:var(--reading)}
