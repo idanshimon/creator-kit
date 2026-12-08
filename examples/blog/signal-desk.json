@@ -1,0 +1,88 @@
+{
+  "title": "Signal Desk",
+  "description": "Four ways to read a system. Hover a plate to inspect its signal, or open a desk to read.",
+  "categories": {
+    "security": "Security",
+    "ai-systems": "AI Systems",
+    "decision": "Decision Models",
+    "cloud": "Cloud & Economics"
+  },
+  "posts": [
+    {
+      "slug": "security-note",
+      "title": "Why keep a recovery code offline?",
+      "dek": "One fallback, kept separately.",
+      "categories": [
+        "security"
+      ],
+      "format": "explainer",
+      "sections": [
+        {
+          "heading": "One useful distinction",
+          "text": "Suppose your phone holds both the authenticator and the only copy of the recovery code. Losing the phone takes both away."
+        }
+      ],
+      "interaction": {
+        "prompt": "What changes if the backup is offline?",
+        "reveal": "A separate copy is still available when the device holding the authenticator is unavailable."
+      }
+    },
+    {
+      "slug": "ai-systems-note",
+      "title": "How a queue changes the wait",
+      "dek": "Two arrivals and one worker.",
+      "categories": [
+        "ai-systems"
+      ],
+      "format": "explainer",
+      "sections": [
+        {
+          "heading": "One useful distinction",
+          "text": "Request A starts a four-second job. Request B arrives one second later. The worker finishes A before it accepts B."
+        }
+      ],
+      "interaction": {
+        "prompt": "Why does B wait three seconds?",
+        "reveal": "A second request waits behind the first when one worker processes them in arrival order."
+      }
+    },
+    {
+      "slug": "decision-note",
+      "title": "When a tie needs a rule",
+      "dek": "Two options finish with equal scores.",
+      "categories": [
+        "decision"
+      ],
+      "format": "explainer",
+      "sections": [
+        {
+          "heading": "One useful distinction",
+          "text": "Two routes score eight points. The planner picks the shorter route when scores are tied."
+        }
+      ],
+      "interaction": {
+        "prompt": "What did the tie-breaker establish?",
+        "reveal": "A tie-breaker selects between equal scores; it does not add evidence for the winner."
+      }
+    },
+    {
+      "slug": "cloud-note",
+      "title": "The fixed part of a bill",
+      "dek": "A bill can grow smaller without reaching zero.",
+      "categories": [
+        "cloud"
+      ],
+      "format": "explainer",
+      "sections": [
+        {
+          "heading": "One useful distinction",
+          "text": "Imagine a monthly plan with a five-dollar base fee and a charge per request. At zero requests the usage line disappears."
+        }
+      ],
+      "interaction": {
+        "prompt": "Which charge remains?",
+        "reveal": "In this illustrative plan, a fixed fee is owed even when usage falls to zero."
+      }
+    }
+  ]
+}

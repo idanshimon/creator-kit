@@ -147,13 +147,34 @@ def _article(post, categories):
     return '\n'.join(body)
 
 
+# Decorative micro-interactions: never report simulated signals as live telemetry.
+_PLATE_INK = {
+    'security': '<circle cx="40" cy="24" r="18"/><circle cx="40" cy="24" r="10"/><path class="sweep" d="M40 24V6a18 18 0 0 1 7 1.4Z"/><circle class="contact" cx="52" cy="18" r="3"/>',
+    'ai': '<path d="M7 24 30 9 53 24 30 39 7 24h46l19-14"/><path class="trace" pathLength="1" d="M7 24 30 9 53 24 72 10"/><g class="terminals"><circle cx="7" cy="24" r="3"/><circle cx="30" cy="9" r="3"/><circle cx="53" cy="24" r="3"/><circle cx="72" cy="10" r="3"/></g>',
+    'decision': '<path d="M8 24h20l17-14h26M28 24l17 14h26"/><path class="trace" pathLength="1" d="M8 24h20l17-14h26"/><path class="endpoint" d="m63 9 4 4 8-9"/>',
+    'economics': '<path d="M8 38h64M12 32l18-7 18 1 20-16"/><path class="trace" pathLength="1" d="M12 32l18-7 18 1 20-16"/><path class="cursor" d="M68 8v29"/><circle cx="68" cy="10" r="2.5"/>',
+}
+
+
+def _topic_signal(slug, label):
+    words = set(re.findall(r'[a-z0-9]+', (slug+' '+label).lower()))
+    for kind, terms in [('security', {'security','cybersecurity','crypto','cryptography'}),
+                        ('decision', {'decision','decisions'}),
+                        ('economics', {'cloud','economics','econ','finops','pricing'}),
+                        ('ai', {'ai','agents','memory','llm','inference'})]:
+        if words & terms:
+            markup = _PLATE_INK[kind]
+            return f'<i aria-hidden="true" data-signal="{kind}"><svg viewBox="0 0 80 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{markup}</svg></i>'
+    return '<i aria-hidden="true"></i>'
+
+
 def _topic_plates(site):
     counts = dict.fromkeys(site['categories'], 0)
     for post in site['posts']:
         for slug in post['categories']:
             counts[slug] += 1
     return ''.join(
-        f'<a class="topic-plate" href="categories/{slug}/index.html"><i aria-hidden="true"></i>'
+        f'<a class="topic-plate" href="categories/{slug}/index.html">{_topic_signal(slug, label)}'
         f'<span class="topic-label"><small>SECTION {n:02}</small><strong>{escape(label)}</strong></span>'
         f'<span class="topic-count">{counts[slug]} {"post" if counts[slug] == 1 else "posts"}</span>'
         '<span class="topic-arrow" aria-hidden="true">↗</span></a>'
