@@ -3,7 +3,26 @@
   const links = [...desk.querySelectorAll('[data-topic]')];
   const cards = [...document.querySelectorAll('.story-card')];
   const keys = links.filter(a => a.matches('.desk-key'));
-  let armed = null, selected = null;
+  // Optical projection is paint, not a second hit target. Each face can ease out
+  // from its current opacity when the pointer changes direction mid-transition.
+  const lenses = new Map();
+  for (const stage of desk.querySelectorAll('.stack-stage')) {
+    const film = document.createElement('div'); film.className = 'lens-plane';
+    for (const anchor of stage.querySelectorAll('a.glass')) {
+      const lens = document.createElement('span'); lens.className = 'glass lens';
+      lens.style.setProperty('--i', anchor.style.getPropertyValue('--i'));
+      lens.append(anchor.firstElementChild.cloneNode(true)); film.append(lens);
+      lenses.set(anchor.dataset.topic, lens);
+    }
+    stage.append(film);
+  }
+  let armed = null, selected = null, hovered = null;
+  function project() {
+    for(const [slug,lens] of lenses) {
+      lens.classList.toggle('lit', slug === (hovered || armed));
+      lens.classList.toggle('latched', slug === armed);
+    }
+  }
   const output = desk.querySelector('output');
   const keyFor = slug => keys.find(k => k.dataset.topic === slug);
   const label = slug => keyFor(slug)?.innerText.replace(/^L\d+\s*/, '') || 'All';
@@ -14,9 +33,13 @@
       if (a.matches('.glass')) a.style.zIndex = ready ? 9 : 4 - Number(a.style.getPropertyValue('--i'));
       else a.setAttribute('aria-current', String(a.dataset.topic === selected));
     }
+    project();
     output.textContent = armed ? `${label(armed)} · Press again` : `${label(selected)} · ${cards.filter(c => !c.hidden).length}`;
   };
-  function light(slug) { links.forEach(a => a.classList.toggle('lit', a.dataset.topic === slug)); }
+  function light(slug) {
+    if (slug === hovered) return; hovered = slug;
+    links.forEach(a => a.classList.toggle('lit', a.dataset.topic === slug)); project();
+  }
   function select(slug) {
     selected = slug; armed = null;
     cards.forEach(card => { card.hidden = !!slug && !card.dataset.desks.split(' ').includes(slug); });
