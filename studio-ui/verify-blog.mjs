@@ -84,18 +84,19 @@ try {
           });
           assert.equal(runs.length,await stage.locator('.glass').count());
           for(const {slug,x,y} of runs) {
-            if(!mobile) {
-              await page.mouse.move(0,0);
-              await page.mouse.move(x,y);
-              assert.equal(await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.closest('.glass')?.dataset.topic,[x,y]),slug);
-            }
-            // On touch the full-name chips avoid guessing a thin glass edge.
-            if(mobile) await page.locator(`.desk-key[data-topic="${slug}"]`).tap(); else {
-              const positions=await stage.locator('.glass').evaluateAll(as=>as.map(a=>[a.dataset.topic, a.getBoundingClientRect().top, Number(a.style.zIndex)]));
-              const front=positions.find(p=>p[0]===slug);
-              assert.ok(positions.every(p=>p===front || (p[1]>front[1] && p[2]<front[2])));
-              await page.mouse.click(x,y);
-            }
+            const key=page.locator(`.desk-key[data-topic="${slug}"]`);
+            const before=await stage.locator('.glass').evaluateAll(as=>as.map(a=>[a.offsetTop,a.offsetLeft,a.getBoundingClientRect().bottom]));
+            const activate=()=>mobile ? key.tap() : page.mouse.click(x,y);
+            if(!mobile) await page.mouse.move(x,y);
+            const count=await page.locator('.story-card:visible').count();
+            await activate(); assert.equal(await page.locator('.glass.armed').getAttribute('data-topic'),slug);
+            assert.equal(await page.locator('.story-card:visible').count(),count);
+            const after=await stage.locator('.glass').evaluateAll(as=>as.map(a=>[a.offsetTop,a.offsetLeft,a.getBoundingClientRect().bottom]));
+            // Mobile scrolling may move the viewport, but never a plate inside the stage.
+            assert.deepEqual(after.map(v=>v.slice(0,2)),before.map(v=>v.slice(0,2)));
+            const firstChip=await stage.locator('xpath=following-sibling::nav[1]').boundingBox();
+            assert.ok(after.every(row=>row[2]+10<=firstChip.y));
+            await activate();
             assert.equal(await page.locator('.story-card:visible').count(),spec.posts.filter(p=>p.categories.includes(slug)).length);
             assert.equal(await page.locator('.desk-key[aria-current=true]').getAttribute('data-topic'),slug);
           }

@@ -3,44 +3,39 @@
   const links = [...desk.querySelectorAll('[data-topic]')];
   const cards = [...document.querySelectorAll('.story-card')];
   const keys = links.filter(a => a.matches('.desk-key'));
-  let inspected;
-  function light(slug) {
-    if (slug === inspected) return;
-    inspected = slug;
-    links.forEach(a => a.classList.toggle('lit', a.dataset.topic === slug));
-    for (const stage of desk.querySelectorAll('.stack-stage')) {
-      const plates = [...stage.children], front = plates.find(p => p.dataset.topic === slug);
-      const box = stage.getBoundingClientRect();
-      const face = front?.getBoundingClientRect();
-      // Freeze the picked plate at its *current* painted position, even mid-transition.
-      const center = face && face.top + face.height / 2 - box.top;
-      let rank = 0;
-      for (const plate of plates) {
-        plate.classList.toggle('pinned', plate === front);
-        if (!front) { plate.style.removeProperty('--slot'); plate.style.zIndex = 4 - plates.indexOf(plate); continue; }
-        const n = plate === front ? 0 : ++rank;
-        const gap = Math.max(2, Math.min(20, (box.height - face.height/2 - center) / Math.max(1,plates.length-1)));
-        plate.style.setProperty('--slot', `${center + n * gap}px`);
-        plate.style.zIndex = 8 - n;
-      }
+  let armed = null, selected = null;
+  const output = desk.querySelector('output');
+  const keyFor = slug => keys.find(k => k.dataset.topic === slug);
+  const label = slug => keyFor(slug)?.innerText.replace(/^L\d+\s*/, '') || 'All';
+  const update = () => {
+    for (const a of links) {
+      const ready = a.dataset.topic === armed;
+      a.classList.toggle('armed', ready);
+      if (a.matches('.glass')) a.style.zIndex = ready ? 9 : 4 - Number(a.style.getPropertyValue('--i'));
+      else a.setAttribute('aria-current', String(a.dataset.topic === selected));
     }
-  }
-  function select(key) {
-    const slug = key?.dataset.topic;
+    output.textContent = armed ? `${label(armed)} · Press again` : `${label(selected)} · ${cards.filter(c => !c.hidden).length}`;
+  };
+  function light(slug) { links.forEach(a => a.classList.toggle('lit', a.dataset.topic === slug)); }
+  function select(slug) {
+    selected = slug; armed = null;
     cards.forEach(card => { card.hidden = !!slug && !card.dataset.desks.split(' ').includes(slug); });
-    keys.forEach(a => a.setAttribute('aria-current', String(a === key)));
-    desk.querySelector('output').textContent = `${key?.innerText.replace(/^L\d+\s*/, '') || 'All'} · ${cards.filter(c => !c.hidden).length}`;
+    update();
   }
   for (const a of links) {
     a.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') light(a.dataset.topic); });
     a.addEventListener('focus', () => light(a.dataset.topic));
     a.addEventListener('click', e => {
       if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-      e.preventDefault(); select(keys.find(k => k.dataset.topic === a.dataset.topic));
+      e.preventDefault();
+      const slug = a.dataset.topic;
+      if (armed === slug) { select(slug); return; }
+      armed = slug; update();
     });
   }
   for (const stage of desk.querySelectorAll('.stack-stage')) stage.addEventListener('pointerleave', () => light(null));
   desk.addEventListener('pointerleave', () => light(null));
+  desk.addEventListener('keydown', e => { if (e.key === 'Escape') { armed = null; update(); } });
   desk.addEventListener('focusout', e => { if (!desk.contains(e.relatedTarget)) light(null); });
   desk.querySelector('.all-desks').onclick = () => { select(null); light(null); };
   desk.querySelector('.separate').onclick = e => {
