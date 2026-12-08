@@ -42,6 +42,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description='Creator: explicit model calls, reviewable edit plans, local FFmpeg rendering. No automatic uploads.')
     parser.add_argument('--inventory', default=str(ROOT/'local'/'azure-inventory.json'), help='Local Azure deployment inventory JSON')
     sub = parser.add_subparsers(dest='command', required=True)
+    cover = sub.add_parser('linkedin', help='Offline LinkedIn artwork').add_subparsers(dest='linkedin_action', required=True).add_parser('cover', help='Render a personal profile banner')
+    cover.add_argument('--word', default='execute', help='Prompt text, up to 14 ASCII letters, numbers, spaces or hyphens')
+    cover.add_argument('--seed', type=int, default=17, help='Constellation variation')
+    cover.add_argument('--output', required=True, help='New directory for upload PNG and editable SVG')
     icon_build = sub.add_parser('icons', help='Original SVG icon families').add_subparsers(dest='icon_action', required=True).add_parser('build')
     icon_build.add_argument('--input', default=str(ROOT/'examples/icons/pressline.json'), help='JSON icon family')
     icon_build.add_argument('--output', required=True, help='New directory for SVGs and proof sheet')
@@ -250,6 +254,10 @@ def main(argv=None):
             cmd.add_argument('--quality',default='low',choices=['low','medium','high'])
     args = parser.parse_args(argv)
     try:
+        if args.command == 'linkedin':
+            from creator_tools.linkedin_cover import build
+            print(json.dumps(build(args.word, args.seed, args.output), indent=2))
+            return 0
         if args.command == 'icons':
             from creator_tools import icons
             print(json.dumps(icons.build(args.input, args.output), indent=2))
