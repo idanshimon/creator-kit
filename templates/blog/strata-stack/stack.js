@@ -11,7 +11,7 @@
     for (const anchor of stage.querySelectorAll('a.glass')) {
       const lens = document.createElement('span'); lens.className = 'glass lens';
       lens.style.setProperty('--i', anchor.style.getPropertyValue('--i'));
-      lens.append(anchor.firstElementChild.cloneNode(true)); film.append(lens);
+      lens.append(...Array.from(anchor.children, child => child.cloneNode(true))); film.append(lens);
       lenses.set(anchor.dataset.topic, lens);
     }
     stage.append(film);
