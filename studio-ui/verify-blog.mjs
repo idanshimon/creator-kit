@@ -85,11 +85,17 @@ try {
           assert.equal(runs.length,await stage.locator('.glass').count());
           for(const {slug,x,y} of runs) {
             if(!mobile) {
+              await page.mouse.move(0,0);
               await page.mouse.move(x,y);
               assert.equal(await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.closest('.glass')?.dataset.topic,[x,y]),slug);
             }
             // On touch the full-name chips avoid guessing a thin glass edge.
-            if(mobile) await page.locator(`.desk-key[data-topic="${slug}"]`).tap(); else await page.mouse.click(x,y);
+            if(mobile) await page.locator(`.desk-key[data-topic="${slug}"]`).tap(); else {
+              const positions=await stage.locator('.glass').evaluateAll(as=>as.map(a=>[a.dataset.topic, a.getBoundingClientRect().top, Number(a.style.zIndex)]));
+              const front=positions.find(p=>p[0]===slug);
+              assert.ok(positions.every(p=>p===front || (p[1]>front[1] && p[2]<front[2])));
+              await page.mouse.click(x,y);
+            }
             assert.equal(await page.locator('.story-card:visible').count(),spec.posts.filter(p=>p.categories.includes(slug)).length);
             assert.equal(await page.locator('.desk-key[aria-current=true]').getAttribute('data-topic'),slug);
           }
