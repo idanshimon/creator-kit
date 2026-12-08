@@ -2,7 +2,7 @@
 
 <img src="docs/assets/readme/hero.svg" alt="Creator Kit — animated banner" width="100%"/>
 
-<a href="#-quick-start"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=2600&pause=700&color=FF3CAC&center=true&vCenter=true&width=900&lines=Explainer+videos+%F0%9F%8E%AC;Narrated+walkthroughs+in+5+voice+engines+%F0%9F%8E%99%EF%B8%8F;GSAP+motion+graphics+%E2%9C%A8;Mission+Control+cockpits+%F0%9F%9B%B0%EF%B8%8F;Narrated+walkthroughs+with+arrows+%F0%9F%91%89;TikTok+%2F+Reels+%2F+Shorts+%F0%9F%93%B1;Prompt+galaxies+%F0%9F%8C%8C;Source-backed+data+stories+%F0%9F%93%8A;All+local.+Zero+API+keys.+%F0%9F%94%92" alt="what it makes"/></a>
+<a href="#quick-start">Quick start</a> · <a href="#build-an-interactive-publication">Interactive publications</a> · <a href="#what-you-can-make">Command guide</a>
 
 <br/>
 
@@ -25,9 +25,13 @@
 One [publication spec](examples/blog/site.json) produces a homepage, category archives and articles. A post can sit under both Engineering and Economics without changing its URL. Choose the edition independently of the article format: `paper` for quiet reading, `strata` for a layered teardown, `orrery` for systems, `relief` for comparisons, or `pleat` for a visual argument.
 
 ```bash
-python3 creator.py blog build --theme relief --input examples/blog/site.json --output productions/first-issue
+python3 creator.py blog build --theme strata --finding-reveal --input examples/blog/site.json --output productions/first-issue
 python3 creator.py icons build --input examples/icons/pressline.json --output productions/first-icons
 ```
+
+**Try the spinning reveal:** open the publication and select **Reveal a Surprising Finding**. The orbit glyph turns once and the panel shows a finding from a real article with its link. Keyboard activation works too; reduced-motion mode reveals the answer immediately without animation.
+
+![Finding reveal button and its article result](docs/assets/readme/finding-reveal.png)
 
 Open `index.html` in each output folder: one is an offline publication, the other a proof sheet with **12 original SVG icons** in four sizes. Both commands expect a new output directory.
 
@@ -37,7 +41,7 @@ Open `index.html` in each output folder: one is an offline publication, the othe
 
 Tell your agent **“update creator-kit.”** The [upgrade skill](skills/kit-upgrade/SKILL.md) inventories tracked components, checks dependency and design guidance, and discovers available frontier models rather than relying on a fixed model name. Its report distinguishes what changed, what stayed, and what was deferred or blocked, with verification for each decision. A maintenance run does not publish your blog.
 
-## 🎬 The machine
+## The machine
 
 <img src="docs/assets/readme/pipeline.svg" alt="script, narrate, scenes, render, verify, ship" width="100%"/>
 
@@ -46,7 +50,7 @@ Your agent writes the script, voices it, builds the scenes, renders a frame-exac
 
 ---
 
-## 👉 Narrated walkthroughs — arrows, spotlight, cursor, captions
+## Narrated walkthroughs — arrows, spotlight, cursor, captions
 
 <div align="center">
 <img src="docs/assets/readme/walkthrough.gif" alt="Narrated walkthrough with animated arrows and captions" width="92%"/>
@@ -59,7 +63,7 @@ dims everything else, zooms in, moves a cursor and burns in captions synced word
 
 ---
 
-## ⚡ GSAP motion templates — 5 seekable, frame-exact styles
+## GSAP motion templates — 5 seekable, frame-exact styles
 
 <div align="center">
 <img src="docs/assets/readme/motion-kinetic.gif" alt="Kinetic GSAP title: 3D letter flip, glitch, particle burst" width="92%"/>
@@ -71,7 +75,7 @@ Five offline GSAP templates — **`classic`**, **`kinetic`** (3D letter flip, gl
 
 ---
 
-## 📱 Reels, TikToks, Shorts — 10 vertical templates, ready to post
+## Reels, TikToks, Shorts — 10 vertical templates, ready to post
 
 <div align="center">
 <img src="docs/assets/readme/reel-kinetic.gif" width="13.5%" alt="kinetic hook reel"/>
@@ -92,7 +96,7 @@ Captions stay out of the TikTok / Reels / Shorts button areas (`--safe-zones` dr
 
 ---
 
-## 🔥 Dashboards and data, recorded frame-exact
+## Dashboards and data, recorded frame-exact
 
 ### Every frame below is real output
 
@@ -102,7 +106,7 @@ Captions stay out of the TikTok / Reels / Shorts button areas (`--safe-zones` dr
 <tr>
 <td width="50%" valign="top">
 
-### 🛰️ Mission Control cockpit
+### Mission Control cockpit
 <img src="docs/assets/readme/mission-control.gif" alt="Mission Control orbital cockpit animation" width="100%"/>
 
 Orbital fleet view, a 7-beat agent loop, an approval gate and live detail cards — from one typed JSON file.
@@ -112,7 +116,7 @@ Orbital fleet view, a 7-beat agent loop, an approval gate and live detail cards 
 </td>
 <td width="50%" valign="top">
 
-### 🌌 Prompt-Crawler galaxy
+### Prompt-Crawler galaxy
 <img src="docs/assets/readme/prompt-crawler.gif" alt="Prompt crawler galaxy animation" width="100%"/>
 
 Point it at any prompt or `SKILL.md`. A spider crawls every instruction and sorts it into **code / model / human**, then scores the spec.
@@ -124,7 +128,7 @@ Point it at any prompt or `SKILL.md`. A spider crawls every instruction and sort
 <tr>
 <td width="50%" valign="top">
 
-### 🚦 Pipeline Control
+### Pipeline Control
 <img src="docs/assets/readme/pipeline-control.gif" alt="Pipeline Control animation" width="100%"/>
 
 Turns a CI run log into a flow line, "what changed" cards with baselines, and an agent approval card.
@@ -134,7 +138,7 @@ Turns a CI run log into a flow line, "what changed" cards with baselines, and an
 </td>
 <td width="50%" valign="top">
 
-### 📊 Evidence data stories
+### Evidence data stories
 <img src="docs/assets/readme/data-story.gif" alt="Data story guided tour" width="100%"/>
 
 Reading pages where every number points back to its source. Recorded as a guided tour: lines draw, numbers count up to the real value.
@@ -147,20 +151,20 @@ Reading pages where every number points back to its source. Recorded as a guided
 
 ---
 
-## 🧰 The superpowers
+## The superpowers
 
 | | Power | One-liner |
 |---|---|---|
-| 🎙️ | **Five voice engines** | Kokoro, Qwen3, Chatterbox, F5 voice clone, Azure Speech → `narration.wav` + a synced `timeline.json` |
-| ✨ | **GSAP motion** | 5 offline templates (`classic`, `kinetic`, `lower-third`, `chapter`, `spotlight`) with interactive player controls |
-| 🏛️ | **Architecture diagrams** | Interactive Archify diagrams with an optional guided video tour |
-| 🎥 | **Record anything** | `creator.py showcase` turns any animated web page (D3, canvas, three.js) into a frame-exact MP4 |
-| 🧱 | **Hero wall** | Drifting columns with pause/density/theme toggles and keyboard lightbox navigation |
-| 🎨 | **Brand styles + design QA** | Brand palettes, plus a browser gate for contrast, overflow and "AI-look" tells |
-| ✂️ | **Browser Studio** | Non-destructive editor with quick speed/volume/fade/aspect presets, drag-drop upload, light/dark themes and keyboard shortcuts |
-| 👉 | **Walkthroughs** | Arrows, spotlight, zoom, cursor, synced captions and interactive step player over screenshots, narrated |
-| 📱 | **Social reels** | 10 formats: hook, POV, countdown, before/after, phone punch-in, terminal, versus, quote, stat, carousel |
-| 🔒 | **Safe by default** | Nothing leaves your machine unless you pass `--allow-cloud` |
+| <img src="docs/assets/readme/glyphs/voice.svg" width="23" alt=""/> | **Five voice engines** | Kokoro, Qwen3, Chatterbox, F5 voice clone, Azure Speech → `narration.wav` + a synced `timeline.json` |
+| <img src="docs/assets/readme/glyphs/motion.svg" width="23" alt=""/> | **GSAP motion** | 5 offline templates (`classic`, `kinetic`, `lower-third`, `chapter`, `spotlight`) with interactive player controls |
+| <img src="docs/assets/readme/glyphs/diagram.svg" width="23" alt=""/> | **Architecture diagrams** | Interactive Archify diagrams with an optional guided video tour |
+| <img src="docs/assets/readme/glyphs/capture.svg" width="23" alt=""/> | **Record anything** | `creator.py showcase` turns any animated web page (D3, canvas, three.js) into a frame-exact MP4 |
+| <img src="docs/assets/readme/glyphs/wall.svg" width="23" alt=""/> | **Hero wall** | Drifting columns with pause/density/theme toggles and keyboard lightbox navigation |
+| <img src="docs/assets/readme/glyphs/style.svg" width="23" alt=""/> | **Brand styles + design QA** | Brand palettes, plus a browser gate for contrast, overflow and "AI-look" tells |
+| <img src="docs/assets/readme/glyphs/edit.svg" width="23" alt=""/> | **Browser Studio** | Non-destructive editor with quick speed/volume/fade/aspect presets, drag-drop upload, light/dark themes and keyboard shortcuts |
+| <img src="docs/assets/readme/glyphs/tour.svg" width="23" alt=""/> | **Walkthroughs** | Arrows, spotlight, zoom, cursor, synced captions and interactive step player over screenshots, narrated |
+| <img src="docs/assets/readme/glyphs/reels.svg" width="23" alt=""/> | **Social reels** | 10 formats: hook, POV, countdown, before/after, phone punch-in, terminal, versus, quote, stat, carousel |
+| <img src="docs/assets/readme/glyphs/privacy.svg" width="23" alt=""/> | **Safe by default** | Nothing leaves your machine unless you pass `--allow-cloud` |
 
 <details>
 <summary><b>🤖 Talk to it like this</b></summary>
@@ -177,7 +181,7 @@ Reading pages where every number points back to its source. Recorded as a guided
 
 ---
 
-## 🤖 Using an AI agent? Paste this
+## Using an AI agent? Paste this
 
 **Already cloned or unzipped?** Hand the agent [AGENTS.md](AGENTS.md) and your task. `python3 scripts/context_index.py "trim clips"` returns the editor guide without loading the rest of the kit. No installation or model API is needed for lookup.
 
@@ -201,7 +205,7 @@ Use Creator Kit to make a 9:16 reel from this blog post, 30 seconds, with captio
 Open the Creator Kit studio and help me trim my last video, add music and fade in/out.
 ```
 
-## ⚡ Quick start
+## Quick start
 
 ```bash
 git clone <this repo> creator-kit && cd creator-kit
@@ -217,7 +221,7 @@ Prerequisites: Python 3.10+, Node 18+, npm, Git, FFmpeg/ffprobe, Bun (for HyperF
 and Google Chrome (for recording HTML to MP4). `scripts/bootstrap.sh` checks all of them
 and tells you what to install. `--minimal` installs only the editor and CLI.
 
-## 🗺️ What you can make
+## What you can make
 
 | Goal | Tool | Start here |
 |---|---|---|
@@ -236,7 +240,7 @@ and tells you what to install. `--minimal` installs only the editor and CLI.
 
 Run `python3 creator.py --help` for the full command list.
 
-## 🔧 How it fits together
+## How it fits together
 
 ```
 your request ──► agent reads AGENTS.md + skills/
@@ -258,7 +262,7 @@ copied into this repo): [HyperFrames](https://github.com/heygen-com/hyperframes)
 [OpenMontage](https://github.com/calesthio/OpenMontage) and
 [Archify](https://github.com/tt-a1i/archify). See [NOTICE.md](NOTICE.md).
 
-## 📁 Repository map
+## Repository map
 
 | Path | What it is |
 |---|---|
@@ -275,7 +279,7 @@ copied into this repo): [HyperFrames](https://github.com/heygen-com/hyperframes)
 | `tests/` | Unit tests (`python3 -m unittest discover -s tests`) |
 | `productions/` | Your work. Git-ignored; back it up yourself |
 
-## 🛡️ Safety defaults
+## Safety defaults
 
 - Nothing is uploaded unless you pass `--allow-cloud` on that command.
 - Credentials live in `.env` (git-ignored); see [.env.example](.env.example).
@@ -283,7 +287,7 @@ copied into this repo): [HyperFrames](https://github.com/heygen-com/hyperframes)
 - The Studio listens on 127.0.0.1. `--host` with a private LAN address works but has
   **no login and no TLS**; never expose it to the internet.
 
-## 📜 License
+## License
 
 First-party code: [MIT](LICENSE). Upstream tools and vendored assets keep their own
 licenses (AGPL-3.0, Apache-2.0, MIT, GSAP Standard License); see [NOTICE.md](NOTICE.md).

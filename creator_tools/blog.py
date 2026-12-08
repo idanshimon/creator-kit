@@ -94,7 +94,7 @@ def _page(site, title, classes, prefix, content):
 '''
 
 
-def _listing(title, description, posts, prefix, label, cover=''):
+def _listing(title, description, posts, prefix, label, cover='', finder=''):
     cards = ''.join(f'<article class="card"><p class="eyebrow">{FORMATS[p["format"]]}</p>'
                     f'<h2><a href="{prefix}posts/{p["slug"]}/index.html">{escape(p["title"])}</a></h2>'
                     f'<p>{escape(p["dek"])}</p></article>' for p in posts)
@@ -102,7 +102,9 @@ def _listing(title, description, posts, prefix, label, cover=''):
     if description:
         intro += f'<p class="dek">{escape(description)}</p>'
     if cover:
-        intro = f'<header class="cover"><div>{intro}</div>{cover}</header>'
+        intro = f'<header class="cover"><div>{intro}{finder}</div>{cover}</header>'
+    elif finder:
+        intro += finder
     return intro + '<div class="cards">' + (cards or '<p>No articles yet.</p>') + '</div>'
 
 
@@ -126,7 +128,20 @@ def _article(post, categories):
     return '\n'.join(body)
 
 
-def build(input_path, output_dir, *, theme='paper'):
+def _finding_panel(posts):
+    # Inert DOM templates keep authored findings escaped and out of keyboard navigation.
+    items = ''.join(f'<template><p>{escape(p["interaction"]["reveal"])}</p>'
+                    f'<a href="posts/{p["slug"]}/index.html">{escape(p["title"])}</a></template>' for p in posts)
+    return (f'<aside class="finding" hidden>{items}<button type="button" class="finding-spin">'
+            '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c0-4.4 3.6-8 8-8 2.5 0 4.6 1 6.1 2.5M20 12c0 4.4-3.6 8-8 8-2.5 0-4.6-1-6.1-2.5M9 12l3-3 3 3-3 3z"/></svg>'
+            '<span>Reveal a Surprising Finding</span>'
+            f'<small>{len(posts)} {"POST" if len(posts)==1 else "POSTS"}</small></button>'
+            '<div class="finding-result" aria-live="polite" aria-atomic="true">Pick a finding from this issue.</div>'
+            '</aside><script defer src="assets/finding.js"></script>')
+
+
+def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
     """Validate a local JSON file, build into a new directory and return a JSON-ready receipt."""
     site = json.loads(Path(input_path).read_text(encoding='utf-8'), object_pairs_hook=_unique_keys)
     validate(site)
@@ -139,6 +154,12 @@ def build(input_path, output_dir, *, theme='paper'):
     if theme_dir := THEMES[theme]:
         css += b'\n' + (theme_dir/'layer.css').read_bytes()
         cover = (theme_dir/'cover.html').read_text(encoding='utf-8')
+    finder = ''
+    if finding_reveal and site['posts']:
+        widget = STYLE.parent/'components'/'finding-reveal'
+        css += b'\n' + (widget/'style.css').read_bytes()
+        finder = _finding_panel(site['posts'])
+        script = (widget/'finding.js').read_bytes()
     out = Path(output_dir).expanduser().absolute()
     posts = site['posts']
     desks = site['categories']
@@ -152,8 +173,10 @@ def build(input_path, output_dir, *, theme='paper'):
 
     (out / 'assets').mkdir()
     (out / 'assets/style.css').write_bytes(css)
+    if finder:
+        (out/'assets/finding.js').write_bytes(script)
     write_page('index.html', site['title'], 'home', '',
-               _listing(site['title'], site['description'], posts, '', 'Publication', cover))
+               _listing(site['title'], site['description'], posts, '', 'Publication', cover, finder))
     by_category = {slug: [] for slug in desks}
     for post in posts:
         for slug in post['categories']:

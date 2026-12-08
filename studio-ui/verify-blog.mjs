@@ -44,6 +44,22 @@ try {
     const snap = label => page.screenshot({path:path.join(shots,`${name}-${label}.png`), fullPage:true});
     await page.goto(url());
     await fit(); await listing(spec.posts); await snap('home');
+    const spin = page.getByRole('button', {name:/Reveal a Surprising Finding/});
+    if (await spin.count()) {
+      await spin.focus(); const seen=new Set(); let previous;
+      for(let i=0;i<spec.posts.length+1;i++) {
+        await page.keyboard.press('Enter');
+        const card=page.locator('.finding-result'), link=card.getByRole('link');
+        const href=await link.evaluate(el=>el.href);
+        const post=spec.posts.find(p=>postURL(p)===href);
+        assert.ok(post); assert.equal(await card.locator('p').innerText(),post.interaction.reveal);
+        if(i<spec.posts.length) {assert.ok(!seen.has(href)); seen.add(href);}
+        if(previous && spec.posts.length>1) assert.notEqual(href,previous);
+        previous=href;
+      }
+      assert.equal(await spin.evaluate(el=>el.getAnimations({subtree:true}).length),0);
+      await fit(); await snap('finding'); await page.reload();
+    }
     const control = page.getByRole('checkbox', {name:'Separate layers'});
     if (await control.count()) {
       const top = page.locator('.assembly i').last();
