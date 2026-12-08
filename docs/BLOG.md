@@ -33,6 +33,16 @@ To extend Strata, edit `templates/blog/strata/layer.css` (palette, elevation, sp
 
 Add `--finding-reveal` to any blog build for an orbiting emerald/cyan/violet button on the home page. Each click spins the icon once and reveals a post’s actual `interaction.reveal` with its article link. Use it when the reveals make sense out of context; write complete findings rather than bare answers. The count comes from the input, the deck cycles without immediate repeats when possible, and reduced-motion readers see the result without animation. No JavaScript means no button; the article list still works.
 
+## Domain Signal Map (optional)
+
+```sh
+python3 creator.py blog build --signal-map --input examples/blog/site.json --output productions/blog-map
+```
+
+The homepage map works offline with any edition and can be combined with `--finding-reveal`. Each desk shows its article count, including zero; **ALL** counts each article once. A line means the two desks share at least one article. In the example, Computing and Economics share *A receipt in whole cents*; Workbench has no line.
+
+Hover or focus a desk to trace its lines and read the number of shared articles per neighbor. Previewing leaves the listing alone. Click, tap, or press Enter or Space on a desk to filter the existing cards; **ALL** restores their original order. Both glass-stack editions share that selection, but retain their own two-press controls. Reduced motion keeps the traces still. Without JavaScript the map stays hidden and the complete listing and archive links remain usable.
+
 ## Build a local preview
 
 From the Creator Kit root, with Python 3.10+:

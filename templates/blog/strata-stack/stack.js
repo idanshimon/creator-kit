@@ -40,11 +40,10 @@
     if (slug === hovered) return; hovered = slug;
     links.forEach(a => a.classList.toggle('lit', a.dataset.topic === slug)); project();
   }
-  function select(slug) {
-    selected = slug; armed = null;
-    cards.forEach(card => { card.hidden = !!slug && !card.dataset.desks.split(' ').includes(slug); });
-    update();
-  }
+  document.addEventListener('blog:desk', ({detail}) => {
+    selected = detail.slug; armed = null;
+    light(null); update();
+  });
   for (const a of links) {
     a.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') light(a.dataset.topic); });
     a.addEventListener('focus', () => light(a.dataset.topic));
@@ -52,7 +51,7 @@
       if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       e.preventDefault();
       const slug = a.dataset.topic;
-      if (armed === slug) { select(slug); return; }
+      if (armed === slug) { selectBlogDesk(slug); return; }
       armed = slug; update();
     });
   }
@@ -60,7 +59,7 @@
   desk.addEventListener('pointerleave', () => light(null));
   desk.addEventListener('keydown', e => { if (e.key === 'Escape') { armed = null; update(); } });
   desk.addEventListener('focusout', e => { if (!desk.contains(e.relatedTarget)) light(null); });
-  desk.querySelector('.all-desks').onclick = () => { select(null); light(null); };
+  desk.querySelector('.all-desks').onclick = () => selectBlogDesk(null);
   const pads=[];
   function toggleStack() {
     const expanded=desk.classList.toggle('spread');

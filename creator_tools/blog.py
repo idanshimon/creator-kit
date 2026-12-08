@@ -1,7 +1,9 @@
 """Generate an offline publication from a plain-text JSON editorial spec."""
 import json
 import re
+from collections import Counter
 from html import escape
+from itertools import combinations
 from pathlib import Path
 
 STYLE = Path(__file__).resolve().parents[1] / 'templates/blog/style.css'
@@ -116,7 +118,7 @@ def _story_card(post, prefix, number):
             'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div></article>')
 
 
-def _listing(title, description, posts, prefix, label, cover='', finder=''):
+def _listing(title, description, posts, prefix, label, cover='', finder='', before_cards=''):
     cards = ''.join(_story_card(p, prefix, n) for n, p in enumerate(posts, 1))
     intro = f'<p class="eyebrow">{label}</p><h1>{escape(title)}</h1>'
     if description:
@@ -125,7 +127,7 @@ def _listing(title, description, posts, prefix, label, cover='', finder=''):
         intro = f'<header class="cover"><div>{intro}{finder}</div>{cover}</header>'
     elif finder:
         intro += finder
-    return intro + '<div class="cards story-index">' + (cards or '<p>No articles yet.</p>') + '</div>'
+    return intro + before_cards + '<div class="cards story-index">' + (cards or '<p>No articles yet.</p>') + '</div>'
 
 
 def _article(post, categories):
@@ -216,7 +218,25 @@ def _finding_panel(posts):
             '</aside><script defer src="assets/finding.js"></script>')
 
 
-def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
+def _signal_map(site):
+    counts, shared = Counter(), Counter()
+    for post in site['posts']:
+        counts.update(post['categories'])
+        shared.update(combinations(sorted(post['categories']), 2))
+    hubs = ''.join(f'<button type="button" data-hub="{slug}" aria-pressed="false">{escape(label)} '
+                   f'<b>{counts[slug]}</b></button>' for slug, label in site['categories'].items())
+    edges = ''.join(f'<path data-pair="{a} {b}" data-shared="{count}"/>' for (a, b), count in shared.items())
+    hint = 'Lines connect desks that share articles.' if shared else 'No articles are cross-listed.'
+    return (f'<section class="signal-map" aria-label="Domain Signal Map" hidden><div><p class="eyebrow">Topic index</p>'
+            f'<h2>Domain Signal Map</h2><p>{hint} Select a desk to filter the listing.</p>'
+            f'<button type="button" data-hub="" aria-pressed="true">ALL <b>{len(site["posts"])}</b></button>'
+            '</div>'
+            f'<div class="signal-hubs">{hubs}<svg aria-hidden="true">{edges}</svg></div>'
+            '<p class="signal-preview" role="status"></p></section>'
+            '<script defer src="assets/signal-map.js"></script>')
+
+
+def build(input_path, output_dir, *, theme='paper', finding_reveal=False, signal_map=False):
     """Validate a local JSON file, build into a new directory and return a JSON-ready receipt."""
     site = json.loads(Path(input_path).read_text(encoding='utf-8'), object_pairs_hook=_unique_keys)
     validate(site)
@@ -247,6 +267,11 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
         script = (widget/'finding.js').read_bytes()
     if theme == 'strata-stack-light':
         css += b'\n' + (theme_dir/'daylight.css').read_bytes()
+    map_panel = ''
+    if signal_map:
+        widget_dir = STYLE.parent/'components'/'signal-map'
+        css += b'\n' + (widget_dir/'style.css').read_bytes()
+        map_panel = _signal_map(site)
     out = Path(output_dir).expanduser().absolute()
     posts = site['posts']
     desks = site['categories']
@@ -264,8 +289,14 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
         (out/'assets/stack.js').write_bytes((theme_dir/'stack.js').read_bytes())
     if finder:
         (out/'assets/finding.js').write_bytes(script)
-    write_page('index.html', site['title'], 'home', '',
-               _listing(site['title'], site['description'], posts, '', 'Publication', cover, finder))
+    filter_script = ''
+    if signal_map or theme in ('strata-stack', 'strata-stack-light'):
+        (out/'assets/listing-filter.js').write_bytes((STYLE.parent/'listing-filter.js').read_bytes())
+        filter_script = '<script defer src="assets/listing-filter.js"></script>'
+    if signal_map:
+        (out/'assets/signal-map.js').write_bytes((widget_dir/'signal-map.js').read_bytes())
+    write_page('index.html', site['title'], 'home', '', filter_script +
+               _listing(site['title'], site['description'], posts, '', 'Publication', cover, finder, map_panel))
     by_category = {slug: [] for slug in desks}
     for post in posts:
         for slug in post['categories']:

@@ -53,6 +53,44 @@ try {
     const snap = label => page.screenshot({path:path.join(shots,`${name}-${label}.png`), fullPage:true});
     await page.goto(url());
     await fit(); await listing(spec.posts); await snap('home');
+    const map = page.locator('.signal-map');
+    if (await map.count()) {
+      const hubs = map.locator('.signal-hubs button');
+      const visible = () => page.locator('.story-card:visible .story-title a').evaluateAll(as => as.map(a => a.href));
+      const all = map.locator('[data-hub=""]');
+      const pairs = new Map();
+      for (const [a] of Object.entries(spec.categories)) for (const b of Object.keys(spec.categories)) {
+        if (a >= b) continue;
+        const shared = spec.posts.filter(p => p.categories.includes(a) && p.categories.includes(b)).length;
+        if (shared) pairs.set(`${a} ${b}`, shared);
+      }
+      assert.deepEqual(new Map(await map.locator('path').evaluateAll(paths => paths.map(p => {
+        if (!(p.getTotalLength() > 0)) throw Error('Missing edge geometry');
+        return [p.dataset.pair, Number(p.dataset.shared)];
+      }))), pairs);
+      assert.equal(await hubs.count(), Object.keys(spec.categories).length);
+      for (const hub of await hubs.all()) {
+        const slug = await hub.getAttribute('data-hub');
+        const matching = spec.posts.filter(p => p.categories.includes(slug));
+        assert.equal(await hub.locator('b').innerText(), String(matching.length));
+        await page.emulateMedia({reducedMotion:mobile ? 'reduce' : 'no-preference'});
+        if (mobile) await hub.focus(); else await hub.hover();
+        const traced = map.locator('path.traced');
+        assert.deepEqual((await traced.evaluateAll(ps => ps.map(p => p.dataset.pair))).sort(),
+          [...pairs.keys()].filter(pair => pair.split(' ').includes(slug)).sort());
+        assert.ok(await traced.evaluateAll((ps, motion) => ps.every(p => getComputedStyle(p).animationName === motion),
+          mobile ? 'none' : 'signal-trace'));
+        assert.deepEqual(await visible(), spec.posts.map(postURL)); // preview is not a filter
+        if (mobile) await hub.tap(); else { await hub.focus(); await page.keyboard.press('Enter'); }
+        assert.deepEqual(await visible(), matching.map(postURL));
+        const key = page.locator(`.desk-key[data-topic="${slug}"]`);
+        if (await key.count()) assert.equal(await key.getAttribute('aria-current'), 'true');
+        if (mobile) await all.tap(); else await all.click();
+        assert.deepEqual(await visible(), spec.posts.map(postURL));
+      }
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await hubs.last().focus(); await map.screenshot({path:path.join(shots,`${name}-signal-map.png`)});
+    }
     const spin = page.getByRole('button', {name:/Reveal a Surprising Finding/});
     if (await spin.count()) {
       await spin.focus(); const seen=new Set(); let previous;
@@ -99,6 +137,7 @@ try {
             await activate();
             assert.equal(await page.locator('.story-card:visible').count(),spec.posts.filter(p=>p.categories.includes(slug)).length);
             assert.equal(await page.locator('.desk-key[aria-current=true]').getAttribute('data-topic'),slug);
+            if (await map.count()) assert.equal(await map.locator('[aria-pressed=true]').getAttribute('data-hub'), slug);
           }
         }
       }
