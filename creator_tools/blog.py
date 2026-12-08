@@ -94,10 +94,29 @@ def _page(site, title, classes, prefix, content):
 '''
 
 
+# Decorative format marks, not charts or claims about a post's measurements.
+_MARKS = {
+    'lab': '<path d="M4 28h14c6 0 7-17 13-17s6 33 12 33 7-22 14-22h17"/><path class="echo" d="M5 38h14m41-26h13"/>',
+    'explainer': '<ellipse cx="39" cy="27" rx="33" ry="10" transform="rotate(-22 39 27)"/><ellipse cx="39" cy="27" rx="14" ry="22" transform="rotate(-22 39 27)"/><circle cx="39" cy="27" r="3"/>',
+    'brief': '<path d="m6 22 32-15 33 15-33 15z"/><path class="echo" d="m8 31 30 14 31-14M10 40l28 12 29-12"/>',
+}
+_ACTIONS = {'lab': 'Explore the lab', 'explainer': 'Read the explainer', 'brief': 'Read the brief'}
+
+
+def _story_card(post, prefix, number):
+    fmt = post['format']
+    art = ('<svg class="story-mark" aria-hidden="true" focusable="false" viewBox="0 0 78 54" '
+           'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+           + _MARKS[fmt] + '</svg>')
+    return (f'<article class="card story-card"><div class="card-folio">{art}<span>{number:02d}</span></div>'
+            f'<p class="story-kind">{FORMATS[fmt]}</p><h2 class="story-title"><a href="{prefix}posts/{post["slug"]}/index.html">'
+            f'{escape(post["title"])}</a></h2><p class="story-dek">{escape(post["dek"])}</p>'
+            f'<div class="story-foot" aria-hidden="true">{_ACTIONS[fmt]}<svg width="19" height="19" viewBox="0 0 24 24" fill="none" '
+            'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div></article>')
+
+
 def _listing(title, description, posts, prefix, label, cover='', finder=''):
-    cards = ''.join(f'<article class="card"><p class="eyebrow">{FORMATS[p["format"]]}</p>'
-                    f'<h2><a href="{prefix}posts/{p["slug"]}/index.html">{escape(p["title"])}</a></h2>'
-                    f'<p>{escape(p["dek"])}</p></article>' for p in posts)
+    cards = ''.join(_story_card(p, prefix, n) for n, p in enumerate(posts, 1))
     intro = f'<p class="eyebrow">{label}</p><h1>{escape(title)}</h1>'
     if description:
         intro += f'<p class="dek">{escape(description)}</p>'
@@ -105,7 +124,7 @@ def _listing(title, description, posts, prefix, label, cover='', finder=''):
         intro = f'<header class="cover"><div>{intro}{finder}</div>{cover}</header>'
     elif finder:
         intro += finder
-    return intro + '<div class="cards">' + (cards or '<p>No articles yet.</p>') + '</div>'
+    return intro + '<div class="cards story-index">' + (cards or '<p>No articles yet.</p>') + '</div>'
 
 
 def _article(post, categories):

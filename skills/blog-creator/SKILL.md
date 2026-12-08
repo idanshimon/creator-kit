@@ -43,6 +43,10 @@ For a futuristic publication, use `blog build --theme strata` on the same JSON. 
 
 When a user asks for an orbiting border, spinning reveal button or finding roulette, use `blog build --finding-reveal` with the chosen edition. Use complete, sourced reveal sentences; keep the result and count tied to the actual posts. Use motion on the control, not on the prose.
 
+## Article card layout
+
+For home and archive listings, align the title, excerpt and reading action across each row using shared tracks. Test a one-line and a wrapped headline together; equal outer heights do not prove their contents line up. Keep body text in a comfortable, stationary reading column. Put playfulness in the original format marks and hover/focus feedback, not in moving text.
+
 ## Build and hand off
 
 Start with [the publication recipe](../../docs/BLOG.md) and [the editable example](../../examples/blog/site.json). Work in a new production directory. Build native, clearly labelled activities: “Reveal the next request” is better than “Click here”. The conclusion belongs in the prose; participation should deepen understanding, not be a prerequisite to reading. Use a comfortable narrow text column, larger body type, underlined links, visible keyboard focus and generous tap areas. Don't add motion just to fill space.

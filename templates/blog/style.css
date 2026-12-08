@@ -53,3 +53,25 @@ p {margin:0 0 1em}
 footer {border-top:1px solid var(--line); padding:1.25rem 0 2rem}
 @media (max-width:36rem) {.cards {grid-template-columns:1fr;gap:.5rem}.chips {gap:.125rem .8rem} body {font-size:1.125rem}}
 @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto} *,*::before,*::after {animation:none!important; transition:none!important}}
+
+/* The folio grid shares tracks within each row; a long title pushes all excerpts
+   down together. No fixed text heights, truncation or duplicate action links. */
+body{--reading:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:var(--reading)}
+.wrap .prose{font-size:clamp(1.125rem,1.05rem + .26vw,1.31rem);line-height:1.75;max-width:62ch;margin-inline:auto}
+.wrap .prose p{letter-spacing:normal}.wrap .dek{line-height:1.48;letter-spacing:-.012em}
+.cover h1,.wrap .prose h1{letter-spacing:-.038em;line-height:1.04}.cover{align-items:start}
+.wrap .story-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:1rem 1.25rem;padding:1.35rem 0 0;margin-top:2rem;border-top:1px solid var(--line);border-radius:0;background:none}
+.story-index .story-card{position:relative;isolation:isolate;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:.65rem;min-width:0;padding:clamp(1rem,2vw,1.55rem);background:var(--card-ground,var(--paper));border:1px solid var(--line);border-radius:var(--card-radius,8px);box-shadow:var(--card-shadow,none);color:var(--ink)}
+@supports(grid-template-rows:subgrid){.story-index .story-card{grid-row:span 5;grid-template-rows:subgrid}}
+.story-index .story-card>*{grid-column:1;min-width:0;margin:0}.story-index .story-card:before{content:none}
+.story-card .card-folio{height:3.5rem;display:flex;align-items:center;justify-content:space-between;color:var(--spot);border-bottom:1px solid var(--line);padding-bottom:.55rem;font:600 .85rem/1 var(--label);font-variant-numeric:tabular-nums}
+.story-mark{width:3.7rem;height:2.55rem}.story-mark .echo{opacity:.68}
+.story-card .story-kind{color:var(--spot);font:650 .83rem/1.4 var(--display);letter-spacing:.035em}
+.story-card .story-title{font:650 clamp(1.4rem,2vw,1.85rem)/1.18 var(--display);letter-spacing:-.025em;text-wrap:pretty}
+.story-card .story-title a{color:inherit;text-decoration:none}.story-title a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.story-card .story-dek{font:400 1.06rem/1.58 var(--reading);color:var(--quiet);text-wrap:pretty}
+.story-card .story-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-top:.85rem;border-top:1px solid var(--line);color:var(--spot);font:650 .95rem/1.4 var(--display);text-decoration:underline;text-underline-offset:.2em}
+.story-card:focus-within{outline:3px solid var(--focus);outline-offset:3px}.story-title a:focus-visible{outline:none}
+.story-card:is(:hover,:focus-within) .story-title a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+@media(prefers-reduced-motion:no-preference){.story-mark,.story-foot svg{transition:transform .28s ease-out}.story-card:is(:hover,:focus-within) .story-mark{transform:translateY(-2px) rotate(-5deg)}.story-card:is(:hover,:focus-within) .story-foot svg{transform:translateX(3px)}}
+@media(max-width:40rem){.wrap .story-index{gap:.65rem}.story-card .card-folio{height:3rem}.story-card .story-dek{font-size:1.04rem}}
