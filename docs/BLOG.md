@@ -17,6 +17,8 @@ Use the [matching guide](../skills/blog-creator/references/theme-matching.md) an
 
 `--theme paper` (default) keeps the original editorial layout. `--theme strata` uses an ink-dark reading surface and an optical topic index: each etched plate shows a category and its article count. Tap the plate or its label to open the archive. **Separate layers** increases spacing without changing the links. It works offline without JavaScript, and switches instantly for reduced-motion readers. Security, AI Systems, Decision and Cloud/Economics plates have distinct decorative signals on hover or keyboard focus: a radar contact, a routed pulse, a chosen branch and a cost cursor. Matching uses the category slug and label; unmatched desks keep the optical etching. The drawings are navigation cues, not live measurements. Both editions render the same articles, categories, links and interactions.
 
+`--theme strata-stack` adds the isometric glass stack as a separate edition. Plates and topic chips filter the homepage; **All** resets it. Without JavaScript each opens the corresponding archive. Try `examples/blog/signal-desk.json`.
+
 Three related editions use original interactive SVG covers and the same content schema:
 
 - `--theme orrery`: violet observatory, wireframe globe and tilting orbit; systems explainers.

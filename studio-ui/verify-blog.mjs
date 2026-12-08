@@ -69,6 +69,34 @@ try {
       assert.equal(await spin.evaluate(el=>el.getAnimations({subtree:true}).length),0);
       await fit(); await snap('finding'); await page.reload();
     }
+    if (await page.locator('.glass-desk').count()) {
+      for(const expanded of [false,true]) {
+        if(expanded) await page.locator('.separate').click();
+        for(const stage of await page.locator('.stack-stage').all()) {
+          await stage.scrollIntoViewIfNeeded();
+          // Sample both sides of each visible edge, not the obscured center of a lower plate.
+          const runs=await stage.evaluate(el=>{
+            const r=el.getBoundingClientRect(), x=Math.round(r.x+r.width/2), rows=[];
+            for(let y=Math.ceil(r.top);y<r.bottom;y++) {
+              const slug=document.elementFromPoint(x,y)?.closest('.glass')?.dataset.topic;
+              if(slug && slug!==rows.at(-1)?.slug) rows.push({slug,x,y});
+            } return rows;
+          });
+          assert.equal(runs.length,await stage.locator('.glass').count());
+          for(const {slug,x,y} of runs) {
+            if(!mobile) {
+              await page.mouse.move(x,y);
+              assert.equal(await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.closest('.glass')?.dataset.topic,[x,y]),slug);
+            }
+            // On touch the full-name chips avoid guessing a thin glass edge.
+            if(mobile) await page.locator(`.desk-key[data-topic="${slug}"]`).tap(); else await page.mouse.click(x,y);
+            assert.equal(await page.locator('.story-card:visible').count(),spec.posts.filter(p=>p.categories.includes(slug)).length);
+            assert.equal(await page.locator('.desk-key[aria-current=true]').getAttribute('data-topic'),slug);
+          }
+        }
+      }
+      await page.locator('.all-desks').click(); await page.locator('.separate').click(); await fit();
+    }
     const control = page.getByRole('checkbox', {name:'Separate layers'});
     if (await control.count()) {
       const nav=page.getByRole('navigation',{name:'Optical topic plates'});

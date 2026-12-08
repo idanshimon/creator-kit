@@ -7,7 +7,7 @@ from pathlib import Path
 STYLE = Path(__file__).resolve().parents[1] / 'templates/blog/style.css'
 # Optional trusted theme directories: layer.css and cover.html (listing artwork).
 PLATE_THEMES = ('orrery', 'relief', 'pleat')
-THEMES = {'paper': None, **{name: STYLE.parent / name for name in ('strata', *PLATE_THEMES)}}
+THEMES = {'paper': None, **{name: STYLE.parent / name for name in ('strata', 'strata-stack', *PLATE_THEMES)}}
 FORMATS = {'lab': 'Lab', 'explainer': 'Explainer', 'brief': 'Decision brief'}
 _RESERVED = {'con', 'prn', 'aux', 'nul', *(f'{p}{i}' for p in ('com', 'lpt') for i in range(1, 10))}
 
@@ -108,7 +108,7 @@ def _story_card(post, prefix, number):
     art = ('<svg class="story-mark" aria-hidden="true" focusable="false" viewBox="0 0 78 54" '
            'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
            + _MARKS[fmt] + '</svg>')
-    return (f'<article class="card story-card"><div class="card-folio">{art}<span>{number:02d}</span></div>'
+    return (f'<article class="card story-card" data-desks="{" ".join(post["categories"])}"><div class="card-folio">{art}<span>{number:02d}</span></div>'
             f'<p class="story-kind">{FORMATS[fmt]}</p><h2 class="story-title"><a href="{prefix}posts/{post["slug"]}/index.html">'
             f'{escape(post["title"])}</a></h2><p class="story-dek">{escape(post["dek"])}</p>'
             f'<div class="story-foot" aria-hidden="true">{_ACTIONS[fmt]}<svg width="19" height="19" viewBox="0 0 24 24" fill="none" '
@@ -181,6 +181,24 @@ def _topic_plates(site):
         for n, (slug, label) in enumerate(site['categories'].items(), 1))
 
 
+def _stack(site):
+    # Four layers per instrument keep every exposed edge reachable at phone widths.
+    topics = list(site['categories'].items())
+    groups = []
+    for start in range(0, len(topics), 4):
+        plates, chips = [], []
+        for i, (slug, label) in enumerate(topics[start:start+4]):
+            attrs = f'href="categories/{slug}/index.html" data-topic="{slug}"'
+            number = f'L{start+i+1}'
+            signal = _topic_signal(slug, label)
+            plates.append(f'<a {attrs} class="glass" style="--i:{i};z-index:{4-i}" '
+                          f'tabindex="-1" aria-label="{escape(label)}">{signal}</a>')
+            chips.append(f'<a {attrs} class="desk-key"><small>{number}</small> {escape(label)}</a>')
+        groups.append('<div class="stack-stage" aria-hidden="true">'+''.join(plates)+'</div>'
+                      '<nav class="desk-keys" aria-label="Topic filters">'+''.join(chips)+'</nav>')
+    return ''.join(groups)
+
+
 def _finding_panel(posts):
     # Inert DOM templates keep authored findings escaped and out of keyboard navigation.
     items = ''.join(f'<template><p>{escape(p["interaction"]["reveal"])}</p>'
@@ -202,6 +220,8 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
         raise ValueError(f'Unknown blog theme: {theme}')
     css = STYLE.read_bytes()
     cover = ''
+    if theme == 'strata-stack':
+        css += b'\n' + (THEMES['strata']/'layer.css').read_bytes()
     if theme in PLATE_THEMES:
         css += b'\n' + (STYLE.parent/'plate-layout.css').read_bytes()
     if theme_dir := THEMES[theme]:
@@ -209,6 +229,8 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
         cover = (theme_dir/'cover.html').read_text(encoding='utf-8')
         if '@@TOPICS@@' in cover:
             cover = cover.replace('@@TOPICS@@', _topic_plates(site))
+        if theme == 'strata-stack':
+            cover = cover.replace('@@STACK@@', _stack(site)).replace('@@COUNT@@', str(len(site['posts'])))
     finder = ''
     if finding_reveal and site['posts']:
         widget = STYLE.parent/'components'/'finding-reveal'
@@ -228,6 +250,8 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
 
     (out / 'assets').mkdir()
     (out / 'assets/style.css').write_bytes(css)
+    if theme == 'strata-stack':
+        (out/'assets/stack.js').write_bytes((theme_dir/'stack.js').read_bytes())
     if finder:
         (out/'assets/finding.js').write_bytes(script)
     write_page('index.html', site['title'], 'home', '',
