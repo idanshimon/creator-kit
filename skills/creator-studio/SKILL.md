@@ -7,7 +7,7 @@ description: "Use when producing video, dashboards or explainers."
 
 Agent-driven content production with this repository: videos, narrated explainers, motion graphics, interactive diagrams, data stories, operator dashboards and screenshot design reviews.
 
-Start every session by reading `README.md`, `INDEX.md`, `docs/INDEX.md`, `SETUP.md` and running `python3.13 creator.py --help`. Map requests onto commands that actually exist; never assume a template or flag — check `<command> --help`.
+Use `python3 scripts/context_index.py "task description"` from the kit root; read only the matching guide. Map requests onto commands that actually exist; never assume a template or flag — check `<command> --help`.
 
 **Free and offline by default.** Local FFmpeg rendering, local voices (Kokoro, Qwen3, Chatterbox, F5), local Chrome capture. Cloud model calls (Azure OpenAI, Azure Speech, Whisper) are optional and always require `--allow-cloud`. Nothing is uploaded automatically.
 

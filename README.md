@@ -179,13 +179,15 @@ Reading pages where every number points back to its source. Recorded as a guided
 
 ## 🤖 Using an AI agent? Paste this
 
-**1. Install** (Claude Code, Hermes, GitHub Copilot CLI, Codex):
+**Already cloned or unzipped?** Hand the agent [AGENTS.md](AGENTS.md) and your task. `python3 scripts/context_index.py "trim clips"` returns the editor guide without loading the rest of the kit. No installation or model API is needed for lookup.
+
+**1. Install the full media studio** (Claude Code, Hermes, GitHub Copilot CLI, Codex):
 
 ```text
 Clone https://github.com/idanshimon/creator-kit into ~/projects/creator-kit, read AGENTS.md fully,
 and bootstrap it. Ask me before installing missing prerequisites. Prove it works with
 scripts/smoke.sh and show me the MP4 path. Then install the kit's skills for the agent you are
-(AGENTS.md section 3) so you can use them in future sessions. Don't ask me for API keys unless
+(docs/agent-guides/operator-handbook.md section 3) so you can use them in future sessions. Don't ask me for API keys unless
 I want Azure voices.
 ```
 

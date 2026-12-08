@@ -1,0 +1,344 @@
+[
+  {
+    "group": "Task skills",
+    "title": "Blog creator",
+    "path": "skills/blog-creator/SKILL.md",
+    "cues": "blog article publication newsletter linkedin post writing editorial"
+  },
+  {
+    "group": "Task skills",
+    "title": "Creator Arsenal",
+    "path": "skills/creator-arsenal/SKILL.md",
+    "cues": ""
+  },
+  {
+    "group": "Task skills",
+    "title": "Creator Studio",
+    "path": "skills/creator-studio/SKILL.md",
+    "cues": ""
+  },
+  {
+    "group": "Task skills",
+    "title": "Icon designer",
+    "path": "skills/icon-designer/SKILL.md",
+    "cues": "draw svg icons pictograms iconography"
+  },
+  {
+    "group": "Task skills",
+    "title": "Update Creator Kit",
+    "path": "skills/kit-upgrade/SKILL.md",
+    "cues": "update creator-kit upgrade refresh dependencies frontier"
+  },
+  {
+    "group": "Task skills",
+    "title": "HTML → MP4 Motion Graphics (free, offline, deterministic)",
+    "path": "skills/motion-graphics-renderer/SKILL.md",
+    "cues": ""
+  },
+  {
+    "group": "Task skills",
+    "title": "Video Production",
+    "path": "skills/video-production/SKILL.md",
+    "cues": "produce narrated explainer video movie film"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Creator models and video edits",
+    "path": "MODELS-AND-EDITING.md",
+    "cues": ""
+  },
+  {
+    "group": "Feature guides",
+    "title": "Setup",
+    "path": "SETUP.md",
+    "cues": ""
+  },
+  {
+    "group": "Feature guides",
+    "title": "Architecture",
+    "path": "docs/ARCHITECTURE.md",
+    "cues": ""
+  },
+  {
+    "group": "Feature guides",
+    "title": "Plan and build a category-based publication",
+    "path": "docs/BLOG.md",
+    "cues": ""
+  },
+  {
+    "group": "Feature guides",
+    "title": "Per-production manifest (`creator.py bundle`)",
+    "path": "docs/BUNDLE.md",
+    "cues": ""
+  },
+  {
+    "group": "Feature guides",
+    "title": "Evidence-backed data stories",
+    "path": "docs/DATA-STORIES.md",
+    "cues": "evidence charts metrics dataset figures explain"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Interactive diagrams with Archify",
+    "path": "docs/DIAGRAMS.md",
+    "cues": "architecture diagram archify graph components"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Local protected Fabric export kits",
+    "path": "docs/FABRIC-EXPORT.md",
+    "cues": "package fabric static hosting"
+  },
+  {
+    "group": "Feature guides",
+    "title": "GSAP motion authoring",
+    "path": "docs/GSAP.md",
+    "cues": "animate kinetic title lower third"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Mission Control Orbital Cockpits (`creator.py mission-control`)",
+    "path": "docs/MISSION-CONTROL.md",
+    "cues": "fleet cockpit workload orbital operator dashboard"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Pipeline Control (`creator.py pipeline-control`)",
+    "path": "docs/PIPELINE-CONTROL.md",
+    "cues": "ci build runs waterfall pipeline"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Reel: short-form social video templates",
+    "path": "docs/REEL.md",
+    "cues": "vertical social reel shorts tiktok instagram"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Showcase: animated agent visuals → MP4",
+    "path": "docs/SHOWCASE.md",
+    "cues": "record capture webpage html mp4"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Studio operations",
+    "path": "docs/STUDIO.md",
+    "cues": "trim clips timeline browser editor"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Style library and design gate",
+    "path": "docs/STYLES.md",
+    "cues": "palette brand contrast design check"
+  },
+  {
+    "group": "Feature guides",
+    "title": "UI decisions (cross-renderer)",
+    "path": "docs/UI-DECISIONS.md",
+    "cues": ""
+  },
+  {
+    "group": "Feature guides",
+    "title": "Verification",
+    "path": "docs/VERIFICATION.md",
+    "cues": ""
+  },
+  {
+    "group": "Feature guides",
+    "title": "Local voices (Qwen3-TTS, Chatterbox)",
+    "path": "docs/VOICES.md",
+    "cues": "text to speech tts narration voices kokoro qwen3"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Walkthrough — narrated product tours from screenshots or URLs",
+    "path": "docs/WALKTHROUGH.md",
+    "cues": "tutorial screenshot tour spotlight arrows"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Living wall (`creator.py wall`)",
+    "path": "docs/WALL.md",
+    "cues": "gallery portfolio tiles posters wall"
+  },
+  {
+    "group": "Feature guides",
+    "title": "Operator handbook",
+    "path": "docs/agent-guides/operator-handbook.md",
+    "cues": "bootstrap install agent skills smoke troubleshooting"
+  },
+  {
+    "group": "Focused references",
+    "title": "Match a request to an edition, not a topic to a colour",
+    "path": "skills/blog-creator/references/theme-matching.md",
+    "cues": "choose match blog edition theme"
+  },
+  {
+    "group": "Focused references",
+    "title": "Request → editorial brief",
+    "path": "skills/blog-creator/templates/editorial-brief.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "MCP for Blender — 3D authoring for content creation",
+    "path": "skills/creator-arsenal/references/mcp-for-blender.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "React Bits — creator-kit integration guide",
+    "path": "skills/creator-arsenal/references/react-bits.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Walkthrough evidence, review and voice variants",
+    "path": "skills/creator-arsenal/references/walkthrough-evidence-and-voice.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Agent dashboard layouts: picking the shape for the domain",
+    "path": "skills/creator-studio/references/agent-dashboard-layouts.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Analytical stories: evidence and publication workflow",
+    "path": "skills/creator-studio/references/analytical-story-publishing.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Operator dashboards: rules and recipes",
+    "path": "skills/creator-studio/references/dashboards.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Existing-song character music videos",
+    "path": "skills/creator-studio/references/music-video-production.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Screenshot-grounded UX/UI designer",
+    "path": "skills/creator-studio/references/ux-designer.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Narrated video workflow (HyperFrames / OpenMontage)",
+    "path": "skills/creator-studio/references/video-workflow.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "What to borrow from established icon systems",
+    "path": "skills/icon-designer/references/design-systems.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Azure AI Speech narration — upgrading off Kokoro",
+    "path": "skills/video-production/references/azure-speech-narration.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Learning a technique from a video (before you build)",
+    "path": "skills/video-production/references/learning-technique-from-video.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Standalone HTML→MP4 renderer (no HyperFrames, no paid hosted tool)",
+    "path": "skills/video-production/references/standalone-html-mp4-renderer.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Reviewing a finished video — the defects lint never catches",
+    "path": "skills/video-production/references/visual-review-and-design-quality.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "GSAP motion template",
+    "path": "templates/motion/gsap/README.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "SDLC loop",
+    "path": "templates/overlays/sdlc-loop/README.md",
+    "cues": ""
+  },
+  {
+    "group": "Focused references",
+    "title": "Story rail: a full-column alternative to the compact SDLC loop",
+    "path": "templates/overlays/story-rail/README.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
+    "title": "Access Boundaries",
+    "path": "openspec/specs/access-boundaries/spec.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
+    "title": "agent-showcase Specification",
+    "path": "openspec/specs/agent-showcase/spec.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
+    "title": "Bounded Editing",
+    "path": "openspec/specs/bounded-editing/spec.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
+    "title": "evidence-data-stories Specification",
+    "path": "openspec/specs/evidence-data-stories/spec.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
+    "title": "gsap-motion Specification",
+    "path": "openspec/specs/gsap-motion/spec.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
+    "title": "interactive-diagrams Specification",
+    "path": "openspec/specs/interactive-diagrams/spec.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
+    "title": "production-manifest Specification",
+    "path": "openspec/specs/production-manifest/spec.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
+    "title": "Repository Stewardship",
+    "path": "openspec/specs/repository-stewardship/spec.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
+    "title": "Studio Workspace",
+    "path": "openspec/specs/studio-workspace/spec.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
+    "title": "walkthrough-overlays Specification",
+    "path": "openspec/specs/walkthrough-overlays/spec.md",
+    "cues": ""
+  }
+]

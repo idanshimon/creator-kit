@@ -1,7 +1,7 @@
 # Index
 
 - [README](README.md): what the kit is, quick start, repository map
-- [AGENTS.md](AGENTS.md): instructions for coding agents (bootstrap, workflows, rules)
+- [AGENTS.md](AGENTS.md): small entry point: task lookup and shared safety rules
 - [SETUP](SETUP.md): prerequisites, bootstrap, smoke test, cloud credentials, updates
 - [docs/INDEX.md](docs/INDEX.md): one page per feature
 - [skills/](skills/): agent skills
