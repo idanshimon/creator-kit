@@ -147,6 +147,19 @@ def _article(post, categories):
     return '\n'.join(body)
 
 
+def _topic_plates(site):
+    counts = dict.fromkeys(site['categories'], 0)
+    for post in site['posts']:
+        for slug in post['categories']:
+            counts[slug] += 1
+    return ''.join(
+        f'<a class="topic-plate" href="categories/{slug}/index.html"><i aria-hidden="true"></i>'
+        f'<span class="topic-label"><small>SECTION {n:02}</small><strong>{escape(label)}</strong></span>'
+        f'<span class="topic-count">{counts[slug]} {"post" if counts[slug] == 1 else "posts"}</span>'
+        '<span class="topic-arrow" aria-hidden="true">↗</span></a>'
+        for n, (slug, label) in enumerate(site['categories'].items(), 1))
+
+
 def _finding_panel(posts):
     # Inert DOM templates keep authored findings escaped and out of keyboard navigation.
     items = ''.join(f'<template><p>{escape(p["interaction"]["reveal"])}</p>'
@@ -173,6 +186,8 @@ def build(input_path, output_dir, *, theme='paper', finding_reveal=False):
     if theme_dir := THEMES[theme]:
         css += b'\n' + (theme_dir/'layer.css').read_bytes()
         cover = (theme_dir/'cover.html').read_text(encoding='utf-8')
+        if '@@TOPICS@@' in cover:
+            cover = cover.replace('@@TOPICS@@', _topic_plates(site))
     finder = ''
     if finding_reveal and site['posts']:
         widget = STYLE.parent/'components'/'finding-reveal'

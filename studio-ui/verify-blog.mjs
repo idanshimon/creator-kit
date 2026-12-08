@@ -71,13 +71,18 @@ try {
     }
     const control = page.getByRole('checkbox', {name:'Separate layers'});
     if (await control.count()) {
-      const top = page.locator('.assembly i').last();
-      const depth = () => top.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m43);
-      const compact = await depth();
-      await control.focus(); await page.keyboard.press('Space');
-      assert.ok(await depth() > compact && compact > 0);
-      await snap('expanded'); await fit();
-      await control.uncheck(); assert.equal(await depth(),compact);
+      const nav=page.getByRole('navigation',{name:'Optical topic plates'});
+      const spacing=()=>nav.evaluate(el=>parseFloat(getComputedStyle(el).rowGap));
+      const compact=await spacing(); await control.focus(); await page.keyboard.press('Space');
+      assert.ok(await spacing()>compact); await snap('expanded'); await fit();
+      await control.uncheck(); assert.equal(await spacing(),compact);
+      for(const [slug,label] of Object.entries(spec.categories)) {
+        const link=nav.getByRole('link').filter({has:page.getByText(label,{exact:true})});
+        const posts=spec.posts.filter(p=>p.categories.includes(slug));
+        assert.equal(await link.locator('.topic-count').innerText(),`${posts.length} ${posts.length===1?'post':'posts'}`);
+        if(mobile) await link.locator('i').tap(); else { await link.focus(); await page.keyboard.press('Enter'); }
+        await page.waitForURL(archiveURL(slug)); await listing(posts); await page.goBack();
+      }
     }
     const plate = page.locator('.plate');
     if (await plate.count()) {
