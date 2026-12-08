@@ -32,8 +32,8 @@
 .glass.lens{opacity:0;overflow:hidden}.glass.lens.lit{opacity:1;z-index:2}
 @media(prefers-reduced-motion:no-preference){
   .glass.lens{transition:opacity 190ms ease-out,transform 460ms cubic-bezier(.16,.85,.23,1)}
-  .glass.lens.lit{transform:translate(-50%,calc(-50% - 6px)) scale(1.025,.56) rotate(-30deg)}
-  .glass.lens.lit.latched{transform:translate(-50%,calc(-50% - 11px)) scale(1.055,.61) rotate(-27deg)}
+  .glass.lens.lit{transform:translate(-50%,calc(-50% - 6px)) scale(1.025,.56) rotate(-15deg)}
+  .glass.lens.lit.latched{transform:translate(-50%,calc(-50% - 11px)) scale(1.055,.61) rotate(-12deg)}
   .glass.lens:before{content:"";position:absolute;inset:-12% 0;width:38%;background:linear-gradient(90deg,transparent,#ffffff48,transparent);transform:translateX(-140%) skewX(-17deg)}
   .glass.lens.lit:before{animation:lens-reflection 650ms cubic-bezier(.22,.62,.3,1) both}
   @keyframes lens-reflection{to{transform:translateX(370%) skewX(-17deg)}}
