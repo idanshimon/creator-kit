@@ -115,6 +115,12 @@
   },
   {
     "group": "Feature guides",
+    "title": "Turn an existing recording into a Short",
+    "path": "docs/SHORTS.md",
+    "cues": ""
+  },
+  {
+    "group": "Feature guides",
     "title": "Showcase: animated agent visuals → MP4",
     "path": "docs/SHOWCASE.md",
     "cues": "record capture webpage html mp4"

@@ -42,6 +42,21 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description='Creator: explicit model calls, reviewable edit plans, local FFmpeg rendering. No automatic uploads.')
     parser.add_argument('--inventory', default=str(ROOT/'local'/'azure-inventory.json'), help='Local Azure deployment inventory JSON')
     sub = parser.add_subparsers(dest='command', required=True)
+    shorts = sub.add_parser('shorts', help='Review and export vertical clips from a recording').add_subparsers(dest='shorts_action', required=True)
+    suggest = shorts.add_parser('suggest', help='Rank timestamped SRT excerpts locally; does not render')
+    suggest.add_argument('--input', required=True, help='Local recording')
+    suggest.add_argument('--srt', required=True, help='Source-timed transcript')
+    suggest.add_argument('--seconds', type=int, default=35, help='Maximum candidate duration')
+    suggest.add_argument('--limit', type=int, default=5)
+    suggest.add_argument('--output', required=True, help='New JSON review file')
+    short = shorts.add_parser('render', help='Export one explicitly approved candidate')
+    short.add_argument('--review', required=True)
+    short.add_argument('--pick', required=True, help='Candidate ID from the review')
+    short.add_argument('--output', required=True, help='New MP4 file')
+    short.add_argument('--profile', choices=('draft','final'), default='final')
+    short.add_argument('--music', help='Optional local soundtrack under the source audio')
+    short.add_argument('--fit', choices=('cover','contain'), default='cover', help='Center crop or keep the entire shot')
+    short.add_argument('--soft-captions', action='store_true', help='Selectable captions only; skip burn-in')
     icon_build = sub.add_parser('icons', help='Original SVG icon families').add_subparsers(dest='icon_action', required=True).add_parser('build')
     icon_build.add_argument('--input', default=str(ROOT/'examples/icons/pressline.json'), help='JSON icon family')
     icon_build.add_argument('--output', required=True, help='New directory for SVGs and proof sheet')
@@ -250,6 +265,17 @@ def main(argv=None):
             cmd.add_argument('--quality',default='low',choices=['low','medium','high'])
     args = parser.parse_args(argv)
     try:
+        if args.command == 'shorts':
+            from creator_tools import shorts
+            if args.shorts_action == 'suggest':
+                review = shorts.suggest(args.input, args.srt, args.seconds, args.limit)
+                output = write_json_new(args.output, review)
+                print(json.dumps({'review': output, 'candidates': review['candidates']}, indent=2))
+            else:
+                result = shorts.render(args.review, args.pick, args.output, profile=args.profile,
+                                       fit=args.fit, music=args.music, soft=args.soft_captions)
+                print(json.dumps(result, indent=2))
+            return 0
         if args.command == 'icons':
             from creator_tools import icons
             print(json.dumps(icons.build(args.input, args.output), indent=2))
