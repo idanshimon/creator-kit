@@ -7,11 +7,12 @@ Added and locally exercised **2026-10-20**. GSAP is the animation engine; the ex
 - Exact GSAP **3.15.1**, package version and UMD runtime SHA-256 checked against [`integrations/gsap-lock.json`](../integrations/gsap-lock.json).
 - `creator.py motion doctor`: reports the verified local bundle or fails clearly. No download, repair, upstream edit or upgrade is performed.
 - `creator.py motion create`: creates a **new directory** containing standalone `index.html`, `manifest.json` and `GSAP-LICENSE.txt`.
-- Five built-in 8-second, silent 1280×720 templates (`--template`):
+- Six built-in 8-second, silent 1280×720 templates (`--template`):
   - `classic` (`gsap-motion`): editorial title motion, SVG line drawing, staggered cards and a readable final hold.
   - `kinetic` (`gsap-kinetic`): high-energy 3D letter slam, seeded particle burst, orbital rings and subtitle chips.
   - `lower-third` (`gsap-lower-third`): broadcast/explainer lower-third overlay card in the bottom-left safe area with animated accent bar, shimmer sweep, hold and clean exit.
   - `chapter` (`gsap-chapter`): dark/gold editorial chapter divider with diagonal accent rule wipe, faint concentric geometry and serif heading reveal.
+  - `lab` (`gsap-lab`): six illustrative SVG micro-interactions, one highlighted at a time. Title and subtitle are editable; the bars and 86% ring are motion examples, not data. Run `node studio-ui/verify-motion-lab.mjs path/to/index.html` for offline forward/reverse frame checks.
   - `spotlight` (`gsap-spotlight`): dark-mode feature launch card with animated glowing border frame, ambient light sweep and staggered feature pills (`·` / `|` / `•` separated).
 - Interactive preview bar on every template: Play/Pause, Reset, Speed (`0.5×`/`1×`/`2×`), keyboard-accessible scrubber and `Space` / `R` shortcuts; `?render=1` hides the bar cleanly for export.
 - Explicit seek and showcase hooks, with backward/out-of-order seek verification.
@@ -30,7 +31,7 @@ python3.13 creator.py motion create \
   --title 'Ideas, set in motion.' \
   --subtitle 'One timeline. Every frame in its place.'
 
-# Templates: classic | kinetic | lower-third | chapter | spotlight
+# Templates: classic | kinetic | lower-third | chapter | spotlight | lab
 # Open productions/gsap-motion-demo/index.html to preview.
 # Use a NEW output path for every export; showcase refuses overwrites.
 python3.13 creator.py showcase \
@@ -53,7 +54,7 @@ Follow the repo's [pinned setup](../SETUP.md) to restore a missing upstream chec
 
 ## Authoring contract
 
-Source templates: `templates/motion/gsap/{template,kinetic,lower-third,chapter,spotlight}.html`. Edit a generated production's HTML for custom choreography; do not change the pinned runtime.
+Source templates: `templates/motion/gsap/{template,kinetic,lower-third,chapter,spotlight,lab}.html`. Edit a generated production's HTML for custom choreography; do not change the pinned runtime.
 
 - The root carries `data-composition-id` (`gsap-motion` for `classic`, `gsap-<template>` for the others) and `data-duration="8"`.
 - A synchronously created `gsap.timeline({paused:true})` is registered as `window.__timelines[<composition-id>]`.
