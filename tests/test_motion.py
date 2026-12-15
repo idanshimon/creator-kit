@@ -83,6 +83,7 @@ class MotionTests(unittest.TestCase):
             'lower-third': 'gsap-lower-third',
             'chapter': 'gsap-chapter',
             'spotlight': 'gsap-spotlight',
+            'lab': 'gsap-lab',
         }
         self.assertEqual(set(motion.TEMPLATES), set(expected))
         for tpl, comp_id in expected.items():

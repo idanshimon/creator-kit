@@ -1,5 +1,9 @@
 # Changelog
 
+## Motion Lab
+
+- Add `motion create --template lab` for an offline SVG micro-interaction gallery using the existing GSAP pin.
+
 ## Studio dependency refresh
 
 - HyperFrames 0.9.46, OpenMontage 2e003e6, GSAP 3.15.1, React 19, and D3 7.9.2. Archify remains 3.2.0.

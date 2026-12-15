@@ -36,6 +36,7 @@ TEMPLATES = {
     'lower-third': 'lower-third.html',
     'chapter': 'chapter.html',
     'spotlight': 'spotlight.html',
+    'lab': 'lab.html',
 }
 
 
