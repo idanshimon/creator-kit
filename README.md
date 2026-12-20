@@ -2,7 +2,7 @@
 
 <img src="docs/assets/readme/hero.svg" alt="Creator Kit — animated banner" width="100%"/>
 
-<a href="#quick-start">Quick start</a> · <a href="#build-an-interactive-publication">Interactive publications</a> · <a href="#what-you-can-make">Command guide</a>
+<a href="#quick-start">Quick start</a> · <a href="#review-footage-and-cut-a-draft">Video review</a> · <a href="#install-the-media-studio">Studio</a> · <a href="#build-an-interactive-publication">Interactive publications</a> · <a href="#what-you-can-make">Command guide</a>
 
 <br/>
 
@@ -13,29 +13,48 @@
 ![Local](https://img.shields.io/badge/100%25-local_by_default-ff3cac?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-ffd166?style=for-the-badge)
 
-**Build a narrated video, an interactive publication, or an original SVG icon family with your coding agent.**
+**Cut existing footage, make a narrated walkthrough, or build an interactive publication.**
 <br/>Claude Code · GitHub Copilot CLI · Codex · Hermes — any agent that can read Markdown.
 
 </div>
 
 ---
 
-## Build an interactive publication
+## Quick start
 
-One [publication spec](examples/blog/site.json) produces a homepage, category archives and articles. A post can sit under both Engineering and Economics without changing its URL. Choose the edition independently of the article format: `paper` for quiet reading, `strata` for a layered teardown, `orrery` for systems, `relief` for comparisons, or `pleat` for a visual argument.
+**Have a recording?** [Review footage and cut a draft](#review-footage-and-cut-a-draft) with Python 3.10+, FFmpeg and ffprobe. No account, model or Studio installation required. For example, pick `3 1` to play the third shot before the first. [Video guide](docs/VIDEO.md) · [OpenSpec](openspec/specs/video-review/spec.md)
+
+**Starting from scratch?** Build a sample publication using just Git and Python 3.10+. The examples use `python3`; if yours is older, substitute a supported interpreter such as `python3.13`.
 
 ```bash
+git clone https://github.com/idanshimon/creator-kit.git
+cd creator-kit
 python3 creator.py blog build --theme strata --finding-reveal --input examples/blog/site.json --output productions/first-issue
-python3 creator.py icons build --input examples/icons/pressline.json --output productions/first-icons
 ```
 
-**Try the spinning reveal:** open the publication and select **Reveal a Surprising Finding**. The orbit glyph turns once and the panel shows a finding from a real article with its link. Keyboard activation works too; reduced-motion mode reveals the answer immediately without animation.
+Open `productions/first-issue/index.html` in your browser. Select **Reveal a Surprising Finding**, follow its article link, then open a category from the header. To make it yours, copy [the example JSON](examples/blog/site.json), edit a title or finding, and build to a **new output directory**. Building writes local files; it does not publish them.
 
-![Finding reveal button and its article result](docs/assets/readme/finding-reveal.png)
+For the browser editor and narration tools, [install the media studio](#install-the-media-studio). For an agent-assisted setup, start with [AGENTS.md](AGENTS.md).
 
-Open `index.html` in each output folder: one is an offline publication, the other a proof sheet with **12 original SVG icons** in four sizes. Both commands expect a new output directory.
+## Build an interactive publication
 
-[Blog guide](docs/BLOG.md) · [Match a request to a theme](skills/blog-creator/references/theme-matching.md) · [View the icon proof sheet](skills/icon-designer/references/pressline.png)
+A publication has one homepage, an archive for each category, and one URL per article, even when it appears in several archives. Choose **what the reader does** (try a lab, understand an explainer, or weigh a decision brief) separately from **how the issue looks**:
+
+| Edition on `main` | What the reader sees |
+|---|---|
+| `paper` | A quiet editorial layout without a 3D cover. |
+| `strata` | Etched topic plates that open category archives. |
+| `orrery` | An orbital ring the reader can tilt. |
+| `relief` | A contour map with layers the reader can lift. |
+| `pleat` | A folded sheet the reader can open. |
+
+![The finding reveal on a generated publication, with the result and its article link](docs/assets/readme/finding-reveal.png)
+
+[Publication schema and examples](docs/BLOG.md) · [Choose an edition](skills/blog-creator/references/theme-matching.md) · [Strata Stack development preview (PR #10)](https://github.com/idanshimon/creator-kit/pull/10)
+
+**Sharing and video:** You can host the generated site on a static host and share its public article URLs. To turn an article into a short video for LinkedIn, Reels, TikTok, or Shorts, use the [reel renderer](docs/REEL.md). Rendering creates a file for you to post; it does not connect to or publish through your social accounts.
+
+**Want icons instead?** Run `python3 creator.py icons build --input examples/icons/pressline.json --output productions/first-icons`, then open `productions/first-icons/index.html` to inspect the [Pressline family](skills/icon-designer/references/pressline.png) at four sizes.
 
 ## Maintain the kit with an agent
 
@@ -80,8 +99,8 @@ Six offline GSAP templates — **`classic`**, **`kinetic`** (3D letter flip, gli
 Already have a recording? With Python 3.10+, FFmpeg and ffprobe, review it locally without an account or model. Put `recording.mp4` in the repo root and choose fresh output paths. Inspect the JPEGs and timeline, then replace `1` with the shot IDs you want in playback order.
 
 ```bash
-# Use any Python 3.10+ interpreter. Some Macs still ship python3 as 3.9.
-PY=python3.13
+# Set PY to your Python 3.10+ interpreter, for example PY=python3.13.
+PY=python3
 "$PY" creator.py video capabilities
 "$PY" creator.py video analyze recording.mp4 --output productions/look
 "$PY" creator.py video describe productions/look
@@ -91,7 +110,7 @@ PY=python3.13
 "$PY" creator.py edit --plan productions/cut.json --profile draft --output productions/check.mp4
 ```
 
-`highlights` ranks by caption count and non-silent time, not by meaning. Add `--srt recording.srt` to `video analyze` for timed captions. The saved review can be reused without another model call. Optional `--ollama` describes sampled stills only; a trusted external `--adapter` requires `--allow-cloud` and can share the entire recording. Neither is required. See [video review](docs/VIDEO.md) for limits and fallback behavior, or [transcript-based Shorts](docs/SHORTS.md) for sentence-based excerpts.
+`highlights` ranks by overlapping caption count plus the non-silent fraction, not by meaning. Check the images before picking: a silent visual joke can rank below a talking head. Add `--srt recording.srt` to `video analyze` for timed captions. The saved review can be reused without another model call. Optional `--ollama` describes sampled stills only; a trusted external `--adapter` requires `--allow-cloud` and can share the entire recording. Neither is required. See [video review](docs/VIDEO.md) for limits and fallback behavior, or [transcript-based Shorts](docs/SHORTS.md) for sentence-based excerpts.
 
 ## Reels, TikToks, Shorts — 10 vertical templates, ready to post
 
@@ -223,10 +242,11 @@ Use Creator Kit to make a 9:16 reel from this blog post, 30 seconds, with captio
 Open the Creator Kit studio and help me trim my last video, add music and fade in/out.
 ```
 
-## Quick start
+## Install the media studio
+
+From the cloned repository, run:
 
 ```bash
-git clone <this repo> creator-kit && cd creator-kit
 scripts/bootstrap.sh        # installs pinned tools; safe to re-run
 scripts/smoke.sh            # checks every renderer, then renders a narrated MP4
 python3 creator.py studio   # browser editor at http://127.0.0.1:4318
@@ -235,7 +255,7 @@ python3 creator.py studio   # browser editor at http://127.0.0.1:4318
 Using an agent? Point it at [AGENTS.md](AGENTS.md) and say *"read AGENTS.md and
 bootstrap this repo"*. It contains the full setup, the rules and the workflows.
 
-Prerequisites: Python 3.10+, Node 18+, npm, Git, FFmpeg/ffprobe, Bun (for HyperFrames)
+Prerequisites: Python 3.10+, Node 20+, npm, Git, FFmpeg/ffprobe, Bun (for HyperFrames)
 and Google Chrome (for recording HTML to MP4). `scripts/bootstrap.sh` checks all of them
 and tells you what to install. `--minimal` installs only the editor and CLI.
 
@@ -243,6 +263,8 @@ and tells you what to install. `--minimal` installs only the editor and CLI.
 
 | Goal | Tool | Start here |
 |---|---|---|
+| Static publication with category archives | `creator.py blog build` | [docs/BLOG.md](docs/BLOG.md) |
+| Original SVG icon family and proof sheet | `creator.py icons build` | [Icon designer](skills/icon-designer/SKILL.md) |
 | Narrated explainer / product walkthrough video | HyperFrames + `creator.py narrate` | [skills/video-production](skills/video-production/SKILL.md) |
 | Narration with many voices, synced timeline | `creator.py narrate` (Kokoro, Qwen3, Chatterbox, F5, Azure Speech) | [docs/VOICES.md](docs/VOICES.md) |
 | Animated title cards and motion graphics | `creator.py motion` (GSAP) + `creator.py showcase` | [docs/GSAP.md](docs/GSAP.md), [docs/SHOWCASE.md](docs/SHOWCASE.md) |

@@ -349,6 +349,12 @@
   },
   {
     "group": "Capability contracts",
+    "title": "Video review",
+    "path": "openspec/specs/video-review/spec.md",
+    "cues": ""
+  },
+  {
+    "group": "Capability contracts",
     "title": "walkthrough-overlays Specification",
     "path": "openspec/specs/walkthrough-overlays/spec.md",
     "cues": ""

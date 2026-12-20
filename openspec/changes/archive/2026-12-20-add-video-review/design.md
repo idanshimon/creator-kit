@@ -18,4 +18,4 @@ The existing FFmpeg editor accepts bounded version-1 plans. An editor needs sour
 - SHA-256 detects input drift, not malicious review edits. Only use trusted review folders.
 - Model output can be inaccurate. Do not substitute it for FFmpeg measurements or assume a still-image reader heard audio.
 
-See [operator guide and adapter schema](../../../docs/VIDEO.md).
+See [operator guide and adapter schema](../../../../docs/VIDEO.md).
