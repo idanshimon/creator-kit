@@ -151,6 +151,12 @@
   },
   {
     "group": "Feature guides",
+    "title": "Video review: from footage to a reviewed cut",
+    "path": "docs/VIDEO.md",
+    "cues": "video analyze analysis highlights footage shots describe scene cuts video intelligence ollama"
+  },
+  {
+    "group": "Feature guides",
     "title": "Local voices (Qwen3-TTS, Chatterbox)",
     "path": "docs/VOICES.md",
     "cues": "text to speech tts narration voices kokoro qwen3"

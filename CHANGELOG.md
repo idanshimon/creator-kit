@@ -1,5 +1,10 @@
 # Changelog
 
+## Video review
+
+- Add local shot reviews, source-time captions, optional local vision or explicit external annotations, and selection-to-edit-plan export. No background model checks.
+- Honor quarter-turn phone video display metadata and surface FFmpeg detector failures instead of reporting empty detections.
+
 ## Motion Lab
 
 - Add `motion create --template lab` for an offline SVG micro-interaction gallery using the existing GSAP pin.

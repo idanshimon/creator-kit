@@ -1,5 +1,7 @@
 # Creator models and video edits
 
+For existing footage start with [local-first video review](docs/VIDEO.md). No subscription or model required.
+
 Local agent/CLI extension, outside both vendored repositories. The CLI needs no web
 server; the optional `studio` command now serves a React browser editor over local HTTP.
 No public endpoint or cloud resource creation is required. Python standard library
