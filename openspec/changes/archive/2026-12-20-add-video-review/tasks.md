@@ -7,4 +7,4 @@
 ## 2. Document and release
 
 - [x] 2.1 Link the feature guide, README, verification record and capability changes.
-- [ ] 2.2 After merge, verify the merged CLI and archive the change into canonical specs.
+- [x] 2.2 Verified a clean clone of merged `d0fdd64` by exporting shots 3 and 1 and checking the decoded colors in playback order. Archive the accepted requirements into canonical specs.

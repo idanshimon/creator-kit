@@ -6,6 +6,7 @@ backfill of the existing implementation, not a claim that a spec preceded that c
 ## Canonical capabilities
 
 - [Evidence data stories and Fabric export](specs/evidence-data-stories/spec.md): validated analytical inputs, offline reading pages and local-only protected-static-hosting kits.
+- [Video review](specs/video-review/spec.md): on-demand local analysis, optional reader notes, ranked candidates and selected-shot plans. See the [CLI guide](../docs/VIDEO.md).
 - [Bounded editing](specs/bounded-editing/spec.md): timeline validation, draft/final export, audio and captions.
 - [Studio workspace](specs/studio-workspace/spec.md): revisions, registered assets, wire format and render jobs.
 - [Access boundaries](specs/access-boundaries/spec.md): loopback/LAN trust, cloud consent and model scope.
@@ -16,9 +17,9 @@ backfill of the existing implementation, not a claim that a spec preceded that c
 - [GSAP motion authoring](specs/gsap-motion/spec.md): pinned offline runtime, non-overwriting HTML scaffold and deterministic showcase capture.
 - [Walkthrough overlays](specs/walkthrough-overlays/spec.md): offline `<sdlc-loop>` dial and `<story-rail>` map; host-owned stage, independent inspection, HTML-only (backfilled 2026-11-22).
 
-## In review
+## Shipped changes
 
-[Video review](changes/add-video-review/proposal.md) is implemented on the review branch, not yet archived. Its [shot review](changes/add-video-review/specs/video-review/spec.md), [media detection](changes/add-video-review/specs/bounded-editing/spec.md) and [external reader consent](changes/add-video-review/specs/access-boundaries/spec.md) requirements cover the CLI, not Studio controls. See the [operator guide](../docs/VIDEO.md) and [remaining task](changes/add-video-review/tasks.md).
+[Video review](changes/archive/2026-12-20-add-video-review/tasks.md) shipped in [PR #17](https://github.com/idanshimon/creator-kit/pull/17). The CLI contract includes [external reader consent](specs/access-boundaries/spec.md) and [rotation and detector failures](specs/bounded-editing/spec.md). The browser editor has no new controls for this workflow.
 
 ## Maintenance
 

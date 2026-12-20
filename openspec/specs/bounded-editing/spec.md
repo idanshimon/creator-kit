@@ -2,9 +2,7 @@
 
 ## Purpose
 Describe the local deterministic renderer in `creator_tools/editing.py` and its version-1 timeline contract.
-
 ## Requirements
-
 ### Requirement: Validate local bounded timelines
 The renderer MUST validate version-1 plans before invoking FFmpeg and reject unsupported keys, non-finite numbers, invalid ranges and nonlocal sources.
 Limits are 100 clips, 600 seconds after speed adjustment, even output dimensions no greater than 3840 and per-clip speeds from 0.25 through 4.0. This is input restriction, not an OS sandbox.
@@ -55,3 +53,14 @@ The CLI renderer SHALL accept an optional local `bgm` audio/video path, `bgm_vol
 #### Scenario: Sidechain ducked BGM
 - **WHEN** a plan specifies `bgm` with `bgm_duck: true` over a voiced clip
 - **THEN** the background bed is compressed under the voice track compared to `bgm_duck: false`
+
+### Requirement: Match displayed orientation and distinguish detector errors
+The shared media helpers MUST account for quarter-turn display matrices and reject failed FFmpeg detection passes.
+
+#### Scenario: Portrait phone video
+- **WHEN** a 320 by 240 stream has 90-degree display rotation
+- **THEN** the probe reports a display width of 240 and height of 320.
+
+#### Scenario: Detection fails
+- **WHEN** silence or scene detection exits nonzero
+- **THEN** the analyzer reports an error rather than treating it as a successful run with zero detections.

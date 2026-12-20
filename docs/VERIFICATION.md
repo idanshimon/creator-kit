@@ -39,9 +39,9 @@ Run when this kit was prepared: **214 passed, 4 skipped, 97 subtests passed**. S
 tests need an optional local prerequisite that was not installed. Mocked adapter tests
 do not establish live cloud access.
 
-### Video review branch verification (2026-12-20)
+### Video review release verification (2026-12-20)
 
-At `f586287`, the Python suite with pinned Archify installed reported **276 passed, 122 subtests passed**. Recheck with `python3 -m pytest tests/test_video.py tests/test_shorts.py -q` and run the [review workflow](VIDEO.md). Synthetic footage verified scene boundaries, quarter-turn orientation, reordered decoded colors and sound intervals. Local still-image inference and a separately authorized audiovisual adapter were exercised outside pytest. An audio description misstated pitch; do not rely on model estimates for exact timing or pitch. This is not an entitlement check or a Studio UI test.
+A fresh clone of merged `d0fdd64` rendered a two-second draft from shots 3 and 1. Decoded frames confirmed green followed by purple. On the matching pre-merge tree, the Python suite with pinned Archify installed reported **276 passed, 122 subtests passed**. Recheck with `python3 -m pytest tests/test_video.py tests/test_shorts.py -q` and run the [review workflow](VIDEO.md). Synthetic footage verified scene boundaries, quarter-turn orientation, reordered decoded colors and sound intervals. Local still-image inference and a separately authorized audiovisual adapter were exercised outside pytest. An audio description misstated pitch; do not rely on model estimates for exact timing or pitch. This is not an entitlement check or a Studio UI test.
 
 ## 3. Browser harnesses (`studio-ui/verify-*.mjs`)
 

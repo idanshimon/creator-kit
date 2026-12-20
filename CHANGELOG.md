@@ -1,6 +1,6 @@
 # Changelog
 
-## Video review
+## 2026-12-20 — Video review
 
 - Add local shot reviews, source-time captions, optional local vision or explicit external annotations, and selection-to-edit-plan export. No background model checks.
 - Honor quarter-turn phone video display metadata and surface FFmpeg detector failures instead of reporting empty detections.
