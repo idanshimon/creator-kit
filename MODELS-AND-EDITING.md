@@ -68,11 +68,7 @@ python creator.py edit --plan productions/my-edit/plan.json \
   --output productions/my-edit/renders/video.mp4
 ```
 
-**The model sees technical metadata and your instructions, NOT video frames or a
-transcript.** It cannot identify a person, pick a highlight, or remove spoken filler by
-meaning. Content-dependent requests are instructed to return an actionable error. No
-claim of semantic understanding is made. For content analysis use the existing
-OpenMontage analysis/transcription tools; transcript-to-timeline integration is future work.
+**The cloud `plan` command does not watch the recording.** With `--allow-cloud` it sends instructions and source metadata, including paths. `--analyze` adds silence and scene timing; `--srt` also sends parsed caption text and times. Neither flag sends frames. In contrast, `video plan` works locally from shot IDs, without inference.
 
 The same timeline can be written by a human or agent without a cloud model:
 
