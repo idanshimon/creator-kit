@@ -41,7 +41,7 @@ Discovery is an explicitly invoked Azure management query, not an inference oper
 
 ### Requirement: Represent model capabilities and evidence honestly
 The model tools MUST distinguish discovered deployments from inference-tested models and metadata planning from semantic video analysis.
-The planner sends instructions and technical metadata, not video frames/transcripts. Only supplied sources may appear in the generated plan. Image uses the GPT Image adapter; transcription is Whisper SRT, not diarization. Embedding, video, realtime and unknown are discovery classifications, not implemented generation adapters.
+The cloud `plan` command sends instructions and source metadata including local paths, not video frames. `--analyze` adds detected silence and cuts; `--srt` also includes parsed transcript text and times. Only supplied sources may appear in the generated plan. Image uses the GPT Image adapter; transcription is Whisper SRT, not diarization. Embedding, video, realtime and unknown are discovery classifications, not implemented generation adapters.
 
 #### Scenario: Invented plan source
 - **WHEN** a model-generated plan names a source not supplied by the user

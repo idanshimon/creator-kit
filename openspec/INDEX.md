@@ -9,12 +9,16 @@ backfill of the existing implementation, not a claim that a spec preceded that c
 - [Bounded editing](specs/bounded-editing/spec.md): timeline validation, draft/final export, audio and captions.
 - [Studio workspace](specs/studio-workspace/spec.md): revisions, registered assets, wire format and render jobs.
 - [Access boundaries](specs/access-boundaries/spec.md): loopback/LAN trust, cloud consent and model scope.
-- [Repository stewardship](specs/repository-stewardship/spec.md): private source sync, upstream pins, documentation and backup exclusions.
+- [Repository stewardship](specs/repository-stewardship/spec.md): public engine and private workspace boundaries, upstream pins, documentation and backup exclusions.
 - [Interactive diagrams](specs/interactive-diagrams/spec.md): pinned Archify install, bounded validate/render, verified new HTML.
 - [Agent showcase](specs/agent-showcase/spec.md): frame-exact page recording, prompt-crawler, consent-gated model scoring and cascade escalation.
 - [Production manifest](specs/production-manifest/spec.md): per-production artifact inventory with checksums, derived videos/cover, and open-decision extraction.
 - [GSAP motion authoring](specs/gsap-motion/spec.md): pinned offline runtime, non-overwriting HTML scaffold and deterministic showcase capture.
 - [Walkthrough overlays](specs/walkthrough-overlays/spec.md): offline `<sdlc-loop>` dial and `<story-rail>` map; host-owned stage, independent inspection, HTML-only (backfilled 2026-11-22).
+
+## In review
+
+[Video review](changes/add-video-review/proposal.md) is implemented on the review branch, not yet archived. Its [shot review](changes/add-video-review/specs/video-review/spec.md), [media detection](changes/add-video-review/specs/bounded-editing/spec.md) and [external reader consent](changes/add-video-review/specs/access-boundaries/spec.md) requirements cover the CLI, not Studio controls. See the [operator guide](../docs/VIDEO.md) and [remaining task](changes/add-video-review/tasks.md).
 
 ## Maintenance
 

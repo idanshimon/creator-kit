@@ -1,17 +1,17 @@
 # Repository Stewardship
 
 ## Purpose
-Keep the private first-party studio reproducible and discoverable without confusing source sync with media backup or vendor upgrades.
+Keep the public engine reproducible without publishing private workspace data or confusing source sync with media backup.
 
 ## Requirements
 
-### Requirement: Keep the source repository private
-The publishing workflow MUST verify the intended GitHub owner, private visibility and remote branch SHA before reporting a successful sync.
-Credentials, local inventory, SQLite workspaces, production media and generated dependencies/builds remain excluded from this source repository.
+### Requirement: Separate public engine and private workspace
+The publishing workflow MUST verify the destination owner, repository visibility and remote branch SHA before reporting a successful sync.
+Only generic tooling, documentation and public-safe fixtures belong in the public engine. Credentials, local inventory, SQLite workspaces, private presets and production media remain excluded. A private workspace can pin the engine as a submodule.
 
 #### Scenario: Sync completion
-- **WHEN** source changes are pushed
-- **THEN** the remote main SHA is compared with local HEAD and repository visibility is read back as private
+- **WHEN** a source branch is pushed
+- **THEN** the published ref is compared with the intended commit and the visibility must match the destination (public engine or private workspace).
 
 ### Requirement: Track upstream provenance without accidental vendoring
 The repository MUST record upstream URLs, licenses and installed revisions in upstream-lock.json while excluding upstream checkout directories.

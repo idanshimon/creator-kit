@@ -63,17 +63,35 @@ dims everything else, zooms in, moves a cursor and burns in captions synced word
 
 ---
 
-## GSAP motion templates — 5 seekable, frame-exact styles
+## GSAP motion templates — 6 seekable, frame-exact styles
 
 <div align="center">
 <img src="docs/assets/readme/motion-kinetic.gif" alt="Kinetic GSAP title: 3D letter flip, glitch, particle burst" width="92%"/>
 </div>
 
-Five offline GSAP templates — **`classic`**, **`kinetic`** (3D letter flip, glitch, particle burst), **`lower-third`** (broadcast overlay card), **`chapter`** (editorial section divider), and **`spotlight`** (glowing feature launch). Each ships with interactive Play/Pause, Seek, Reset and Speed controls (auto-hidden under `?render=1`) and renders **frame-exact** — same seed, same frames, every time.
+Six offline GSAP templates — **`classic`**, **`kinetic`** (3D letter flip, glitch, particle burst), **`lower-third`** (broadcast overlay card), **`chapter`** (editorial section divider), **`spotlight`** (glowing feature launch), and [**`lab`**](docs/GSAP.md) (six SVG micro-interactions). Each ships with interactive Play/Pause, Seek, Reset and Speed controls (auto-hidden under `?render=1`) and renders **frame-exact** — same seed, same frames, every time.
 
 <sub><code>python3 creator.py motion create --template kinetic --title "Creator Kit" --subtitle "Script · Voice · Motion" --output title</code></sub>
 
 ---
+
+## Review footage and cut a draft
+
+Already have a recording? With Python 3.10+, FFmpeg and ffprobe, review it locally without an account or model. Put `recording.mp4` in the repo root and choose fresh output paths. Inspect the JPEGs and timeline, then replace `1` with the shot IDs you want in playback order.
+
+```bash
+# Use any Python 3.10+ interpreter. Some Macs still ship python3 as 3.9.
+PY=python3.13
+"$PY" creator.py video capabilities
+"$PY" creator.py video analyze recording.mp4 --output productions/look
+"$PY" creator.py video describe productions/look
+"$PY" creator.py video highlights productions/look --limit 3
+"$PY" creator.py video plan productions/look --pick 1 --aspect vertical --output productions/cut.json
+"$PY" creator.py validate --plan productions/cut.json
+"$PY" creator.py edit --plan productions/cut.json --profile draft --output productions/check.mp4
+```
+
+`highlights` ranks by caption count and non-silent time, not by meaning. Add `--srt recording.srt` to `video analyze` for timed captions. The saved review can be reused without another model call. Optional `--ollama` describes sampled stills only; a trusted external `--adapter` requires `--allow-cloud` and can share the entire recording. Neither is required. See [video review](docs/VIDEO.md) for limits and fallback behavior, or [transcript-based Shorts](docs/SHORTS.md) for sentence-based excerpts.
 
 ## Reels, TikToks, Shorts — 10 vertical templates, ready to post
 
@@ -156,7 +174,7 @@ Reading pages where every number points back to its source. Recorded as a guided
 | | Power | One-liner |
 |---|---|---|
 | <img src="docs/assets/readme/glyphs/voice.svg" width="23" alt=""/> | **Five voice engines** | Kokoro, Qwen3, Chatterbox, F5 voice clone, Azure Speech → `narration.wav` + a synced `timeline.json` |
-| <img src="docs/assets/readme/glyphs/motion.svg" width="23" alt=""/> | **GSAP motion** | 5 offline templates (`classic`, `kinetic`, `lower-third`, `chapter`, `spotlight`) with interactive player controls |
+| <img src="docs/assets/readme/glyphs/motion.svg" width="23" alt=""/> | **GSAP motion** | 6 offline templates (`classic`, `kinetic`, `lower-third`, `chapter`, `spotlight`, `lab`) with interactive player controls |
 | <img src="docs/assets/readme/glyphs/diagram.svg" width="23" alt=""/> | **Architecture diagrams** | Interactive Archify diagrams with an optional guided video tour |
 | <img src="docs/assets/readme/glyphs/capture.svg" width="23" alt=""/> | **Record anything** | `creator.py showcase` turns any animated web page (D3, canvas, three.js) into a frame-exact MP4 |
 | <img src="docs/assets/readme/glyphs/wall.svg" width="23" alt=""/> | **Hero wall** | Drifting columns with pause/density/theme toggles and keyboard lightbox navigation |
@@ -164,7 +182,7 @@ Reading pages where every number points back to its source. Recorded as a guided
 | <img src="docs/assets/readme/glyphs/edit.svg" width="23" alt=""/> | **Browser Studio** | Non-destructive editor with quick speed/volume/fade/aspect presets, drag-drop upload, light/dark themes and keyboard shortcuts |
 | <img src="docs/assets/readme/glyphs/tour.svg" width="23" alt=""/> | **Walkthroughs** | Arrows, spotlight, zoom, cursor, synced captions and interactive step player over screenshots, narrated |
 | <img src="docs/assets/readme/glyphs/reels.svg" width="23" alt=""/> | **Social reels** | 10 formats: hook, POV, countdown, before/after, phone punch-in, terminal, versus, quote, stat, carousel |
-| <img src="docs/assets/readme/glyphs/privacy.svg" width="23" alt=""/> | **Safe by default** | Nothing leaves your machine unless you pass `--allow-cloud` |
+| <img src="docs/assets/readme/glyphs/privacy.svg" width="23" alt=""/> | **Safe by default** | Video review runs locally by default; external readers require `--allow-cloud` |
 
 <details>
 <summary><b>🤖 Talk to it like this</b></summary>
@@ -233,6 +251,8 @@ and tells you what to install. `--minimal` installs only the editor and CLI.
 | Operator dashboards (cockpit, pipeline flow) | `creator.py mission-control`, `pipeline-control` | [docs/MISSION-CONTROL.md](docs/MISSION-CONTROL.md), [docs/PIPELINE-CONTROL.md](docs/PIPELINE-CONTROL.md) |
 | Hero wall of past work | `creator.py wall` | [docs/WALL.md](docs/WALL.md) |
 | Brand palettes + automatic design QA | `creator.py style`, `design-check` | [docs/STYLES.md](docs/STYLES.md) |
+| Select shots from existing footage | `creator.py video` | [Video review](docs/VIDEO.md) |
+| Turn a captioned recording into a vertical clip | `creator.py shorts` | [Shorts](docs/SHORTS.md) |
 | Cut, trim, speed, fades, music ducking, captions | Browser Studio or `creator.py edit` | [docs/STUDIO.md](docs/STUDIO.md), [MODELS-AND-EDITING.md](MODELS-AND-EDITING.md) |
 | Record any web page to frame-exact MP4 | `creator.py showcase` | [docs/SHOWCASE.md](docs/SHOWCASE.md) |
 | Narrated walkthrough with arrows and captions | `creator.py walkthrough` | [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) |
@@ -275,13 +295,13 @@ copied into this repo): [HyperFrames](https://github.com/heygen-com/hyperframes)
 | `examples/` | Synthetic input files for each renderer |
 | `templates/` | Reusable starting points (GSAP motion) |
 | `integrations/` | Pinned locks, licenses, brand palettes, voice-model registry |
-| `openspec/` | Capability specifications |
-| `tests/` | Unit tests (`python3 -m unittest discover -s tests`) |
+| `openspec/` | [Capability contracts and active changes](openspec/INDEX.md) |
+| `tests/` | Full Python suite (`python3 -m pytest tests -q`) |
 | `productions/` | Your work. Git-ignored; back it up yourself |
 
 ## Safety defaults
 
-- Nothing is uploaded unless you pass `--allow-cloud` on that command.
+- `video plan` builds a local cut from shot IDs. The separate cloud `plan` command requires `--allow-cloud` and sends instructions and source metadata, including caption text if you supply `--srt`. Keep review folders private.
 - Credentials live in `.env` (git-ignored); see [.env.example](.env.example).
 - Commands refuse to overwrite existing outputs; pick a new path.
 - The Studio listens on 127.0.0.1. `--host` with a private LAN address works but has

@@ -12,6 +12,8 @@ tiers, and the pitfalls and verification gates that recur in real builds.
 
 ## Fast paths
 
+- Review an existing recording: [video review](../../docs/VIDEO.md). Start with `python3 creator.py video analyze recording.mp4 --output productions/review`. Use saved review data for descriptions, highlights and plans. Do not assume model access, spend credits checking it, or treat model estimates as exact timing. Inspect sampled images and confirm audio against the source before cutting.
+
 - Product walkthrough from screenshots: `creator.py walkthrough` does script → narration → arrows/spotlight/cursor/captions → MP4 (+GIF) in one command. Use HyperFrames only when you need custom scenes.
 - Social cut of the same story: `creator.py reel` (9:16 etc.). Reuse the narration: `--timeline narration/timeline.json --audio narration/narration.wav` for word-synced captions.
 - Setup broken? `scripts/bootstrap.sh --check` exits non-zero and lists what is missing; `scripts/smoke.sh` names the fix per renderer.

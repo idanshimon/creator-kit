@@ -144,7 +144,7 @@ def probe(path):
         raise EditPlanError("Unsupported local media container; playlists are not accepted")
     args = [_ffprobe(), "-v", "error", "-protocol_whitelist", _PROTO_WHITELIST,
             "-format_whitelist", _DEMUXERS,
-            "-show_entries", "stream=codec_type,width,height:format=duration",
+            "-show_entries", "stream=codec_type,width,height:stream_side_data=rotation:format=duration",
             "-of", "json", real]
     try:
         out = subprocess.run(args, check=True, stdout=subprocess.PIPE,
@@ -158,6 +158,9 @@ def probe(path):
         if s.get("codec_type") == "video" and not width:
             width = int(s.get("width") or 0)
             height = int(s.get("height") or 0)
+            # FFmpeg auto-rotates display-matrix video during decoding.
+            if any(int(d.get("rotation", 0)) % 180 == 90 for d in s.get("side_data_list", [])):
+                width, height = height, width
         if s.get("codec_type") == "audio":
             has_audio = True
     duration = 0.0
@@ -269,6 +272,8 @@ def analyze_clip(path, silence_db=-35.0, min_silence=0.35, scene_threshold=0.3, 
                   "-af", "silencedetect=noise=%.1fdB:d=%.3f" % (float(silence_db), float(min_silence)),
                   "-f", "null", "-"]
         proc = subprocess.run(s_args, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=120)
+        if proc.returncode:
+            raise EditPlanError("FFmpeg silence detection failed")
         cur_start = None
         for line in proc.stderr.decode(errors="replace").splitlines():
             if "silence_start:" in line:
@@ -291,6 +296,8 @@ def analyze_clip(path, silence_db=-35.0, min_silence=0.35, scene_threshold=0.3, 
                   "-vf", "select='gt(scene,%.3f)',showinfo" % float(scene_threshold),
                   "-f", "null", "-"]
         proc = subprocess.run(v_args, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=120)
+        if proc.returncode:
+            raise EditPlanError("FFmpeg scene detection failed")
         for line in proc.stderr.decode(errors="replace").splitlines():
             if "pts_time:" in line:
                 try:

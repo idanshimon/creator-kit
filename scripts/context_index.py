@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CAT = 'docs/navigation/topics.json'
 INDEX = 'docs/INDEX.md'
 ALIASES = {
+ 'docs/VIDEO.md':'video analyze analysis highlights footage shots describe scene cuts video intelligence ollama',
  'skills/blog-creator/SKILL.md':'blog article publication newsletter linkedin post writing editorial',
  'skills/icon-designer/SKILL.md':'draw svg icons pictograms iconography',
  'skills/kit-upgrade/SKILL.md':'update creator-kit upgrade refresh dependencies frontier',

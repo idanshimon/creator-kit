@@ -42,6 +42,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description='Creator: explicit model calls, reviewable edit plans, local FFmpeg rendering. No automatic uploads.')
     parser.add_argument('--inventory', default=str(ROOT/'local'/'azure-inventory.json'), help='Local Azure deployment inventory JSON')
     sub = parser.add_subparsers(dest='command', required=True)
+    from creator_tools import video
+    video.register(sub)
     shorts = sub.add_parser('shorts', help='Review and export vertical clips from a recording').add_subparsers(dest='shorts_action', required=True)
     suggest = shorts.add_parser('suggest', help='Rank timestamped SRT excerpts locally; does not render')
     suggest.add_argument('--input', required=True, help='Local recording')
@@ -265,6 +267,9 @@ def main(argv=None):
             cmd.add_argument('--quality',default='low',choices=['low','medium','high'])
     args = parser.parse_args(argv)
     try:
+        if args.command == 'video':
+            print(json.dumps(video.run(args, write_json_new), ensure_ascii=False, allow_nan=False, indent=2))
+            return 0
         if args.command == 'shorts':
             from creator_tools import shorts
             if args.shorts_action == 'suggest':
