@@ -1,5 +1,7 @@
 import copy
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -91,6 +93,22 @@ class TimeLensTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, mock.patch("creator_tools.showcase.record", return_value={}) as record:
             tl.run("render", EXAMPLE, Path(d) / "lens.html", video_output=Path(d) / "lens.mp4")
         self.assertTrue(record.call_args.args[0].endswith("lens.html?render=1"))
+
+    def test_same_input_gives_the_same_bytes_in_every_process(self):
+        code = "import json,sys; from creator_tools import time_lens as t; sys.stdout.write(t.render_html(t.validate_spec(json.load(open(sys.argv[1], encoding='utf-8')))))"
+        pages = {subprocess.run([sys.executable, "-c", code, str(EXAMPLE)], cwd=ROOT, capture_output=True, check=True,
+                                env={**os.environ, "PYTHONHASHSEED": seed}).stdout for seed in ("1", "2", "3")}
+        self.assertEqual(len(pages), 1)
+
+    def test_source_has_no_quote_reuse_that_needs_python_312(self):
+        # The README promises 3.10+. Before 3.12 an f-string cannot reuse its own quote inside braces.
+        for path in [ROOT / "creator.py", *sorted((ROOT / "creator_tools").glob("*.py"))]:
+            for old in ("python3.10", "python3.11"):
+                exe = shutil.which(old)
+                if exe:
+                    done = subprocess.run([exe, "-c", "import sys; compile(open(sys.argv[1], encoding='utf-8').read(), sys.argv[1], 'exec')", str(path)],
+                                          capture_output=True, text=True)
+                    self.assertEqual(done.returncode, 0, f"{path.name} on {old}: {done.stderr[-300:]}")
 
     def test_renders_in_every_built_in_style_and_never_overwrites(self):
         norm = tl.validate_spec(spec())
