@@ -161,7 +161,7 @@ def validate_spec(spec: dict) -> dict:
         if set(values) - known:
             raise ValueError(f"{where}: unknown metric {sorted(set(values) - known)[0]!r}")
         rows = {}
-        for m in known:
+        for m in (row["id"] for row in metrics):
             series = values.get(m, [None] * len(periods))
             if not isinstance(series, list) or len(series) != len(periods):
                 raise ValueError(f"{where}: {m} needs {len(periods)} values, one per period (null when missing)")
@@ -222,7 +222,8 @@ def render_html(norm: dict, style_name: str | None = None, theme: str | None = N
     names = {m["id"]: m["label"] for m in norm["metrics"]}
     ys = "".join(f'<button type="button" data-y="{y}">{e(names[y])}</button>' for y in norm["map"]["y"])
     switch = f'<div class="switch" role="group" aria-label="Height on the map">{ys}</div>' if len(norm["map"]["y"]) > 1 else ""
-    legend = "".join(f'<span class="tone-{b["tone"]}">{e(b["label"])}{"" if b["min"] is None else f" {b["min"]:g}+"}</span>' for b in norm["score"]["bands"])
+    floors = [("" if b["min"] is None else " {:g}+".format(b["min"]), b) for b in norm["score"]["bands"]]
+    legend = "".join(f'<span class="tone-{b["tone"]}">{e(b["label"])}{floor}</span>' for floor, b in floors)
     pill = f'<span class="pill">{e(norm["data_label"])}</span>' if norm["data_label"] else ""
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="{theme or st['default_theme']}">
