@@ -36,12 +36,13 @@ check diagram          "see docs/DIAGRAMS.md"          -- "$PY" creator.py diagr
 check mission-control  "see docs/MISSION-CONTROL.md"   -- "$PY" creator.py mission-control render --input examples/mission-control/finops-governance.mission.json --output "$R/mission.html"
 check pipeline-control "see docs/PIPELINE-CONTROL.md"  -- "$PY" creator.py pipeline-control render --input examples/pipeline-control/checkout-service.pipeline.json --output "$R/pipeline.html"
 check data-story       "see docs/DATA-STORIES.md"      -- "$PY" creator.py data-story render --input examples/data-story/synthetic-workshop.json --output "$R/story.html"
+check time-lens        "see docs/TIME-LENS.md"         -- "$PY" creator.py time-lens render --input examples/time-lens/product-portfolio.lens.json --output "$R/time-lens.html"
 check prompt-crawler   "see docs/SHOWCASE.md"          -- "$PY" creator.py crawl --input skills/video-production/SKILL.md --output "$R/crawl"
 check walkthrough      "see docs/WALKTHROUGH.md"       -- "$PY" creator.py walkthrough --spec examples/walkthrough/pipeline-control.walkthrough.json --output "$R/walkthrough" --html-only
 check reel-terminal    "see docs/REEL.md"              -- "$PY" creator.py reel --spec examples/reel/terminal.json --output "$R/reel-terminal" --html-only
 check reel-versus      "see docs/REEL.md"              -- "$PY" creator.py reel --spec examples/reel/versus.json --output "$R/reel-versus" --html-only
 check motion-spotlight "see docs/GSAP.md"              -- "$PY" creator.py motion create --template spotlight --output "$R/motion-spotlight" --title "Smoke Spotlight" --subtitle "Fast · Local · Verified"
-for f in diagram.html mission.html pipeline.html story.html crawl/viewer.html walkthrough/walkthrough.html reel-terminal/index.html reel-versus/index.html motion-spotlight/index.html; do
+for f in diagram.html mission.html pipeline.html story.html time-lens.html crawl/viewer.html walkthrough/walkthrough.html reel-terminal/index.html reel-versus/index.html motion-spotlight/index.html; do
   [ -s "$R/$f" ] || { echo "    FAIL $R/$f missing or empty"; FAILS=$((FAILS+1)); }
 done
 if [ "$FAILS" -gt 0 ]; then echo; echo "FAIL: $FAILS check(s) above. Fix them, then re-run scripts/smoke.sh"; exit 1; fi

@@ -271,6 +271,7 @@ and tells you what to install. `--minimal` installs only the editor and CLI.
 | Interactive architecture diagram, optional video tour | `creator.py diagram` (Archify) | [docs/DIAGRAMS.md](docs/DIAGRAMS.md) |
 | Data story with source-backed charts | `creator.py data-story` | [docs/DATA-STORIES.md](docs/DATA-STORIES.md) |
 | Operator dashboards (cockpit, pipeline flow) | `creator.py mission-control`, `pipeline-control` | [docs/MISSION-CONTROL.md](docs/MISSION-CONTROL.md), [docs/PIPELINE-CONTROL.md](docs/PIPELINE-CONTROL.md) |
+| Compare many items over time on one cursor | `creator.py time-lens` | [docs/TIME-LENS.md](docs/TIME-LENS.md) |
 | Hero wall of past work | `creator.py wall` | [docs/WALL.md](docs/WALL.md) |
 | Brand palettes + automatic design QA | `creator.py style`, `design-check` | [docs/STYLES.md](docs/STYLES.md) |
 | Select shots from existing footage | `creator.py video` | [Video review](docs/VIDEO.md) |

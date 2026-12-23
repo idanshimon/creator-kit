@@ -139,6 +139,12 @@
   },
   {
     "group": "Feature guides",
+    "title": "Time Lens (`creator.py time-lens`)",
+    "path": "docs/TIME-LENS.md",
+    "cues": "compare companies products items over time timeline scatter bubble map quarters portfolio analyzer explore interactive comparison"
+  },
+  {
+    "group": "Feature guides",
     "title": "UI decisions (cross-renderer)",
     "path": "docs/UI-DECISIONS.md",
     "cues": ""

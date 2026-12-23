@@ -25,6 +25,7 @@ ALIASES = {
  'docs/DIAGRAMS.md':'architecture diagram archify graph components',
  'docs/MISSION-CONTROL.md':'fleet cockpit workload orbital operator dashboard',
  'skills/video-production/SKILL.md':'produce narrated explainer video movie film',
+ 'docs/TIME-LENS.md':'compare companies products items over time timeline scatter bubble map quarters portfolio analyzer explore interactive comparison',
  'docs/WALL.md':'gallery portfolio tiles posters wall',
  'docs/STYLES.md':'palette brand contrast design check',
  'docs/FABRIC-EXPORT.md':'package fabric static hosting',
