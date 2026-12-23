@@ -37,6 +37,7 @@ Repo docs own the details of each command: `docs/GSAP.md`, `docs/DIAGRAMS.md`, `
 | Interactive architecture diagram | `creator.py diagram install|doctor|validate|render` |
 | Blog, article, or written LinkedIn post | [Blog creator skill](../blog-creator/SKILL.md); `creator.py blog build` for a publication |
 | Evidence-backed reading page | `creator.py data-story validate|render [--video out.mp4]` |
+| Compare many items over time (linked map, lens, history) | `creator.py time-lens validate|render [--video out.mp4]` (docs/TIME-LENS.md) |
 | Static hosting kit for an HTML page | `creator.py fabric package` |
 | Orbital operator cockpit | `creator.py mission-control validate|render|serve` |
 | Pipeline monitoring page | `creator.py pipeline-control render` |

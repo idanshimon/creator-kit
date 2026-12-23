@@ -1,5 +1,9 @@
 # Changelog
 
+## Time Lens
+
+- Add `time-lens validate|render`: one offline page where a shared time cursor drives a map of many items, a plain-words reading and a history chart, with questions, comparison, shareable links and exact video capture.
+
 ## 2026-12-20 — Video review
 
 - Add local shot reviews, source-time captions, optional local vision or explicit external annotations, and selection-to-edit-plan export. No background model checks.

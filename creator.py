@@ -203,6 +203,16 @@ def main(argv=None):
             pcc.add_argument('--style', help='Style from `creator.py style list` (default: spec style, else claude)')
             pcc.add_argument('--theme', choices=['dark', 'light'])
             pcc.add_argument('--video', help='Optional new .mp4 path recorded via showcase')
+    tl = sub.add_parser('time-lens', help='Many items over time: linked map, plain-words lens and history on one time cursor, from typed JSON')
+    tl_sub = tl.add_subparsers(dest='tl_action', required=True)
+    for action in ('validate', 'render'):
+        tlc = tl_sub.add_parser(action)
+        tlc.add_argument('--input', required=True, help='Time Lens JSON spec')
+        if action == 'render':
+            tlc.add_argument('--output', required=True, help='New standalone .html path')
+            tlc.add_argument('--style', help='Style from `creator.py style list` (default: spec style, else mission-control)')
+            tlc.add_argument('--theme', choices=['dark', 'light'])
+            tlc.add_argument('--video', help='Optional new .mp4 path recorded via showcase')
     wl = sub.add_parser('wall', help='Living-wall hero: past work as drifting columns, pause on hover, lightbox (offline HTML)')
     wl.add_argument('--input', required=True, help='Directory of images/videos (>=3)')
     wl.add_argument('--output', required=True, help='New directory; refuses to overwrite')
@@ -405,6 +415,13 @@ def main(argv=None):
             result = pipeline_control.run(args.pc_action, args.input, getattr(args, 'output', None),
                                           style_name=getattr(args, 'style', None), theme=getattr(args, 'theme', None),
                                           video_output=getattr(args, 'video', None), log=lambda m: print(m, file=sys.stderr))
+            print(json.dumps(result, indent=2))
+            return 0
+        if args.command == 'time-lens':
+            from creator_tools import time_lens
+            result = time_lens.run(args.tl_action, args.input, getattr(args, 'output', None),
+                                   style_name=getattr(args, 'style', None), theme=getattr(args, 'theme', None),
+                                   video_output=getattr(args, 'video', None), log=lambda m: print(m, file=sys.stderr))
             print(json.dumps(result, indent=2))
             return 0
         if args.command == 'wall':

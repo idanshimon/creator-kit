@@ -9,6 +9,7 @@ Mission Control's orbit answers "which of many items needs attention now?". Othe
 | Why was this run slow? | Run waterfall: actual bars over dashed median ghosts, delta labels | detail view of one run |
 | Where do items drop out? | Volume flow — see "Attrition charts" below; a Sankey is the wrong default | data/ETL, funnels |
 | What repeats across many items? | Heat grid: rows × days, agent-found pattern boxed | portfolio of pipelines |
+| Who is moving, and how do they compare over time? | Time Lens: one time cursor drives a map, a plain-words lens and history (`docs/TIME-LENS.md`) |
 | Is it getting worse, and can I trust the number? | Insight cards from our data-story pattern: rail + headline + trend + "Explain this figure" | weekly review under any live view |
 
 A proven combination for pipelines: the flow line on top (live), the data-story insight cards below (trend plus proof), in the `claude` style.
