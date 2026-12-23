@@ -281,5 +281,5 @@ def run(action: str, source: str | Path, output: str | Path | None = None, *, st
                     "input_sha256": hashlib.sha256(raw).hexdigest(), "output_sha256": hashlib.sha256(out).hexdigest()})
     if video_output:
         from creator_tools import showcase
-        summary["video"] = showcase.record(target, video_output, log=log)
+        summary["video"] = showcase.record(f"{target}?render=1", video_output, log=log)
     return summary

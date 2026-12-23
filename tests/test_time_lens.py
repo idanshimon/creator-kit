@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from creator_tools import styles, time_lens as tl
 
@@ -85,6 +86,11 @@ class TimeLensTests(unittest.TestCase):
         self.assertEqual(page.count("<script"), 2)
         self.assertNotIn("<img", page)
         self.assertNotRegex(page, r'(?:src|href)="|@import|url\(')
+
+    def test_video_records_the_recording_layout(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch("creator_tools.showcase.record", return_value={}) as record:
+            tl.run("render", EXAMPLE, Path(d) / "lens.html", video_output=Path(d) / "lens.mp4")
+        self.assertTrue(record.call_args.args[0].endswith("lens.html?render=1"))
 
     def test_renders_in_every_built_in_style_and_never_overwrites(self):
         norm = tl.validate_spec(spec())
