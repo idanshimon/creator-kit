@@ -26,8 +26,8 @@
   {
     "category": "economics",
     "name": "break-even",
-    "label": "Break-even point",
-    "path": "M 3 17 L 20 6 M 3 10 L 20 15 M 4 21 H 20"
+    "label": "Cost trend",
+    "path": "M 3 4 V 20 H 21 M 6 16 L 11 11 L 15 14 L 20 6"
   },
   {
     "category": "economics",

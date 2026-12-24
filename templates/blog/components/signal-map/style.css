@@ -1,0 +1,27 @@
+.signal-map {
+  margin-block: 2rem; padding: clamp(1rem, 3vw, 2rem); border-block: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
+  gap: 1rem 2rem; background: var(--paper); color: var(--ink);
+}
+.signal-map[hidden], .story-index .story-card[hidden] {display: none}
+.signal-map h2 {font: 700 clamp(1.6rem, 3vw, 2.4rem)/1.1 var(--display)}
+.signal-map p:not(.eyebrow) {font: 1rem/1.5 var(--display); color: var(--quiet)}
+.signal-map button {
+  min-height: 44px; padding: .5rem .85rem; border: 1px solid var(--line); border-radius: .45rem;
+  background: var(--paper); color: var(--ink); cursor: pointer; font: 600 1rem/1.3 var(--display);
+  display: inline-flex; gap: .75rem; align-items: center; justify-content: space-between;
+  text-align: start; overflow-wrap: anywhere;
+}
+.signal-map button b {font: 650 .85rem var(--label); color: var(--spot)}
+.signal-map button:is(:hover, :focus-visible, [aria-pressed=true]) {border-color: var(--spot); background: var(--wash)}
+.signal-map button[aria-pressed=true] {box-shadow: inset 3px 0 var(--spot)}
+.signal-hubs {position: relative; display: grid; grid-template-columns: 72%; gap: .5rem}
+.signal-hubs svg {position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none}
+.signal-hubs path {fill: none; stroke: var(--line); stroke-width: 2}
+.signal-hubs .traced {stroke: var(--spot); stroke-width: 3}
+.signal-map .signal-preview {grid-column: 1/-1; margin: 0; padding-top: .8rem; border-top: 1px solid var(--line)}
+@media (prefers-reduced-motion: no-preference) {
+  .signal-hubs .traced {stroke-dasharray: 6 4; animation: signal-trace .9s linear 2}
+  @keyframes signal-trace {to {stroke-dashoffset: -30}}
+}
+@media (max-width: 38rem) {.signal-map {grid-template-columns: minmax(0, 1fr)}}

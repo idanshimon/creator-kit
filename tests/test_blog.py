@@ -1,5 +1,6 @@
 import copy
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -40,9 +41,9 @@ class BlogTests(unittest.TestCase):
         self.source.write_text(json.dumps(self.spec), encoding='utf-8')
         return build(self.source, self.out)
 
-    def cli(self):
+    def cli(self, *flags):
         return subprocess.run([sys.executable, str(ROOT / 'creator.py'), 'blog', 'build',
-                               '--input', str(self.source), '--output', str(self.out)],
+                               '--input', str(self.source), '--output', str(self.out), *flags],
                               capture_output=True, text=True)
 
     def test_cli_build(self):
@@ -52,6 +53,22 @@ class BlogTests(unittest.TestCase):
         self.assertEqual(Path(json.loads(result.stdout)['index']), self.out / 'index.html')
         self.assertEqual((self.out / 'assets/style.css').read_bytes(),
                          (ROOT / 'templates/blog/style.css').read_bytes())
+
+    def test_signal_map_cli_counts_shared_posts_once_per_pair(self):
+        self.spec['categories'].update({'arts': 'Arts & <Craft>'})
+        self.spec['posts'] += [dict(POST, slug='second', categories=['econ', 'arts', 'tech'])]
+        self.source.write_text(json.dumps(self.spec))
+        result = self.cli('--signal-map')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        home = (self.out / 'index.html').read_text()
+        for slug, count in [('tech', 2), ('econ', 2), ('arts', 1), ('other', 0)]:
+            self.assertIn(f'data-hub="{slug}"', home)
+            self.assertRegex(home, rf'data-hub="{slug}"[^>]*>[^<]*<b>{count}</b>')
+        self.assertIn('Arts &amp; &lt;Craft&gt;', home)
+        self.assertCountEqual(re.findall(r'data-pair="([^"]+)" data-shared="(\d+)"', home),
+                              [('econ tech', '2'), ('arts econ', '1'), ('arts tech', '1')])
+        for page in self.out.glob('*/*/index.html'):
+            self.assertNotIn('signal-map', page.read_text())
 
     def test_cross_listed_once_and_all_links_resolve(self):
         self.build()

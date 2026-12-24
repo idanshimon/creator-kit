@@ -7,3 +7,5 @@
 .plate svg .moving{transform-box:fill-box;transform-origin:center}.plate svg text{font:10px monospace;fill:var(--quiet)}
 @media(prefers-reduced-motion:no-preference){.plate .moving{transition:transform .65s cubic-bezier(.2,.8,.2,1)}}
 @media(max-width:46rem){.cover{grid-template-columns:minmax(0,1fr)}.cover .plate{order:initial}.plate svg{max-height:205px}}
+/* Labels stay level and clear of moving geometry. The topic index needs no JS. */
+.plate-desks{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.35rem .65rem;border-top:1px solid var(--line);margin-top:.35rem;padding-top:.5rem}.plate-desks a{display:flex;align-items:center;gap:.45rem;min-height:44px;font:600 .94rem/1.3 var(--display);text-decoration:underline;text-underline-offset:.2em;color:var(--ink);overflow-wrap:anywhere}.plate-desks small{font:.75rem var(--label);color:var(--spot);border-inline-end:1px solid var(--line);padding-right:.4rem}.plate-desks a:is(:hover,:focus-visible){color:var(--spot)}.plate svg{shape-rendering:geometricPrecision}.plate figcaption{gap:.65rem;flex-wrap:wrap}
