@@ -14,6 +14,7 @@ class ContextIndexTests(unittest.TestCase):
     def test_task_routes(self):
         rows = ci.collect()
         for task, path in {'write a LinkedIn post':'skills/blog-creator/SKILL.md',
+                'update creator kit workflow':'skills/kit-upgrade/SKILL.md',
                 'draw SVG icons':'skills/icon-designer/SKILL.md', 'update creator-kit':'skills/kit-upgrade/SKILL.md',
                 'narration with kokoro':'docs/VOICES.md','trim clips':'docs/STUDIO.md',
                 'TikTok shorts':'docs/REEL.md','package fabric static hosting':'docs/FABRIC-EXPORT.md'}.items():
